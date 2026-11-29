@@ -1,0 +1,14 @@
+{
+  "name": "@distrib-provers/kubernetes-client-go-leaderelection",
+  "version": "1.0.0",
+  "description": "Deterministic Prover & TLA+/TLC Specs: kubernetes/client-go Leader Election Split-Brain & Fencing Fix",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

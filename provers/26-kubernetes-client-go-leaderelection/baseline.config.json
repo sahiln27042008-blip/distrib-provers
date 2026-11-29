@@ -1,0 +1,70 @@
+{
+  "workflowId": "wf-k8s-client-go-leaderelection",
+  "workflowName": "kubernetes/client-go LeaderElector (tools/leaderelection/leaderelection.go)",
+  "declaredInvariants": [
+    "r04-network-idempotency",
+    "native-lease-epoch-expiry"
+  ],
+  "nodes": [
+    {
+      "name": "leader-elector-a",
+      "nodeDescription": "Controller pod A running LeaderElector.Run() with local observedTime",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "apiserver-lease-store",
+            "timeoutMs": 10000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        { "kind": "DELAY", "params": { "durationMs": 15001 } }
+      ],
+      "outboundEdges": ["apiserver-lease-store"]
+    },
+    {
+      "name": "leader-elector-b",
+      "nodeDescription": "Controller pod B observing lease expiry via independent local clock",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "apiserver-lease-store",
+            "timeoutMs": 10000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        { "kind": "DUPLICATE", "params": { "count": 2 } }
+      ],
+      "outboundEdges": ["apiserver-lease-store"]
+    },
+    {
+      "name": "apiserver-lease-store",
+      "nodeDescription": "API Server Lease + unfenced downstream Cell",
+      "substrates": [
+        {
+          "vowel": "CELL",
+          "params": {
+            "persistence": "DURABLE",
+            "idempotencyEnforced": false,
+            "fencingTokenEnforced": false
+          }
+        },
+        {
+          "vowel": "LEASE",
+          "params": {
+            "maxCapacity": 1,
+            "ttlMs": 15000,
+            "overflowPolicy": "WAIT_TIMEOUT",
+            "heldDuringExternalChannel": true
+          }
+        }
+      ],
+      "outboundEdges": []
+    }
+  ]
+}
