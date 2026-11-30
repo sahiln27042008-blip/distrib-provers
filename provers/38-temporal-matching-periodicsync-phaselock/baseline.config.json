@@ -1,0 +1,24 @@
+{
+  "workflowId": "wf-temporal-matching-periodicsync",
+  "workflowName": "temporalio/temporal Matching periodicSync (fair_backlog_manager.go)",
+  "declaredInvariants": ["r04-network-idempotency", "native-channel-cascade"],
+  "nodes": [
+    {
+      "name": "matching-periodicsync-pool",
+      "nodeDescription": "Thousands of TaskQueuePartitionManagers running unjittered periodicSync loops",
+      "substrates": [
+        { "vowel": "CHANNEL", "params": { "targetNodeId": "matching-persistence-limiter", "timeoutMs": 1000, "idempotencyEnabled": false } }
+      ],
+      "consonants": [{ "kind": "SATURATE", "params": { "loadUnits": 1000 } }],
+      "outboundEdges": ["matching-persistence-limiter"]
+    },
+    {
+      "name": "matching-persistence-limiter",
+      "nodeDescription": "Per-host persistenceMaxQPS rate limiter and DB",
+      "substrates": [
+        { "vowel": "CELL", "params": { "persistence": "VOLATILE", "idempotencyEnforced": false, "fencingTokenEnforced": false } }
+      ],
+      "outboundEdges": []
+    }
+  ]
+}

@@ -63,6 +63,18 @@ Every prover in this repository contains two concrete layers:
 
 ---
 
+## Temporal Dual-Layer Verification Suite (DISTRIB + TLA+/TLC)
+
+| # | Target & Postmortem | Code Slice | TLA+ / TLC Proof | Command |
+|:---:|---|---|---|---|
+| **36** | **[Temporal Matching UserData Batch Coalesce](provers/36-temporal-matching-userdata-batch-coalesce/POSTMORTEM.md)** | `service/matching/matching_engine.go` | `NoFalseAckAndCacheDivergence` violated (`7` states); fixed `4` states `OK` | `npm run test:temporal-userdata` |
+| **37** | **[Temporal Transfer Queue Watermark Skip](provers/37-temporal-transfer-queue-watermark-skip/POSTMORTEM.md)** | `service/history/queues/convert.go` | `NoSkippedUndispatchedTask` violated (`4` states); fixed `17` states `OK` | `npm run test:temporal-watermark` |
+| **38** | **[Temporal Matching periodicSync Phase-Lock](provers/38-temporal-matching-periodicsync-phaselock/POSTMORTEM.md)** | `service/matching/fair_backlog_manager.go` | `BurstWithinBudget` violated (`2` states); fixed `3` states `OK` | `npm run test:temporal-periodicsync` |
+| **39** | **[Temporal Shard I/O Semaphore Deadlock Blindness](provers/39-temporal-shard-io-semaphore-deadlock-blind/POSTMORTEM.md)** | `service/history/shard/context_impl.go` | `NoSilentDeadlockBlindness` violated (`3` states); fixed `3` states `OK` | `npm run test:temporal-semaphore` |
+| **40** | **[Temporal WorkflowTaskTimeout DLQ Budget](provers/40-temporal-workflow-task-timeout-dlq-budget/POSTMORTEM.md)** | `service/history/queues/executable.go` | `NoTerminalDLQOnTransientDBOutage` violated (`7` states); fixed `4` states `OK` | `npm run test:temporal-dlq` |
+
+---
+
 ## Quickstart (Zero External Dependencies)
 
 All provers run natively on modern Node.js (v22.6.0+). No compilers, no `npm install`, and no external setup required.

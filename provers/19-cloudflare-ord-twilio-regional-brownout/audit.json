@@ -3,6 +3,7 @@
   "verdict": "BLOCKED",
   "status": "FAILURE_FOUND",
   "scenarioId": "wf-cloudflare-ord-twilio-brownout-2026",
+  "seed": 42817,
   "shortestDepth": 1,
   "minimalCounterexample": [
     {
@@ -16,15 +17,1777 @@
       "description": "SATURATE affects global-synthetic-healthcheck [vowel-2-1]"
     }
   ],
+  "minimalSteps": [
+    {
+      "consonantKind": "SATURATE",
+      "targetVowelId": "vowel-2-1",
+      "params": {
+        "loadUnits": 50
+      }
+    }
+  ],
+  "shrinkRatio": 1,
   "failurePath": "global-synthetic-healthcheck",
   "verdictSummary": "BLOCKED: Cloudflare Chicago ORD Edge Degradation & Twilio Regional Carrier Brownout [SATURATE on global-synthetic-healthcheck]",
   "violatedInvariants": [
     "native-lease-epoch-expiry",
     "native-channel-cascade"
   ],
+  "findings": [
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-0; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e95"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-0",
+          "expiredAt": 60008,
+          "newEpoch": 1
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-1; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e96"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-1",
+          "expiredAt": 60008,
+          "newEpoch": 2
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-2; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e97"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-2",
+          "expiredAt": 60008,
+          "newEpoch": 3
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-3; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e98"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-3",
+          "expiredAt": 60008,
+          "newEpoch": 4
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-4; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e99"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-4",
+          "expiredAt": 60008,
+          "newEpoch": 5
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-5; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e100"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-5",
+          "expiredAt": 60008,
+          "newEpoch": 6
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-6; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e101"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-6",
+          "expiredAt": 60008,
+          "newEpoch": 7
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-7; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e102"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-7",
+          "expiredAt": 60008,
+          "newEpoch": 8
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-8; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e103"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-8",
+          "expiredAt": 60008,
+          "newEpoch": 9
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-9; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e104"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-9",
+          "expiredAt": 60008,
+          "newEpoch": 10
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-10; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e105"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-10",
+          "expiredAt": 60008,
+          "newEpoch": 11
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-11; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e106"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-11",
+          "expiredAt": 60008,
+          "newEpoch": 12
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-12; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e107"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-12",
+          "expiredAt": 60008,
+          "newEpoch": 13
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-13; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e108"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-13",
+          "expiredAt": 60008,
+          "newEpoch": 14
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-14; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e109"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-14",
+          "expiredAt": 60008,
+          "newEpoch": 15
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-15; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e110"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-15",
+          "expiredAt": 60008,
+          "newEpoch": 16
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-16; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e111"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-16",
+          "expiredAt": 60008,
+          "newEpoch": 17
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-17; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e112"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-17",
+          "expiredAt": 60008,
+          "newEpoch": 18
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-18; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e113"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-18",
+          "expiredAt": 60008,
+          "newEpoch": 19
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-19; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e114"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-19",
+          "expiredAt": 60008,
+          "newEpoch": 20
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-20; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e115"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-20",
+          "expiredAt": 60008,
+          "newEpoch": 21
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-21; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e116"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-21",
+          "expiredAt": 60008,
+          "newEpoch": 22
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-22; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e117"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-22",
+          "expiredAt": 60008,
+          "newEpoch": 23
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-23; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e118"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-23",
+          "expiredAt": 60008,
+          "newEpoch": 24
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-24; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e119"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-24",
+          "expiredAt": 60008,
+          "newEpoch": 25
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-25; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e120"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-25",
+          "expiredAt": 60008,
+          "newEpoch": 26
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-26; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e121"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-26",
+          "expiredAt": 60008,
+          "newEpoch": 27
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-27; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e122"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-27",
+          "expiredAt": 60008,
+          "newEpoch": 28
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-28; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e123"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-28",
+          "expiredAt": 60008,
+          "newEpoch": 29
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-29; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e124"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-29",
+          "expiredAt": 60008,
+          "newEpoch": 30
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-30; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e125"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-30",
+          "expiredAt": 60008,
+          "newEpoch": 31
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-31; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e126"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-31",
+          "expiredAt": 60008,
+          "newEpoch": 32
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-32; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e127"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-32",
+          "expiredAt": 60008,
+          "newEpoch": 33
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-33; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e128"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-33",
+          "expiredAt": 60008,
+          "newEpoch": 34
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-34; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e129"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-34",
+          "expiredAt": 60008,
+          "newEpoch": 35
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-35; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e130"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-35",
+          "expiredAt": 60008,
+          "newEpoch": 36
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-36; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e131"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-36",
+          "expiredAt": 60008,
+          "newEpoch": 37
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-37; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e132"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-37",
+          "expiredAt": 60008,
+          "newEpoch": 38
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-38; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e133"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-38",
+          "expiredAt": 60008,
+          "newEpoch": 39
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-39; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e134"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-39",
+          "expiredAt": 60008,
+          "newEpoch": 40
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-40; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e135"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-40",
+          "expiredAt": 60008,
+          "newEpoch": 41
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-41; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e136"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-41",
+          "expiredAt": 60008,
+          "newEpoch": 42
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-42; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e137"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-42",
+          "expiredAt": 60008,
+          "newEpoch": 43
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-43; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e138"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-43",
+          "expiredAt": 60008,
+          "newEpoch": 44
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-44; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e139"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-44",
+          "expiredAt": 60008,
+          "newEpoch": 45
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-45; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e140"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-45",
+          "expiredAt": 60008,
+          "newEpoch": 46
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-46; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e141"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-46",
+          "expiredAt": 60008,
+          "newEpoch": 47
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-47; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e142"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-47",
+          "expiredAt": 60008,
+          "newEpoch": 48
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-48; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e143"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-48",
+          "expiredAt": 60008,
+          "newEpoch": 49
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-lease-epoch-expiry",
+      "pillar": "lease-fencing",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Lease vowel-2-1 expired for holder saturate-client-49; its fencing epoch advanced and the holder's write window lapsed.",
+      "evidence": {
+        "span_ids": [
+          "e144"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "leaseId": "vowel-2-1",
+          "actorId": "actor-2",
+          "holderActorId": "saturate-client-49",
+          "expiredAt": 60008,
+          "newEpoch": 50
+        }
+      },
+      "repro": "Hold lease vowel-2-1 beyond its TTL and observe the epoch advance.",
+      "suggested_fix": "Release the lease before its TTL or use fencing tokens to reject stale writes.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-channel-cascade",
+      "pillar": "dependency-isolation",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Channel send to actor actor-2 cascaded because target lease vowel-2-1 was saturated.",
+      "evidence": {
+        "span_ids": [
+          "e53"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "channelId": "vowel-1-1",
+          "sourceActorId": "actor-1",
+          "targetActorId": "actor-2",
+          "targetLeaseId": "vowel-2-1",
+          "targetLoad": 50,
+          "targetCapacity": 50,
+          "policy": "WAIT_TIMEOUT"
+        }
+      },
+      "repro": "Saturate target lease vowel-2-1 and execute a send through channel vowel-1-1.",
+      "suggested_fix": "Add backpressure or a circuit breaker on sends to saturated targets.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "native-channel-cascade",
+      "pillar": "dependency-isolation",
+      "status": "proven",
+      "severity": "critical",
+      "message": "Channel send to actor actor-2 cascaded because target lease vowel-2-1 was saturated.",
+      "evidence": {
+        "span_ids": [
+          "e74"
+        ],
+        "resource": "actor-2",
+        "details": {
+          "channelId": "channel-1-2",
+          "sourceActorId": "actor-1",
+          "targetActorId": "actor-2",
+          "targetLeaseId": "vowel-2-1",
+          "targetLoad": 50,
+          "targetCapacity": 50,
+          "policy": "WAIT_TIMEOUT"
+        }
+      },
+      "repro": "Saturate target lease vowel-2-1 and execute a send through channel channel-1-2.",
+      "suggested_fix": "Add backpressure or a circuit breaker on sends to saturated targets.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    },
+    {
+      "rule_id": "r10-unit-economics",
+      "pillar": "unit-economics",
+      "status": "unknown",
+      "severity": "warning",
+      "message": "Trace run root does not declare an explicit non-negative numeric budget.",
+      "evidence": {
+        "span_ids": [],
+        "details": {
+          "graph_roots": 1,
+          "declared_budget": null,
+          "budget_missing": true,
+          "cost_missing": false,
+          "graph_invalid": false
+        }
+      },
+      "repro": "Trace run root: record an explicit declared_budget and finite numeric cost for each model call used in the budget comparison.",
+      "suggested_fix": "Define an immutable per-run budget envelope and record finite numeric cost consumption against it before executing another model turn.",
+      "seed": 42817,
+      "minimalSteps": [
+        {
+          "consonantKind": "SATURATE",
+          "targetVowelId": "vowel-2-1",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "shrinkRatio": 1
+    }
+  ],
   "evaluationsCount": 4,
-  "durationMs": 29.423000000000002,
-  "fingerprint": "85436e8179f4cd62b170f9780641d44ba34be906ff200101d6a11c8cac4138af",
+  "durationMs": 262.9533,
+  "fingerprint": "e35bb3297f6580bbc5678dc472ca045af252b1f65b66d8264e35f2456138d390",
   "executiveSummary": "BLOCKED: Cloudflare Chicago ORD Edge Degradation & Twilio Regional Carrier Brownout; native-lease-epoch-expiry, native-channel-cascade violated on global-synthetic-healthcheck.",
   "graphCompleteness": {
     "complete": true,

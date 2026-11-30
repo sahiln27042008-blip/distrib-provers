@@ -1,0 +1,10 @@
+{
+  "name": "@distrib-provers/temporal-matching-periodicsync-phaselock",
+  "version": "1.0.0",
+  "description": "Deterministic Prover & TLA+/TLC Specs: temporalio/temporal Unjittered periodicSync Phase-Locking QPS Bursts",
+  "type": "module",
+  "private": true,
+  "scripts": { "test": "node src/test-harness.ts" },
+  "dependencies": {},
+  "engines": { "node": ">=22.6.0" }
+}

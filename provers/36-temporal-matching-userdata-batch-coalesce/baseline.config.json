@@ -1,0 +1,25 @@
+{
+  "workflowId": "wf-temporal-matching-userdata-batch",
+  "workflowName": "temporalio/temporal Matching UserData Batcher (matching_engine.go)",
+  "declaredInvariants": ["r04-network-idempotency", "native-lease-epoch-expiry"],
+  "nodes": [
+    {
+      "name": "matching-userdata-batcher",
+      "nodeDescription": "Keyed batcher coalescing concurrent UserData updates during partition ownership overlap",
+      "substrates": [
+        { "vowel": "CHANNEL", "params": { "targetNodeId": "matching-userdata-store", "timeoutMs": 500, "idempotencyEnabled": false } }
+      ],
+      "consonants": [{ "kind": "WIPE", "params": { "scope": "VOLATILE_CELLS" } }],
+      "outboundEdges": ["matching-userdata-store"]
+    },
+    {
+      "name": "matching-userdata-store",
+      "nodeDescription": "TaskQueue UserData persistence and manager cache",
+      "substrates": [
+        { "vowel": "CELL", "params": { "persistence": "VOLATILE", "idempotencyEnforced": false, "fencingTokenEnforced": false } },
+        { "vowel": "LEASE", "params": { "maxCapacity": 1, "ttlMs": 500, "overflowPolicy": "WAIT_TIMEOUT", "heldDuringExternalChannel": true } }
+      ],
+      "outboundEdges": []
+    }
+  ]
+}

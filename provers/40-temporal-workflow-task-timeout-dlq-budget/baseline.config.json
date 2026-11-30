@@ -1,0 +1,25 @@
+{
+  "workflowId": "wf-temporal-workflow-task-timeout-dlq",
+  "workflowName": "temporalio/temporal WorkflowTaskTimeout DLQ Budget (service/history/queues/executable.go)",
+  "declaredInvariants": ["r04-network-idempotency", "native-channel-cascade"],
+  "nodes": [
+    {
+      "name": "history-timer-executable",
+      "nodeDescription": "WorkflowTaskTimeoutTask executable with 70-attempt unexpectedErrorAttempts DLQ budget",
+      "substrates": [
+        { "vowel": "LOG", "params": { "maxCapacity": 100, "compactionLagMs": 500, "deduplicateOnCompact": false } },
+        { "vowel": "CHANNEL", "params": { "targetNodeId": "sql-history-store", "timeoutMs": 5000, "idempotencyEnabled": false } }
+      ],
+      "consonants": [{ "kind": "CORRUPT", "params": { "mode": "LOSSY_DROP" } }],
+      "outboundEdges": ["sql-history-store"]
+    },
+    {
+      "name": "sql-history-store",
+      "nodeDescription": "SQL History store returning serviceerror.Unavailable during transient Postgres outage",
+      "substrates": [
+        { "vowel": "CELL", "params": { "persistence": "VOLATILE", "idempotencyEnforced": false, "fencingTokenEnforced": false } }
+      ],
+      "outboundEdges": []
+    }
+  ]
+}

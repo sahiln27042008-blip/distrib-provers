@@ -1,0 +1,25 @@
+{
+  "workflowId": "wf-temporal-transfer-watermark",
+  "workflowName": "temporalio/temporal Transfer Queue Reader Watermark (service/history/queues/convert.go)",
+  "declaredInvariants": ["r04-network-idempotency", "native-channel-cascade"],
+  "nodes": [
+    {
+      "name": "history-transfer-reader",
+      "nodeDescription": "Transfer queue reader persisting exclusiveReaderHighWatermark across shard reload",
+      "substrates": [
+        { "vowel": "LOG", "params": { "maxCapacity": 100, "compactionLagMs": 500, "deduplicateOnCompact": false } },
+        { "vowel": "CHANNEL", "params": { "targetNodeId": "matching-dispatcher", "timeoutMs": 2000, "idempotencyEnabled": false } }
+      ],
+      "consonants": [{ "kind": "WIPE", "params": { "scope": "VOLATILE_CELLS" } }],
+      "outboundEdges": ["matching-dispatcher"]
+    },
+    {
+      "name": "matching-dispatcher",
+      "nodeDescription": "Matching service target receiving transfer tasks",
+      "substrates": [
+        { "vowel": "CELL", "params": { "persistence": "VOLATILE", "idempotencyEnforced": false, "fencingTokenEnforced": false } }
+      ],
+      "outboundEdges": []
+    }
+  ]
+}

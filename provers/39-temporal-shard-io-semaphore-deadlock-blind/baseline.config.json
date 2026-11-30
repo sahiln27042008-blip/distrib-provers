@@ -1,0 +1,25 @@
+{
+  "workflowId": "wf-temporal-shard-io-semaphore",
+  "workflowName": "temporalio/temporal Shard I/O Semaphore Deadlock Detector (service/history/shard/context_impl.go)",
+  "declaredInvariants": ["r04-network-idempotency", "native-lease-epoch-expiry"],
+  "nodes": [
+    {
+      "name": "history-shard-io-worker",
+      "nodeDescription": "Shard I/O worker holding semaphore token across blackholed SQL call",
+      "substrates": [
+        { "vowel": "CHANNEL", "params": { "targetNodeId": "shard-io-semaphore", "timeoutMs": 40000, "idempotencyEnabled": false } }
+      ],
+      "consonants": [{ "kind": "SEVER", "params": { "phase": "PRE_COMMIT" } }],
+      "outboundEdges": ["shard-io-semaphore"]
+    },
+    {
+      "name": "shard-io-semaphore",
+      "nodeDescription": "Shard(N)-io-semaphore pool with capacity K > 1 and 1-token deadlock detector probe",
+      "substrates": [
+        { "vowel": "CELL", "params": { "persistence": "VOLATILE", "idempotencyEnforced": false, "fencingTokenEnforced": false } },
+        { "vowel": "LEASE", "params": { "maxCapacity": 1, "ttlMs": 40000, "overflowPolicy": "WAIT_TIMEOUT", "heldDuringExternalChannel": true } }
+      ],
+      "outboundEdges": []
+    }
+  ]
+}

@@ -43,7 +43,12 @@
     "test:etcd-readindex": "cd provers/32-etcd-linearizable-readindex-pause && node src/test-harness.ts",
     "test:etcd-mutex": "cd provers/33-etcd-concurrency-mutex-lease-loss && node src/test-harness.ts",
     "test:etcd-watch": "cd provers/34-etcd-mvcc-watch-compaction-oom && node src/test-harness.ts",
-    "test:etcd-raft": "cd provers/35-etcd-raft-hardstate-persist-race && node src/test-harness.ts"
+    "test:etcd-raft": "cd provers/35-etcd-raft-hardstate-persist-race && node src/test-harness.ts",
+    "test:temporal-userdata": "cd provers/36-temporal-matching-userdata-batch-coalesce && node src/test-harness.ts",
+    "test:temporal-watermark": "cd provers/37-temporal-transfer-queue-watermark-skip && node src/test-harness.ts",
+    "test:temporal-periodicsync": "cd provers/38-temporal-matching-periodicsync-phaselock && node src/test-harness.ts",
+    "test:temporal-semaphore": "cd provers/39-temporal-shard-io-semaphore-deadlock-blind && node src/test-harness.ts",
+    "test:temporal-dlq": "cd provers/40-temporal-workflow-task-timeout-dlq-budget && node src/test-harness.ts"
   },
   "keywords": [
     "distributed-systems",
