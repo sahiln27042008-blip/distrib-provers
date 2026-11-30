@@ -35,6 +35,19 @@ Every prover in this repository contains two concrete layers:
 | **08** | **[Airbyte Cloud Major Outage & Shutdown](provers/08-airbyte-cloud-blackout)** | 24h cloud control plane shutdown; stale RAG knowledge | HTTP 502 loses in-flight sync records | `APPROVED` (1,123 evals in 3.0s) |
 | **09** | **[i3D.net Montreal Datacenter Partition](provers/09-i3dnet-montreal-partition)** | 11h bare-metal cluster deadlock after network healing | L3 healed but L7 RPC remains deadlocked | `APPROVED` (1,123 evals in 2.6s) |
 | **10** | **[Railway Cloud Control-Plane Isolation](provers/10-railway-controlplane-isolation)** | Lateral microservice tenant boundary traversal | Unfenced tokens permit workspace leakage | `APPROVED` (1,123 evals in 2.7s) |
+| **11–19, 24–25** | **Cloudflare, GitHub, AWS, PocketOS, PSN, Fluidkey, OpenRouter, Claude Code, Spike.sh** | Multi-surface DB starvation, recursive loops, regional brownouts | Executable unpatched vs. patched harnesses | `APPROVED` |
+
+---
+
+## Kubernetes Dual-Layer Verification Suite (DISTRIB + TLA+/TLC)
+
+| # | Target & Postmortem | Code Slice | TLA+ / TLC Proof | Command |
+|:---:|---|---|---|---|
+| **26** | **[client-go Leader Election](provers/26-kubernetes-client-go-leaderelection/POSTMORTEM.md)** | `tools/leaderelection/leaderelection.go` | `AtMostOneLeader` violated at depth 7; fenced `6,413,507` states `OK` | `npm run test:k8s-leader` |
+| **27** | **[Kubelet StatusManager 404 Loop](provers/27-kubernetes-kubelet-status-404/POSTMORTEM.md)** | `pkg/kubelet/status/status_manager.go` | `Bounded404Retries` violated at depth 4; fixed `8` states `OK` | `npm run test:k8s-status` |
+| **28** | **[NodeLifecycle Disruption Race](provers/28-kubernetes-nodelifecycle-disruption-race/POSTMORTEM.md)** | `pkg/controller/nodelifecycle/node_lifecycle_controller.go` | `NoTaintDuringFullDisruption` violated at depth 5; fixed `21` states `OK` | `npm run test:k8s-nodelifecycle` |
+| **29** | **[API Server WatchCache Buffer](provers/29-kubernetes-apiserver-watchcache-buffer/POSTMORTEM.md)** | `staging/src/k8s.io/apiserver/pkg/storage/cacher/watch_cache.go` | `NoBufferEvictionMiss` violated at depth 4; fixed `15` states `OK` | `npm run test:k8s-watchcache` |
+| **30** | **[Scheduler In-Flight vs. activeQ](provers/30-kubernetes-scheduler-inflight-duplication/POSTMORTEM.md)** | `pkg/scheduler/schedule_one.go` | `AtMostOneBind` violated at depth 4; fixed `5` states `OK` | `npm run test:k8s-scheduler` |
 
 ---
 
