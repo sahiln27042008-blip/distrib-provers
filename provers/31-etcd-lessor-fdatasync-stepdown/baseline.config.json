@@ -1,0 +1,25 @@
+{
+  "workflowId": "wf-etcd-lessor-stepdown",
+  "workflowName": "etcd-io/etcd Lessor fdatasync Step-Down (server/lease/lessor.go)",
+  "declaredInvariants": ["r04-network-idempotency", "native-lease-epoch-expiry"],
+  "nodes": [
+    {
+      "name": "demoted-leader-lessor",
+      "nodeDescription": "Old leader lessor stalled in fdatasync firing stale Revoke after step-down",
+      "substrates": [
+        { "vowel": "CHANNEL", "params": { "targetNodeId": "raft-lease-store", "timeoutMs": 5000, "idempotencyEnabled": false } }
+      ],
+      "consonants": [{ "kind": "DELAY", "params": { "durationMs": 6000 } }],
+      "outboundEdges": ["raft-lease-store"]
+    },
+    {
+      "name": "raft-lease-store",
+      "nodeDescription": "etcd Raft lease store",
+      "substrates": [
+        { "vowel": "CELL", "params": { "persistence": "DURABLE", "idempotencyEnforced": false, "fencingTokenEnforced": false } },
+        { "vowel": "LEASE", "params": { "maxCapacity": 1, "ttlMs": 5000, "overflowPolicy": "WAIT_TIMEOUT", "heldDuringExternalChannel": true } }
+      ],
+      "outboundEdges": []
+    }
+  ]
+}

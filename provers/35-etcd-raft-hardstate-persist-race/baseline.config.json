@@ -1,0 +1,25 @@
+{
+  "workflowId": "wf-etcd-raft-hardstate",
+  "workflowName": "etcd-io/raft Ready Loop (rawnode.go)",
+  "declaredInvariants": ["r04-network-idempotency", "native-lease-epoch-expiry"],
+  "nodes": [
+    {
+      "name": "raft-network-sender",
+      "nodeDescription": "SendMessages racing ahead of PersistHardState in RawNode Ready loop",
+      "substrates": [
+        { "vowel": "CHANNEL", "params": { "targetNodeId": "raft-hardstate-wal", "timeoutMs": 5000, "idempotencyEnabled": false } }
+      ],
+      "consonants": [{ "kind": "WIPE", "params": { "scope": "VOLATILE_CELLS" } }],
+      "outboundEdges": ["raft-hardstate-wal"]
+    },
+    {
+      "name": "raft-hardstate-wal",
+      "nodeDescription": "Raft HardState (term, votedFor) storage",
+      "substrates": [
+        { "vowel": "CELL", "params": { "persistence": "VOLATILE", "idempotencyEnforced": false, "fencingTokenEnforced": false } },
+        { "vowel": "LEASE", "params": { "maxCapacity": 1, "ttlMs": 5000, "overflowPolicy": "WAIT_TIMEOUT", "heldDuringExternalChannel": true } }
+      ],
+      "outboundEdges": []
+    }
+  ]
+}

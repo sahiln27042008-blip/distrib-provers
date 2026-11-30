@@ -1,0 +1,25 @@
+{
+  "workflowId": "wf-etcd-readindex-pause",
+  "workflowName": "etcd-io/etcd Linearizable ReadIndex (server/etcdserver/v3_server.go)",
+  "declaredInvariants": ["r04-network-idempotency", "native-channel-cascade"],
+  "nodes": [
+    {
+      "name": "etcd-read-follower",
+      "nodeDescription": "Paused follower serving read without quorum readIndex <= appliedIndex wait",
+      "substrates": [
+        { "vowel": "CHANNEL", "params": { "targetNodeId": "etcd-raft-quorum", "timeoutMs": 5000, "idempotencyEnabled": false } }
+      ],
+      "consonants": [{ "kind": "DELAY", "params": { "durationMs": 6000 } }],
+      "outboundEdges": ["etcd-raft-quorum"]
+    },
+    {
+      "name": "etcd-raft-quorum",
+      "nodeDescription": "etcd committed revision store",
+      "substrates": [
+        { "vowel": "CELL", "params": { "persistence": "DURABLE", "idempotencyEnforced": false, "fencingTokenEnforced": false } },
+        { "vowel": "LEASE", "params": { "maxCapacity": 10, "ttlMs": 5000, "overflowPolicy": "WAIT_TIMEOUT" } }
+      ],
+      "outboundEdges": []
+    }
+  ]
+}

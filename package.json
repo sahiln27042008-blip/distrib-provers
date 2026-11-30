@@ -38,7 +38,12 @@
     "test:k8s-status": "cd provers/27-kubernetes-kubelet-status-404 && node src/test-harness.ts",
     "test:k8s-nodelifecycle": "cd provers/28-kubernetes-nodelifecycle-disruption-race && node src/test-harness.ts",
     "test:k8s-watchcache": "cd provers/29-kubernetes-apiserver-watchcache-buffer && node src/test-harness.ts",
-    "test:k8s-scheduler": "cd provers/30-kubernetes-scheduler-inflight-duplication && node src/test-harness.ts"
+    "test:k8s-scheduler": "cd provers/30-kubernetes-scheduler-inflight-duplication && node src/test-harness.ts",
+    "test:etcd-lessor": "cd provers/31-etcd-lessor-fdatasync-stepdown && node src/test-harness.ts",
+    "test:etcd-readindex": "cd provers/32-etcd-linearizable-readindex-pause && node src/test-harness.ts",
+    "test:etcd-mutex": "cd provers/33-etcd-concurrency-mutex-lease-loss && node src/test-harness.ts",
+    "test:etcd-watch": "cd provers/34-etcd-mvcc-watch-compaction-oom && node src/test-harness.ts",
+    "test:etcd-raft": "cd provers/35-etcd-raft-hardstate-persist-race && node src/test-harness.ts"
   },
   "keywords": [
     "distributed-systems",

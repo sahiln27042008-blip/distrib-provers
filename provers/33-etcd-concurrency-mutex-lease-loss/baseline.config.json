@@ -1,0 +1,25 @@
+{
+  "workflowId": "wf-etcd-mutex-lease-loss",
+  "workflowName": "etcd-io/etcd Client-Side Mutex (client/v3/concurrency/mutex.go)",
+  "declaredInvariants": ["r04-network-idempotency", "native-lease-epoch-expiry"],
+  "nodes": [
+    {
+      "name": "mutex-client-a",
+      "nodeDescription": "Client A holding session lease across external critical-section writes",
+      "substrates": [
+        { "vowel": "CHANNEL", "params": { "targetNodeId": "etcd-kv-lock-store", "timeoutMs": 5000, "idempotencyEnabled": false } }
+      ],
+      "consonants": [{ "kind": "DELAY", "params": { "durationMs": 6000 } }],
+      "outboundEdges": ["etcd-kv-lock-store"]
+    },
+    {
+      "name": "etcd-kv-lock-store",
+      "nodeDescription": "etcd KV + Session Lease store",
+      "substrates": [
+        { "vowel": "CELL", "params": { "persistence": "DURABLE", "idempotencyEnforced": false, "fencingTokenEnforced": false } },
+        { "vowel": "LEASE", "params": { "maxCapacity": 1, "ttlMs": 5000, "overflowPolicy": "WAIT_TIMEOUT", "heldDuringExternalChannel": true } }
+      ],
+      "outboundEdges": []
+    }
+  ]
+}

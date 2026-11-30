@@ -1,0 +1,10 @@
+{
+  "name": "@distrib-provers/etcd-concurrency-mutex-lease-loss",
+  "version": "1.0.0",
+  "description": "Deterministic Prover & TLA+/TLC Specs: etcd Client-Side Concurrency Mutex Session Lease Loss",
+  "type": "module",
+  "private": true,
+  "scripts": { "test": "node src/test-harness.ts" },
+  "dependencies": {},
+  "engines": { "node": ">=22.6.0" }
+}

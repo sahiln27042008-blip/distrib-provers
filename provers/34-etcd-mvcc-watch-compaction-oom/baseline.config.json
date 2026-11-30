@@ -1,0 +1,26 @@
+{
+  "workflowId": "wf-etcd-mvcc-watch-compaction",
+  "workflowName": "etcd-io/etcd MVCC WatchableStore (server/storage/mvcc/watchable_store.go)",
+  "declaredInvariants": ["r04-network-idempotency", "native-channel-cascade"],
+  "nodes": [
+    {
+      "name": "mvcc-sync-watchers",
+      "nodeDescription": "syncWatchersLoop() pushing batches to slow watcher channel",
+      "substrates": [
+        { "vowel": "CHANNEL", "params": { "targetNodeId": "slow-watcher-buffer", "timeoutMs": 5000, "idempotencyEnabled": false } }
+      ],
+      "consonants": [{ "kind": "DUPLICATE", "params": { "count": 4 } }],
+      "outboundEdges": ["slow-watcher-buffer"]
+    },
+    {
+      "name": "slow-watcher-buffer",
+      "nodeDescription": "MVCC log + victim watcher channel buffer",
+      "substrates": [
+        { "vowel": "LOG", "params": { "maxCapacity": 100, "compactionLagMs": 1000, "deduplicateOnCompact": false } },
+        { "vowel": "CELL", "params": { "persistence": "VOLATILE", "idempotencyEnforced": false, "fencingTokenEnforced": false } },
+        { "vowel": "LEASE", "params": { "maxCapacity": 10, "ttlMs": 5000, "overflowPolicy": "WAIT_TIMEOUT" } }
+      ],
+      "outboundEdges": []
+    }
+  ]
+}

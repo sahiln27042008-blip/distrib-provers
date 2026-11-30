@@ -51,6 +51,18 @@ Every prover in this repository contains two concrete layers:
 
 ---
 
+## etcd & Raft Dual-Layer Verification Suite (DISTRIB + TLA+/TLC)
+
+| # | Target & Postmortem | Code Slice | TLA+ / TLC Proof | Command |
+|:---:|---|---|---|---|
+| **31** | **[etcd Lessor fdatasync Step-Down](provers/31-etcd-lessor-fdatasync-stepdown/POSTMORTEM.md)** | `server/lease/lessor.go` | `NoStaleRevokeAfterRenew` violated at depth 4; fixed `11` states `OK` | `npm run test:etcd-lessor` |
+| **32** | **[etcd Linearizable ReadIndex Pause](provers/32-etcd-linearizable-readindex-pause/POSTMORTEM.md)** | `server/etcdserver/v3_server.go` | `LinearizableRead` violated at depth 4; fixed `20` states `OK` | `npm run test:etcd-readindex` |
+| **33** | **[etcd Concurrency Mutex Lease Loss](provers/33-etcd-concurrency-mutex-lease-loss/POSTMORTEM.md)** | `client/v3/concurrency/mutex.go` | `MutualExclusion` violated at depth 4; fixed `3,957` states `OK` | `npm run test:etcd-mutex` |
+| **34** | **[etcd MVCC Watch Compaction](provers/34-etcd-mvcc-watch-compaction-oom/POSTMORTEM.md)** | `server/storage/mvcc/watchable_store.go` | `BoundedVictimBacklog` violated at depth 4; fixed `4` states `OK` | `npm run test:etcd-watch` |
+| **35** | **[etcd-io/raft HardState Persist Race](provers/35-etcd-raft-hardstate-persist-race/POSTMORTEM.md)** | `rawnode.go` | `ElectionSafety` violated at depth 8 (`6,514` states); fixed `544` states `OK` | `npm run test:etcd-raft` |
+
+---
+
 ## Quickstart (Zero External Dependencies)
 
 All provers run natively on modern Node.js (v22.6.0+). No compilers, no `npm install`, and no external setup required.
