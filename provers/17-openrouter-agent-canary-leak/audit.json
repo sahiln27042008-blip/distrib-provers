@@ -23,7 +23,7 @@
     "native-channel-cascade"
   ],
   "evaluationsCount": 4,
-  "durationMs": 28.65009999999998,
+  "durationMs": 28.490400000000022,
   "fingerprint": "52ef367a2cad54d2e179a297eb756c0135f95d95194ac5fe4016363359ac0b33",
   "executiveSummary": "BLOCKED: OpenRouter Canary Prompt Breach & AI Agent Public Git Secret Leakage; native-lease-epoch-expiry, native-channel-cascade violated on ai-aggregator-router.",
   "graphCompleteness": {

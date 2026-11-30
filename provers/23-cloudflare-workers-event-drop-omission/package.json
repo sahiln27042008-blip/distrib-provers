@@ -1,0 +1,14 @@
+{
+  "name": "@distrib-provers/cloudflare-workers-event-drop-omission",
+  "version": "1.0.0",
+  "description": "Deterministic Prover: Cloudflare Magic Transit & Workers Event-Subscription Silent Drops",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

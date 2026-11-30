@@ -1,0 +1,119 @@
+{
+  "workflowId": "wf-azure-apim-classic-theft-2026",
+  "workflowName": "Azure APIM Classic Management-Plane Secret Exposure & Non-Expiring Token Blast Radius",
+  "declaredInvariants": [
+    "native-channel-cascade",
+    "native-lease-epoch-expiry",
+    "r04-network-idempotency"
+  ],
+  "nodes": [
+    {
+      "name": "external-scanner-probe",
+      "nodeDescription": "Threat actors scanning misconfigured Azure APIM Classic instances exposing management-plane endpoints",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "apim-classic-management-plane",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "DUPLICATE",
+          "params": {
+            "count": 4
+          }
+        }
+      ],
+      "outboundEdges": [
+        "apim-classic-management-plane"
+      ]
+    },
+    {
+      "name": "apim-classic-management-plane",
+      "nodeDescription": "Legacy APIM Classic control plane exposing Named Values, OIDC client secrets, and subscription keys",
+      "substrates": [
+        {
+          "vowel": "LEASE",
+          "params": {
+            "maxCapacity": 50,
+            "ttlMs": 5000,
+            "overflowPolicy": "WAIT_TIMEOUT"
+          }
+        },
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "named-values-secret-vault",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "SATURATE",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "outboundEdges": [
+        "named-values-secret-vault"
+      ]
+    },
+    {
+      "name": "named-values-secret-vault",
+      "nodeDescription": "Long-lived static Named Values and OIDC secrets stored without short-TTL lease rotation",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "energy-backend-services",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "CORRUPT",
+          "params": {
+            "mode": "SCHEMA_DRIFT"
+          }
+        }
+      ],
+      "outboundEdges": [
+        "energy-backend-services"
+      ]
+    },
+    {
+      "name": "energy-backend-services",
+      "nodeDescription": "Downstream enterprise backends (Equinor / Skagerak Energi) accepting replayed static OIDC/subscription secrets",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "external-scanner-probe",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "SEVER",
+          "params": {
+            "phase": "PRE_COMMIT"
+          }
+        }
+      ],
+      "outboundEdges": [
+        "external-scanner-probe"
+      ]
+    }
+  ]
+}

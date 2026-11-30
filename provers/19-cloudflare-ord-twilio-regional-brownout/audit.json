@@ -23,7 +23,7 @@
     "native-channel-cascade"
   ],
   "evaluationsCount": 4,
-  "durationMs": 29.901399999999995,
+  "durationMs": 29.423000000000002,
   "fingerprint": "85436e8179f4cd62b170f9780641d44ba34be906ff200101d6a11c8cac4138af",
   "executiveSummary": "BLOCKED: Cloudflare Chicago ORD Edge Degradation & Twilio Regional Carrier Brownout; native-lease-epoch-expiry, native-channel-cascade violated on global-synthetic-healthcheck.",
   "graphCompleteness": {

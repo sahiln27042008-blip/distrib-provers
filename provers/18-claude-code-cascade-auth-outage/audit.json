@@ -23,7 +23,7 @@
     "native-channel-cascade"
   ],
   "evaluationsCount": 4,
-  "durationMs": 31.013900000000007,
+  "durationMs": 38.447100000000034,
   "fingerprint": "7829bf47d7fce85f7b7066d9949c8963d93939c2241e1532456a1566b7be3936",
   "executiveSummary": "BLOCKED: Claude Code Auth Service Outage & Multi-Service Agent Cascade Risk; native-lease-epoch-expiry, native-channel-cascade violated on code-auth-microservice.",
   "graphCompleteness": {

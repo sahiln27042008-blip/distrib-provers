@@ -1,0 +1,119 @@
+{
+  "workflowId": "wf-hexpm-deserialized-struct-rce-2026",
+  "workflowName": "Hex.pm Deserialized Struct Error-Path RCE & Rolling Restart Skew",
+  "declaredInvariants": [
+    "native-channel-cascade",
+    "native-lease-epoch-expiry",
+    "r04-network-idempotency"
+  ],
+  "nodes": [
+    {
+      "name": "unauthenticated-erlang-ingress",
+      "nodeDescription": "Unauthenticated POST requests carrying application/vnd.hex+erlang ETF payloads with __struct__ maps",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "plug-method-override-parser",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "DUPLICATE",
+          "params": {
+            "count": 4
+          }
+        }
+      ],
+      "outboundEdges": [
+        "plug-method-override-parser"
+      ]
+    },
+    {
+      "name": "plug-method-override-parser",
+      "nodeDescription": "Pre-auth Erlang term decoder allowing arbitrary __struct__ maps before Plug.MethodOverride fetch/2 raises UndefinedFunctionError",
+      "substrates": [
+        {
+          "vowel": "LEASE",
+          "params": {
+            "maxCapacity": 50,
+            "ttlMs": 5000,
+            "overflowPolicy": "WAIT_TIMEOUT"
+          }
+        },
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "sentry-inspect-logger",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "SATURATE",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "outboundEdges": [
+        "sentry-inspect-logger"
+      ]
+    },
+    {
+      "name": "sentry-inspect-logger",
+      "nodeDescription": "Exception logging pipeline invoking polymorphic Inspect protocol on stack-frame Ecto.Query.DynamicExpr and DBConnection.Stream",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "beam-vm-runtime",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "CORRUPT",
+          "params": {
+            "mode": "SCHEMA_DRIFT"
+          }
+        }
+      ],
+      "outboundEdges": [
+        "beam-vm-runtime"
+      ]
+    },
+    {
+      "name": "beam-vm-runtime",
+      "nodeDescription": "BEAM web nodes including 3 newly restarted nodes booted on unpatched artifact during 18:28 UTC rolling restart",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "unauthenticated-erlang-ingress",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "SEVER",
+          "params": {
+            "phase": "PRE_COMMIT"
+          }
+        }
+      ],
+      "outboundEdges": [
+        "unauthenticated-erlang-ingress"
+      ]
+    }
+  ]
+}

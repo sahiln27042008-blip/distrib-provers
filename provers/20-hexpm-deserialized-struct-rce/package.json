@@ -1,0 +1,14 @@
+{
+  "name": "@distrib-provers/hexpm-deserialized-struct-rce",
+  "version": "1.0.0",
+  "description": "Deterministic Prover: Hex.pm RCE via Deserialized Structs, Inspect Logger & Restart Build Skew",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

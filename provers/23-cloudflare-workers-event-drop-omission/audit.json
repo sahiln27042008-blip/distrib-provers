@@ -1,0 +1,45 @@
+{
+  "success": true,
+  "verdict": "BLOCKED",
+  "status": "FAILURE_FOUND",
+  "scenarioId": "wf-cloudflare-workers-event-drop-2026",
+  "shortestDepth": 1,
+  "minimalCounterexample": [
+    {
+      "consonantKind": "SATURATE",
+      "targetVowelId": "vowel-2-1",
+      "params": {
+        "loadUnits": 50
+      },
+      "targetName": "workers-control-plane-api",
+      "businessTarget": "workers-control-plane-api",
+      "description": "SATURATE affects workers-control-plane-api [vowel-2-1]"
+    }
+  ],
+  "failurePath": "workers-control-plane-api",
+  "verdictSummary": "BLOCKED: Cloudflare Magic Transit & Workers API Inconsistency and Silent Event-Subscription Drops [SATURATE on workers-control-plane-api]",
+  "violatedInvariants": [
+    "native-lease-epoch-expiry",
+    "native-channel-cascade"
+  ],
+  "evaluationsCount": 4,
+  "durationMs": 24.493900000000025,
+  "fingerprint": "c1399ee0ca24e499ef226f7b4c46a2fd4252f811de1e2ee0ed3bb72a69bbe65a",
+  "executiveSummary": "BLOCKED: Cloudflare Magic Transit & Workers API Inconsistency and Silent Event-Subscription Drops; native-lease-epoch-expiry, native-channel-cascade violated on workers-control-plane-api.",
+  "graphCompleteness": {
+    "complete": true,
+    "unresolvedEdges": []
+  },
+  "counterexampleSummary": [
+    {
+      "consonantKind": "SATURATE",
+      "targetVowelId": "vowel-2-1",
+      "params": {
+        "loadUnits": 50
+      },
+      "targetName": "workers-control-plane-api",
+      "businessTarget": "workers-control-plane-api",
+      "description": "SATURATE affects workers-control-plane-api [vowel-2-1]"
+    }
+  ]
+}

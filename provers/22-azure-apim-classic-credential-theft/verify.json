@@ -1,0 +1,22 @@
+{
+  "success": true,
+  "verdict": "APPROVED",
+  "verdictSummary": "APPROVED: Azure APIM Classic Management-Plane Secret Exposure & Non-Expiring Token Blast Radius - Invariant verified under enforce_idempotency+zero_hold_lease+fencing_token_enabled+shed_at_threshold",
+  "status": "NO_FAILURE_WITHIN_BOUND",
+  "scenarioId": "wf-azure-apim-classic-theft-2026",
+  "ablation": "enforce_idempotency+zero_hold_lease+fencing_token_enabled+shed_at_threshold",
+  "ablations": [
+    "enforce_idempotency",
+    "zero_hold_lease",
+    "fencing_token_enabled",
+    "shed_at_threshold"
+  ],
+  "immuneUpToDepth": 2,
+  "regressionCheck": "PASSED",
+  "shortestDepth": null,
+  "minimalCounterexample": [],
+  "failurePath": "",
+  "violatedInvariants": [],
+  "evaluationsCount": 1807,
+  "durationMs": 875.3593000000001
+}

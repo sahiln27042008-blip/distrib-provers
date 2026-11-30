@@ -1,0 +1,119 @@
+{
+  "workflowId": "wf-cloudflare-workers-event-drop-2026",
+  "workflowName": "Cloudflare Magic Transit & Workers API Inconsistency and Silent Event-Subscription Drops",
+  "declaredInvariants": [
+    "native-channel-cascade",
+    "native-lease-epoch-expiry",
+    "r04-network-idempotency"
+  ],
+  "nodes": [
+    {
+      "name": "ci-cd-worker-deployers",
+      "nodeDescription": "CI/CD pipelines and agent orchestrators mutating Cloudflare Workers deployments",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "workers-control-plane-api",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "DUPLICATE",
+          "params": {
+            "count": 4
+          }
+        }
+      ],
+      "outboundEdges": [
+        "workers-control-plane-api"
+      ]
+    },
+    {
+      "name": "workers-control-plane-api",
+      "nodeDescription": "Workers API returning delayed and inconsistent state responses across control-plane replicas",
+      "substrates": [
+        {
+          "vowel": "LEASE",
+          "params": {
+            "maxCapacity": 50,
+            "ttlMs": 5000,
+            "overflowPolicy": "WAIT_TIMEOUT"
+          }
+        },
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "event-subscription-bus",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "SATURATE",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "outboundEdges": [
+        "event-subscription-bus"
+      ]
+    },
+    {
+      "name": "event-subscription-bus",
+      "nodeDescription": "Event Subscription emitter silently dropping change webhooks when Workers state mutates",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "downstream-reconcilers",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "SEVER",
+          "params": {
+            "phase": "POST_COMMIT"
+          }
+        }
+      ],
+      "outboundEdges": [
+        "downstream-reconcilers"
+      ]
+    },
+    {
+      "name": "downstream-reconcilers",
+      "nodeDescription": "Downstream orchestrators stuck with stale deployment state due to silent event omission and Magic Transit lag",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "ci-cd-worker-deployers",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "CORRUPT",
+          "params": {
+            "mode": "SCHEMA_DRIFT"
+          }
+        }
+      ],
+      "outboundEdges": [
+        "ci-cd-worker-deployers"
+      ]
+    }
+  ]
+}

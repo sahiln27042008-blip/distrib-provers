@@ -1,0 +1,43 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 4 and seed 8574501348818991223 with 8 workers on 8 cores with 2018MB heap and 64MB offheap memory [pid: 17480] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file G:\DISTRIBHUNTER\distrib-provers\provers\20-hexpm-deserialized-struct-rce\tla\HexpmStructRce.tla
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-942223129595960066\Naturals.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.11.280056/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-942223129595960066\_TLCTrace.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.11.280056/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-942223129595960066\TLC.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.11.280056/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-942223129595960066\TLCExt.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.11.280056/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-942223129595960066\Sequences.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.11.280056/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-942223129595960066\FiniteSets.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.11.280056/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-942223129595960066\Integers.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.11.280056/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module HexpmStructRce
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module HexpmStructRce
+Starting... (2026-11-30 18:28:17)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-11-30 18:28:17.
+Error: Invariant NoRceOrUnpatchedNode is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ loggerExecutedRce = FALSE
+/\ nodePatched = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+/\ payloadDecoded = FALSE
+
+State 2: <DecodeStructPayload(n1) line 20, col 5 to line 23, col 28 of module HexpmStructRce>
+/\ loggerExecutedRce = TRUE
+/\ nodePatched = (n1 :> FALSE @@ n2 :> FALSE @@ n3 :> FALSE)
+/\ payloadDecoded = TRUE
+
+2 states generated, 2 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 2.
+Finished in 01s at (2026-11-30 18:28:18)
+Trace exploration spec path: .\HexpmStructRce_TTrace_1796043496.tla
+

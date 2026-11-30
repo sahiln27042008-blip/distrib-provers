@@ -1,0 +1,63 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 7 and seed 4700489099348479150 with 8 workers on 8 cores with 2018MB heap and 64MB offheap memory [pid: 6456] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file G:\DISTRIBHUNTER\distrib-provers\provers\25-github-shared-db-cascade\tla\GithubSharedDbCascade.tla
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-10337525887435974387\Naturals.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.11.280056/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-10337525887435974387\_TLCTrace.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.11.280056/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-10337525887435974387\TLC.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.11.280056/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-10337525887435974387\TLCExt.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.11.280056/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-10337525887435974387\Sequences.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.11.280056/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-10337525887435974387\FiniteSets.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.11.280056/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-10337525887435974387\Integers.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.11.280056/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module GithubSharedDbCascade
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module GithubSharedDbCascade
+Starting... (2026-11-30 18:28:45)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-11-30 18:28:46.
+Error: Invariant NoMultiSurfaceStarvation is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ actionsConns = 0
+/\ prConns = 0
+/\ prStarved = FALSE
+
+State 2: <ActionsFlood line 22, col 9 to line 25, col 43 of module GithubSharedDbCascade>
+/\ actionsConns = 1
+/\ prConns = 0
+/\ prStarved = FALSE
+
+State 3: <ActionsFlood line 22, col 9 to line 25, col 43 of module GithubSharedDbCascade>
+/\ actionsConns = 2
+/\ prConns = 0
+/\ prStarved = FALSE
+
+State 4: <ActionsFlood line 22, col 9 to line 25, col 43 of module GithubSharedDbCascade>
+/\ actionsConns = 3
+/\ prConns = 0
+/\ prStarved = FALSE
+
+State 5: <ActionsFlood line 22, col 9 to line 25, col 43 of module GithubSharedDbCascade>
+/\ actionsConns = 4
+/\ prConns = 0
+/\ prStarved = FALSE
+
+State 6: <PrOrGitQuery line 28, col 5 to line 32, col 47 of module GithubSharedDbCascade>
+/\ actionsConns = 4
+/\ prConns = 0
+/\ prStarved = TRUE
+
+30 states generated, 20 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 6.
+Finished in 01s at (2026-11-30 18:28:46)
+Trace exploration spec path: .\GithubSharedDbCascade_TTrace_1796043524.tla
+

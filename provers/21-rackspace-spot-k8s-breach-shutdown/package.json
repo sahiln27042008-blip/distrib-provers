@@ -1,0 +1,14 @@
+{
+  "name": "@distrib-provers/rackspace-spot-k8s-breach-shutdown",
+  "version": "1.0.0",
+  "description": "Deterministic Prover: Rackspace Spot Multi-Tenant Kubernetes Secret Breach & Forced Shutdown",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

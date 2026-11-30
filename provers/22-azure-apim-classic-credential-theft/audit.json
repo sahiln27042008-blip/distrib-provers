@@ -1,0 +1,45 @@
+{
+  "success": true,
+  "verdict": "BLOCKED",
+  "status": "FAILURE_FOUND",
+  "scenarioId": "wf-azure-apim-classic-theft-2026",
+  "shortestDepth": 1,
+  "minimalCounterexample": [
+    {
+      "consonantKind": "SATURATE",
+      "targetVowelId": "vowel-2-1",
+      "params": {
+        "loadUnits": 50
+      },
+      "targetName": "apim-classic-management-plane",
+      "businessTarget": "apim-classic-management-plane",
+      "description": "SATURATE affects apim-classic-management-plane [vowel-2-1]"
+    }
+  ],
+  "failurePath": "apim-classic-management-plane",
+  "verdictSummary": "BLOCKED: Azure APIM Classic Management-Plane Secret Exposure & Non-Expiring Token Blast Radius [SATURATE on apim-classic-management-plane]",
+  "violatedInvariants": [
+    "native-lease-epoch-expiry",
+    "native-channel-cascade"
+  ],
+  "evaluationsCount": 4,
+  "durationMs": 24.19640000000001,
+  "fingerprint": "7aaf3e9d7bdc438cbeddde8bbbc32c0f294c0931f070ed12a27ddec5874f760c",
+  "executiveSummary": "BLOCKED: Azure APIM Classic Management-Plane Secret Exposure & Non-Expiring Token Blast Radius; native-lease-epoch-expiry, native-channel-cascade violated on apim-classic-management-plane.",
+  "graphCompleteness": {
+    "complete": true,
+    "unresolvedEdges": []
+  },
+  "counterexampleSummary": [
+    {
+      "consonantKind": "SATURATE",
+      "targetVowelId": "vowel-2-1",
+      "params": {
+        "loadUnits": 50
+      },
+      "targetName": "apim-classic-management-plane",
+      "businessTarget": "apim-classic-management-plane",
+      "description": "SATURATE affects apim-classic-management-plane [vowel-2-1]"
+    }
+  ]
+}

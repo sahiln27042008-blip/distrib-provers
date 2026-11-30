@@ -1,0 +1,63 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 37 and seed -8217091449430623205 with 8 workers on 8 cores with 2018MB heap and 64MB offheap memory [pid: 17568] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file G:\DISTRIBHUNTER\distrib-provers\provers\11-cloudflare-durable-objects-outage\tla\DurableObjectsStall.tla
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-11130366223800891361\Naturals.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.11.280056/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-11130366223800891361\Sequences.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.11.280056/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-11130366223800891361\_TLCTrace.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.11.280056/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-11130366223800891361\TLC.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.11.280056/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-11130366223800891361\TLCExt.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.11.280056/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-11130366223800891361\FiniteSets.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.11.280056/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-11130366223800891361\Integers.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.11.280056/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module DurableObjectsStall
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module DurableObjectsStall
+Starting... (2026-11-30 18:27:46)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-11-30 18:27:47.
+Error: Invariant NoOrphanedMutexOnGreenHealth is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ mutexHeld = (a1 :> FALSE @@ a2 :> FALSE)
+/\ ingressStatus = "GREEN_200"
+/\ storageHealthy = TRUE
+/\ leaseAge = (a1 :> 0 @@ a2 :> 0)
+
+State 2: <AcquireMutex(a1) line 22, col 5 to line 25, col 50 of module DurableObjectsStall>
+/\ mutexHeld = (a1 :> TRUE @@ a2 :> FALSE)
+/\ ingressStatus = "GREEN_200"
+/\ storageHealthy = TRUE
+/\ leaseAge = (a1 :> 0 @@ a2 :> 0)
+
+State 3: <AcquireMutex(a2) line 22, col 5 to line 25, col 50 of module DurableObjectsStall>
+/\ mutexHeld = (a1 :> TRUE @@ a2 :> TRUE)
+/\ ingressStatus = "GREEN_200"
+/\ storageHealthy = TRUE
+/\ leaseAge = (a1 :> 0 @@ a2 :> 0)
+
+State 4: <StorageStall line 28, col 5 to line 31, col 40 of module DurableObjectsStall>
+/\ mutexHeld = (a1 :> TRUE @@ a2 :> TRUE)
+/\ ingressStatus = "GREEN_200"
+/\ storageHealthy = FALSE
+/\ leaseAge = (a1 :> 0 @@ a2 :> 0)
+
+State 5: <TickOrphan(a1) line 34, col 5 to line 41, col 50 of module DurableObjectsStall>
+/\ mutexHeld = (a1 :> TRUE @@ a2 :> TRUE)
+/\ ingressStatus = "GREEN_200"
+/\ storageHealthy = FALSE
+/\ leaseAge = (a1 :> 1 @@ a2 :> 0)
+
+19 states generated, 11 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 5.
+Finished in 01s at (2026-11-30 18:27:47)
+Trace exploration spec path: .\DurableObjectsStall_TTrace_1796043466.tla
+

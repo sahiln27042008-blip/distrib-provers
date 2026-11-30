@@ -1,0 +1,119 @@
+{
+  "workflowId": "wf-rackspace-spot-k8s-breach-2026",
+  "workflowName": "Rackspace Spot Multi-Tenant Kubernetes Secret Blast Radius & Control-Plane Evacuation",
+  "declaredInvariants": [
+    "native-channel-cascade",
+    "native-lease-epoch-expiry",
+    "r04-network-idempotency"
+  ],
+  "nodes": [
+    {
+      "name": "compromised-admin-credential",
+      "nodeDescription": "Attacker authenticating to Rackspace Spot Kubernetes management plane via compromised valid credentials (T1078)",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "spot-k8s-control-plane",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "DUPLICATE",
+          "params": {
+            "count": 4
+          }
+        }
+      ],
+      "outboundEdges": [
+        "spot-k8s-control-plane"
+      ]
+    },
+    {
+      "name": "spot-k8s-control-plane",
+      "nodeDescription": "Shared multi-tenant Kubernetes control plane lacking strict east-west RBAC and namespace secret boundaries",
+      "substrates": [
+        {
+          "vowel": "LEASE",
+          "params": {
+            "maxCapacity": 50,
+            "ttlMs": 5000,
+            "overflowPolicy": "WAIT_TIMEOUT"
+          }
+        },
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "tenant-secret-etcd-store",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "SATURATE",
+          "params": {
+            "loadUnits": 50
+          }
+        }
+      ],
+      "outboundEdges": [
+        "tenant-secret-etcd-store"
+      ]
+    },
+    {
+      "name": "tenant-secret-etcd-store",
+      "nodeDescription": "Multi-tenant Kubernetes Secrets, kubeconfigs, TLS certs, and storage volumes readable across tenant boundaries",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "forced-migration-drain",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "CORRUPT",
+          "params": {
+            "mode": "SCHEMA_DRIFT"
+          }
+        }
+      ],
+      "outboundEdges": [
+        "forced-migration-drain"
+      ]
+    },
+    {
+      "name": "forced-migration-drain",
+      "nodeDescription": "Permanent Dec 8 platform shutdown forcing 2-week emergency evacuation across all customer workloads",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "compromised-admin-credential",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "SEVER",
+          "params": {
+            "phase": "PRE_COMMIT"
+          }
+        }
+      ],
+      "outboundEdges": [
+        "compromised-admin-credential"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "success": true,
+  "verdict": "BLOCKED",
+  "status": "FAILURE_FOUND",
+  "scenarioId": "wf-hexpm-deserialized-struct-rce-2026",
+  "shortestDepth": 1,
+  "minimalCounterexample": [
+    {
+      "consonantKind": "SATURATE",
+      "targetVowelId": "vowel-2-1",
+      "params": {
+        "loadUnits": 50
+      },
+      "targetName": "plug-method-override-parser",
+      "businessTarget": "plug-method-override-parser",
+      "description": "SATURATE affects plug-method-override-parser [vowel-2-1]"
+    }
+  ],
+  "failurePath": "plug-method-override-parser",
+  "verdictSummary": "BLOCKED: Hex.pm Deserialized Struct Error-Path RCE & Rolling Restart Skew [SATURATE on plug-method-override-parser]",
+  "violatedInvariants": [
+    "native-lease-epoch-expiry",
+    "native-channel-cascade"
+  ],
+  "evaluationsCount": 4,
+  "durationMs": 24.419899999999984,
+  "fingerprint": "6318d70a2ae2f912e40082fdd117d1417de32910affc420c3a454c968ced2d76",
+  "executiveSummary": "BLOCKED: Hex.pm Deserialized Struct Error-Path RCE & Rolling Restart Skew; native-lease-epoch-expiry, native-channel-cascade violated on plug-method-override-parser.",
+  "graphCompleteness": {
+    "complete": true,
+    "unresolvedEdges": []
+  },
+  "counterexampleSummary": [
+    {
+      "consonantKind": "SATURATE",
+      "targetVowelId": "vowel-2-1",
+      "params": {
+        "loadUnits": 50
+      },
+      "targetName": "plug-method-override-parser",
+      "businessTarget": "plug-method-override-parser",
+      "description": "SATURATE affects plug-method-override-parser [vowel-2-1]"
+    }
+  ]
+}

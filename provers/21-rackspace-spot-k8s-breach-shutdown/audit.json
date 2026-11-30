@@ -1,0 +1,45 @@
+{
+  "success": true,
+  "verdict": "BLOCKED",
+  "status": "FAILURE_FOUND",
+  "scenarioId": "wf-rackspace-spot-k8s-breach-2026",
+  "shortestDepth": 1,
+  "minimalCounterexample": [
+    {
+      "consonantKind": "SATURATE",
+      "targetVowelId": "vowel-2-1",
+      "params": {
+        "loadUnits": 50
+      },
+      "targetName": "spot-k8s-control-plane",
+      "businessTarget": "spot-k8s-control-plane",
+      "description": "SATURATE affects spot-k8s-control-plane [vowel-2-1]"
+    }
+  ],
+  "failurePath": "spot-k8s-control-plane",
+  "verdictSummary": "BLOCKED: Rackspace Spot Multi-Tenant Kubernetes Secret Blast Radius & Control-Plane Evacuation [SATURATE on spot-k8s-control-plane]",
+  "violatedInvariants": [
+    "native-lease-epoch-expiry",
+    "native-channel-cascade"
+  ],
+  "evaluationsCount": 4,
+  "durationMs": 24.479900000000015,
+  "fingerprint": "b0f0720211c4166c6db1931c69d80187f901bdc824b0cc642f1b2bd485b0149f",
+  "executiveSummary": "BLOCKED: Rackspace Spot Multi-Tenant Kubernetes Secret Blast Radius & Control-Plane Evacuation; native-lease-epoch-expiry, native-channel-cascade violated on spot-k8s-control-plane.",
+  "graphCompleteness": {
+    "complete": true,
+    "unresolvedEdges": []
+  },
+  "counterexampleSummary": [
+    {
+      "consonantKind": "SATURATE",
+      "targetVowelId": "vowel-2-1",
+      "params": {
+        "loadUnits": 50
+      },
+      "targetName": "spot-k8s-control-plane",
+      "businessTarget": "spot-k8s-control-plane",
+      "description": "SATURATE affects spot-k8s-control-plane [vowel-2-1]"
+    }
+  ]
+}

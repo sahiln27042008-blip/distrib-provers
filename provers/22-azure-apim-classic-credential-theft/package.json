@@ -1,0 +1,14 @@
+{
+  "name": "@distrib-provers/azure-apim-classic-credential-theft",
+  "version": "1.0.0",
+  "description": "Deterministic Prover: Azure APIM Classic Management-Plane Exposure & Secret Theft",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}
