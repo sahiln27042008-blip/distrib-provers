@@ -36,7 +36,9 @@
     "test:github": "cd provers/25-github-shared-db-cascade && node src/test-harness.ts",
     "test:k8s-leader": "cd provers/26-kubernetes-client-go-leaderelection && node src/test-harness.ts",
     "test:k8s-status": "cd provers/27-kubernetes-kubelet-status-404 && node src/test-harness.ts",
-    "test:k8s-nodelifecycle": "cd provers/28-kubernetes-nodelifecycle-disruption-race && node src/test-harness.ts"
+    "test:k8s-nodelifecycle": "cd provers/28-kubernetes-nodelifecycle-disruption-race && node src/test-harness.ts",
+    "test:k8s-watchcache": "cd provers/29-kubernetes-apiserver-watchcache-buffer && node src/test-harness.ts",
+    "test:k8s-scheduler": "cd provers/30-kubernetes-scheduler-inflight-duplication && node src/test-harness.ts"
   },
   "keywords": [
     "distributed-systems",

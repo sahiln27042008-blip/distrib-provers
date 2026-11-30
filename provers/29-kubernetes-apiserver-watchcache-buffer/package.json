@@ -1,0 +1,14 @@
+{
+  "name": "@distrib-provers/kubernetes-apiserver-watchcache-buffer",
+  "version": "1.0.0",
+  "description": "Deterministic Prover & TLA+/TLC Specs: Kubernetes API Server WatchCache Cyclic Buffer Eviction & Re-List Storm",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "workflowId": "wf-k8s-apiserver-watchcache",
+  "workflowName": "kubernetes/kubernetes API Server WatchCache (watch_cache.go)",
+  "declaredInvariants": [
+    "r04-network-idempotency",
+    "native-channel-cascade"
+  ],
+  "nodes": [
+    {
+      "name": "apiserver-watch-client",
+      "nodeDescription": "Reflector / Informer reconnecting with stale resourceVersion and falling back to full List",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "watch-cache-ring",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        { "kind": "DUPLICATE", "params": { "count": 4 } }
+      ],
+      "outboundEdges": ["watch-cache-ring"]
+    },
+    {
+      "name": "watch-cache-ring",
+      "nodeDescription": "Cyclic watchCache history buffer + snapshot compaction",
+      "substrates": [
+        {
+          "vowel": "LOG",
+          "params": {
+            "maxCapacity": 100,
+            "compactionLagMs": 1000,
+            "deduplicateOnCompact": false
+          }
+        },
+        {
+          "vowel": "CELL",
+          "params": {
+            "persistence": "VOLATILE",
+            "idempotencyEnforced": false,
+            "fencingTokenEnforced": false
+          }
+        },
+        {
+          "vowel": "LEASE",
+          "params": {
+            "maxCapacity": 10,
+            "ttlMs": 5000,
+            "overflowPolicy": "WAIT_TIMEOUT"
+          }
+        }
+      ],
+      "outboundEdges": []
+    }
+  ]
+}

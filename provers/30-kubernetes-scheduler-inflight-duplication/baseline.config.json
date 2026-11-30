@@ -1,0 +1,52 @@
+{
+  "workflowId": "wf-k8s-scheduler-inflight",
+  "workflowName": "kubernetes/kubernetes Scheduler (pkg/scheduler/schedule_one.go)",
+  "declaredInvariants": [
+    "r04-network-idempotency",
+    "native-lease-epoch-expiry"
+  ],
+  "nodes": [
+    {
+      "name": "scheduler-binding-goroutine",
+      "nodeDescription": "Async runBindingCycle() spawned by scheduleOnePod (L142) without atomic activeQ exclusion",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "apiserver-pod-binding",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        { "kind": "DUPLICATE", "params": { "count": 2 } }
+      ],
+      "outboundEdges": ["apiserver-pod-binding"]
+    },
+    {
+      "name": "apiserver-pod-binding",
+      "nodeDescription": "API Server Pod Binding + SchedulingQueue state",
+      "substrates": [
+        {
+          "vowel": "CELL",
+          "params": {
+            "persistence": "DURABLE",
+            "idempotencyEnforced": false,
+            "fencingTokenEnforced": false
+          }
+        },
+        {
+          "vowel": "LEASE",
+          "params": {
+            "maxCapacity": 1,
+            "ttlMs": 5000,
+            "overflowPolicy": "WAIT_TIMEOUT",
+            "heldDuringExternalChannel": true
+          }
+        }
+      ],
+      "outboundEdges": []
+    }
+  ]
+}
