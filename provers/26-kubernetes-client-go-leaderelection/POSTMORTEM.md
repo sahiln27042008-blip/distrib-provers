@@ -1,118 +1,57 @@
-# Unfenced Leases Are Broken by Construction: Dual-Layer Verification of kubernetes/client-go
+# Split-Brain Writes in kubernetes/client-go Leader Election
 
-Every engineering team running high-availability Kubernetes controllers eventually relies on the same comforting assumption: *"We use client-go leader election, so only one pod can write at a time."*
+Systems built on kubernetes/client-go (tools/leaderelection/leaderelection.go) can execute concurrent leader writes during clock drift, process stalls, or API latency. This is not an operator configuration mistake. It is a structural consequence of using time-bounded leases without monotonic fencing at the downstream storage boundary.
 
-That assumption holds right up until a controller pod stalls in a garbage-collection pause, a VM clock drifts, or an API call hangs—and two pods quietly mutate downstream state at the exact same moment. That failure isn't caused by operator error or exotic network hardware. In systems built on `kubernetes/client-go` (`tools/leaderelection/leaderelection.go`), split-brain writes are a deterministic consequence of relying on time-bounded leases without monotonic fencing at the storage layer.
+## Mechanism and Failure Mode
 
----
+In tools/leaderelection/leaderelection.go, LeaderElector.Run() (lines 284-303) loops in acquire() (lines 354-379) until it updates the Lease object. Once acquire() returns true, Run() starts the controller callback in a background goroutine via OnStartedLeading (line 297) and enters renew() (lines 382-415) on the foreground goroutine.
 
-## 1. The Diagnosis: Split-Brain as Architectural Inevitability
+Expiration checks inside tryAcquireOrRenew() (lines 749-821) rely on client-side wall-clock readings. Whenever a client observes a change in the Lease record, setObservedRecord() (lines 884-890) sets observedTime to le.clock.Now(). Later, isLeaseValid() (lines 874-880) checks whether observedTime + LeaseDuration is still after the client's local clock.
 
-Trace what happens inside `leaderelection.go` when a controller starts. `LeaderElector.Run()` (lines 284–303) loops in `acquire()` (lines 354–379) until it wins the Kubernetes Lease object. The instant it wins, `Run()` launches your controller's work in a background goroutine via `OnStartedLeading` (line 297), while the foreground loop enters `renew()` (lines 382–415) to extend the lease.
+Optimistic concurrency via resourceVersion prevents two clients from corrupting the Lease object itself, but it provides no protection for downstream writes already dispatched by OnStartedLeading. If client A stalls or its local clock lags while client B's clock advances past observedTime + LeaseDuration, client B acquires the Lease and starts OnStartedLeading while client A's goroutine is still active.
 
-Now look at how `tryAcquireOrRenew()` (lines 749–821) decides whether a lease has expired:
+## DISTRIB Architectural Check
 
-- Whenever a client observes a Lease change, `setObservedRecord()` (lines 884–890) stamps `observedTime` using **that client's own local clock**, not the API server's clock.
-- `isLeaseValid()` (lines 874–880) checks whether `observedTime + LeaseDuration` is still after the client's local `now`.
-- Optimistic concurrency (`resourceVersion`) ensures two pods cannot corrupt the Lease object itself. It gives you zero authority over the downstream database writes, webhook calls, or cloud mutations that `OnStartedLeading` is already firing.
+Modeling the topology in distrib-audit.ts (heldDuringExternalChannel: true, fencingTokenEnforced: false, idempotencyEnabled: false, continueOnViolation: true, maxDepth: 2) produced a BLOCKED verdict in 150.98ms.
 
-To test this cleanly, we verify two invariants:
-
-- **EXCLUSION (AtMostOneLeader):** At most one actor executes privileged mutations against downstream storage at any point in time.
-- **MONOTONIC:** Every downstream state mutation carries a strictly non-decreasing epoch or fencing token enforced at the storage boundary.
-
----
-
-## 2. Layer 1 Autopsy: Sub-Second Architectural Verification (DISTRIB)
-
-Rather than writing custom verification rules for Kubernetes, DISTRIB compiles the topology through its **10×10 Fault/Invariant Alphabet**. Tagging the controller nodes as `DISTRIBUTED_LOCK` and the downstream store as `LEDGER` automatically attaches EXCLUSION, MONOTONIC, IDEMPOTENCY, CONSERVATION, ISOLATION, and RESPONSE.
-
-When we ran the unfenced LeaderElector model (holding the lease across external writes, with storage fencing disabled and unkeyed retries) using `continueOnViolation: true` at `maxDepth: 2`, DISTRIB flagged the architecture as **BLOCKED** in milliseconds—surfacing all distinct bug classes in one pass:
-
-- **Verdict:** BLOCKED
-- **Violated Invariants:** `native-lease-clock-skew-split-brain`, `native-lease-epoch-expiry`, `r04-network-idempotency`, `native-network-idempotency`
-- **Minimal Counterexample:** `DELAY` (`clockSkewMs: 15001`) on LeaderElector-A, deterministically reproduced on replay (`reproduced: true`)
-
-```mermaid
-sequenceDiagram
-    participant A as LeaderElector-A
-    participant API as Lease Store
-    participant B as LeaderElector-B
-    participant S as Downstream Cell
-
-    A->>API: Acquire Lease (epoch 1, ttl 15000ms)
-    Note over A: Local clock lags / stalls (DELAY 15001ms)
-    B->>API: Challenger observes expiry
-    B->>API: Acquire Lease (epoch 2)
-    B->>S: Mutate State (unfenced)
-    A->>S: Stale Mutation (unfenced, local timer unexpired)
-    Note over S: BLOCKED: EXCLUSION & MONOTONIC violated
+```text
+Verdict: BLOCKED
+Violated Invariants: native-lease-epoch-expiry, native-lease-clock-skew-split-brain, r04-network-idempotency, native-network-idempotency
+Minimal Counterexample: DELAY (clockSkewMs: 15001) on LeaderElector-A (reproduced: true)
 ```
 
-Because LeaderElector-A's local timer hasn't crossed `RenewDeadline`, its background `OnStartedLeading` goroutine still believes it holds leadership—even after LeaderElector-B has legally taken over the Lease on the API server.
+After enabling storage-layer fencing (fencingTokenEnforced: true), idempotent retries (idempotencyEnabled: true), zero external-channel lease holds (heldDuringExternalChannel: false), and tagging the lock role as leader_lock, Two-Tier search (mode: two_tier, maxDepth: 2) returned APPROVED with 0 violations across 607 schedules (507 IDDFS schedules and 100 Guided Swarm runs).
 
----
+## TLA+ and TLC Verification
 
-## 3. Layer 2 Autopsy: Exhaustive Protocol Falsification (TLA+ / TLC)
+We modeled the leaderelection.go state machine in tla/LeaderElection.tla with ClientGet, TryAcquireOrRenew, TickClient, and StopLeadingOnDeadline, checking the invariant AtMostOneLeader == Cardinality({c \in Clients : isLeading[c] = TRUE}) <= 1 using TLC2 (2026.11.28.004411, Eclipse Temurin JDK 21).
 
-Skeptical engineers rightly ask whether a simulator finding is just an artifact of a coarse abstraction. To prove the bug lives in the protocol itself, we translated the `leaderelection.go` state machine into `LeaderElection.tla` and ran **TLC2 (2026.11.28.004411, Eclipse Temurin JDK 21)**.
+```text
+Error: Invariant AtMostOneLeader is violated.
+2064 states generated, 907 distinct states found, depth 7, finished in 02s
+```
 
-TLC falsified the protocol in **2 seconds** at **depth 7** (2,064 states generated, 907 distinct states):
+In the 7-state trace, c1 acquires the lease at localClock[c1] = 1 (holder = "c1", rv = 1, isLeading[c1] = TRUE). Next, c2 calls ClientGet("c2") and records observedTime[c2] = 1. As c2's localClock ticks to 4 (LeaseDuration = 3) while c1 stays at 1, c2 calls TryAcquireOrRenew("c2") and sets isLeading[c2] = TRUE while isLeading[c1] is still TRUE.
 
-> Error: Invariant AtMostOneLeader is violated.
+Shortening LeaseDuration or re-checking local timers before writing does not close this window, because an in-flight packet sent before a GC pause can arrive at downstream storage after a new leader has taken over.
 
-The 7-state counterexample mirrors production outages step for step:
+In tla/LeaderElectionFenced.tla, we kept clock skew and overlapping isLeading = TRUE states enabled, attached clientToken[c] = rv to every write, and required downstream storage to reject writes where clientToken[c] < storeToken. Checking NoStaleWrites and NoInterleavedSplitBrain within bounds rv < 4 and MaxTime = 6 yielded:
 
-1. **State 2:** Client `c1` acquires the Lease (`holder = "c1"`, `rv = 1`, `isLeading[c1] = TRUE`, `observedTime[c1] = 1`).
-2. **State 3:** Client `c2` reads the Lease (`observedHolder[c2] = "c1"`, `observedTime[c2] = 1`).
-3. **States 4–6:** Client `c2`'s local clock ticks forward to 4 (`LeaseDuration = 3`) while `c1` stalls at 1.
-4. **State 7:** Client `c2` sees its local clock has passed `observedTime[c2] + LeaseDuration`, updates the Lease (`holder = "c2"`, `rv = 2`), and sets `isLeading[c2] = TRUE`—leaving **both `c1` and `c2` leading simultaneously**.
+```text
+Model checking completed. No error has been found.
+6413507 states generated, 1471709 distinct states found, 0 states left on queue, depth 26, finished in 26s
+```
 
-This also explains why common quick fixes fail. Shortening `LeaseDuration`, tightening `RetryPeriod`, or checking a local timer right before issuing a write only narrows the window; it never closes it. Even with perfectly synchronized clocks, a packet dispatched *before* a 2-second GC pause can arrive at downstream storage *after* a new leader has already taken over.
+## Verification Boundary
 
----
+DISTRIB checked all 507 1-fault and 2-fault schedules at maxDepth: 2 plus 100 Guided Swarm runs. It does not exhaustively check arbitrary depth-26 interleavings. TLC exhaustively checked 1,471,709 distinct states within rv < 4 and MaxTime = 6, assuming downstream storage enforces the monotonic token check.
 
-## 4. The Remediation & Dual-Layer Verdict (APPROVED)
-
-You cannot make time-based leases safe with better timers. You make them safe by moving the authority check to the **storage boundary** using **monotonic fencing tokens**:
-
-1. Every Lease acquisition or renewal returns a strictly increasing epoch (`clientToken[c] = rv`).
-2. Every downstream write carries that token, and the storage engine rejects any write where `clientToken[c] < storeToken` (`fencingTokenEnforced: true`, which rejects stale epochs via `cell.stale_write_rejected`).
-3. Alongside fencing, eliminating unfenced external holds (`heldDuringExternalChannel: false`), enabling idempotent retries (`idempotencyEnabled: true`), and tagging single-leader locks (`role: "leader_lock"`) closes the remaining retry-duplication path without false-positiving on normal lock contention.
-
-We verified this patched architecture across both layers. In `LeaderElectionFenced.tla`, we deliberately kept clock skew and simultaneous `isLeading = TRUE` states active so `c1` and `c2` could still race—and asked TLC whether a stale write could ever commit:
-
-| Verification Layer | Artifact / Target | Bounded Scope | Outcome |
-| :--- | :--- | :--- | :--- |
-| **DISTRIB (Pre-Deployment Gate)** | `distrib-audit.ts` (`role: "leader_lock"`, `mode: "two_tier"`) | Tier 1: 507 exhaustive IDDFS schedules (`maxDepth: 2`) + Tier 2: 100 Guided Swarm runs (607 total) | **APPROVED** (0 violations across 607 schedules) |
-| **TLA+ / TLC (Protocol Prover)** | `LeaderElectionFenced.tla` (`clientToken[c] >= storeToken`) | `rv < 4`, `MaxTime = 6`, depth 26 | **No error has been found** (6,413,507 states generated; 1,471,709 distinct) |
-
-Across **1.47 million distinct reachable states**, not a single stale write or interleaved split-brain mutation succeeded.
-
----
-
-## 5. The Verification Boundary
-
-Good engineering requires stating what a proof covers—and what it does not:
-
-- **DISTRIB's Boundary:** Exhaustively verified all 507 1-fault and 2-fault schedules at `maxDepth: 2`, plus 100 state-hash Guided Swarm trajectories (607 schedules total), without manual TLA+ authoring. `Cell` enforces `epoch < this.epoch` via `cell.stale_write_rejected` when `fencingTokenEnforced: true`, and `lease-epoch-expired.ts` flags any unrejected stale mutation after expiry. It does not exhaustively prove arbitrary depth-26 interleavings or OS kernel/NIC hardware faults.
-- **TLC's Boundary:** Exhaustively proved `NoStaleWrites` and `NoInterleavedSplitBrain` across 1,471,709 distinct states up to depth 26 within finite model bounds (`rv < 4`, `MaxTime = 6`). It assumes downstream storage actually validates the monotonic fencing token and requires manual formal specification.
-
-Together, the two layers form a practical survival stack: **DISTRIB** acts as the sub-second pre-deployment gate across full microservice topologies, while **TLA+ / TLC** serves as the deep protocol microscope for critical locking and consensus cores.
-
----
-
-## 6. Empirical Reproducibility Artifact
-
-All audit scripts and formal specifications live in `G:\META\audits\k8s-leaderelection\audit\`:
+## Reproducibility
 
 ```powershell
-# Layer 1: DISTRIB before (BLOCKED) and after (APPROVED across 607 schedules)
-node distrib-audit.ts
-
-# Layer 2: TLC2 falsification (unfenced) and 6.4M-state proof (fenced)
-java -cp tla2tools.jar tlc2.TLC LeaderElection.tla -config LeaderElection.cfg -workers 1
-java -cp tla2tools.jar tlc2.TLC LeaderElectionFenced.tla -config LeaderElectionFenced.cfg -workers auto
+npm run test:k8s-leader
+java -cp tla2tools.jar tlc2.TLC tla/LeaderElection.tla -config tla/LeaderElection.cfg -workers 1
+java -cp tla2tools.jar tlc2.TLC tla/LeaderElectionFenced.tla -config tla/LeaderElectionFenced.cfg -workers auto
 ```
 
-Public core repository: https://github.com/sahiln27042008-blip/distrib
+Repository: https://github.com/sahiln27042008-blip/distrib-provers
