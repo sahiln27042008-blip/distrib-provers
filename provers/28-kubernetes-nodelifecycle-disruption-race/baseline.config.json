@@ -1,0 +1,52 @@
+{
+  "workflowId": "wf-k8s-nodelifecycle-disruption-race",
+  "workflowName": "kubernetes/kubernetes NodeLifecycleController (node_lifecycle_controller.go)",
+  "declaredInvariants": [
+    "r04-network-idempotency",
+    "native-lease-epoch-expiry"
+  ],
+  "nodes": [
+    {
+      "name": "noexecute-tainter-worker",
+      "nodeDescription": "Background doNoExecuteTaintingPass() draining zoneNoExecuteTainter without fencing against handleDisruption()",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "apiserver-node-object",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        { "kind": "DELAY", "params": { "durationMs": 6000 } }
+      ],
+      "outboundEdges": ["apiserver-node-object"]
+    },
+    {
+      "name": "apiserver-node-object",
+      "nodeDescription": "Kubernetes API Server Node object & taint state",
+      "substrates": [
+        {
+          "vowel": "CELL",
+          "params": {
+            "persistence": "DURABLE",
+            "idempotencyEnforced": false,
+            "fencingTokenEnforced": false
+          }
+        },
+        {
+          "vowel": "LEASE",
+          "params": {
+            "maxCapacity": 1,
+            "ttlMs": 5000,
+            "overflowPolicy": "WAIT_TIMEOUT",
+            "heldDuringExternalChannel": true
+          }
+        }
+      ],
+      "outboundEdges": []
+    }
+  ]
+}

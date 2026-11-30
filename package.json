@@ -35,7 +35,8 @@
     "test:spike": "cd provers/24-spike-sh-recursion-blackout && node src/test-harness.ts",
     "test:github": "cd provers/25-github-shared-db-cascade && node src/test-harness.ts",
     "test:k8s-leader": "cd provers/26-kubernetes-client-go-leaderelection && node src/test-harness.ts",
-    "test:k8s-status": "cd provers/27-kubernetes-kubelet-status-404 && node src/test-harness.ts"
+    "test:k8s-status": "cd provers/27-kubernetes-kubelet-status-404 && node src/test-harness.ts",
+    "test:k8s-nodelifecycle": "cd provers/28-kubernetes-nodelifecycle-disruption-race && node src/test-harness.ts"
   },
   "keywords": [
     "distributed-systems",
