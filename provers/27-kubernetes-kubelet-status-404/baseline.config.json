@@ -1,0 +1,59 @@
+{
+  "workflowId": "wf-k8s-kubelet-status-404",
+  "workflowName": "kubernetes/kubernetes Kubelet StatusManager (pkg/kubelet/status/status_manager.go)",
+  "declaredInvariants": [
+    "r04-network-idempotency",
+    "native-channel-cascade"
+  ],
+  "nodes": [
+    {
+      "name": "kubelet-status-manager",
+      "nodeDescription": "Kubelet syncBatch / syncPod / needsUpdate loop retaining stale podStatuses on 404 NotFound",
+      "substrates": [
+        {
+          "vowel": "CELL",
+          "params": {
+            "persistence": "VOLATILE",
+            "idempotencyEnforced": false,
+            "fencingTokenEnforced": false
+          }
+        },
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "apiserver-pods",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        { "kind": "DUPLICATE", "params": { "count": 4 } }
+      ],
+      "outboundEdges": ["apiserver-pods"]
+    },
+    {
+      "name": "apiserver-pods",
+      "nodeDescription": "Kubernetes API Server Pod status endpoint",
+      "substrates": [
+        {
+          "vowel": "CELL",
+          "params": {
+            "persistence": "DURABLE",
+            "idempotencyEnforced": false,
+            "fencingTokenEnforced": false
+          }
+        },
+        {
+          "vowel": "LEASE",
+          "params": {
+            "maxCapacity": 20,
+            "ttlMs": 5000,
+            "overflowPolicy": "WAIT_TIMEOUT"
+          }
+        }
+      ],
+      "outboundEdges": []
+    }
+  ]
+}

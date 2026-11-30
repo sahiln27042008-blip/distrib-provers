@@ -34,7 +34,8 @@
     "test:workers": "cd provers/23-cloudflare-workers-event-drop-omission && node src/test-harness.ts",
     "test:spike": "cd provers/24-spike-sh-recursion-blackout && node src/test-harness.ts",
     "test:github": "cd provers/25-github-shared-db-cascade && node src/test-harness.ts",
-    "test:k8s-leader": "cd provers/26-kubernetes-client-go-leaderelection && node src/test-harness.ts"
+    "test:k8s-leader": "cd provers/26-kubernetes-client-go-leaderelection && node src/test-harness.ts",
+    "test:k8s-status": "cd provers/27-kubernetes-kubelet-status-404 && node src/test-harness.ts"
   },
   "keywords": [
     "distributed-systems",
