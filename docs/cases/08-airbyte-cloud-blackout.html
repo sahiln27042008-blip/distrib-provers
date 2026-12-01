@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prover 08: Airbyte Cloud Multi-Stage Sync Blackout &amp; RAG Disruption | DISTRIB Case Studies</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav-top">
+      <a href="../index.html">&larr; All 40 Case Studies</a>
+      <a href="https://github.com/sahiln27042008-blip/distrib-provers/tree/master/provers/08-airbyte-cloud-blackout" target="_blank" rel="noopener">View Prover Source on GitHub &rarr;</a>
+    </div>
+    <article class="case">
+      <div class="meta-bar">
+        <span class="badge outages">Production Outage</span>
+        <span>Prover #08</span>
+        <span class="tag">DISTRIB</span>
+        <span>Cmd: <code>npm run test:airbyte</code></span>
+      </div>
+      <h1>Prover 08: Airbyte Cloud Multi-Stage Sync Blackout &amp; RAG Disruption</h1>
+<blockquote>
+<p><strong>Deterministic Reproduction &amp; Formal Invariant Proof</strong></p>
+<p><em>Target Architecture</em>: ETL/ELT Connectors, Intermediate API Gateways, Vector Database Knowledge Ingestion</p>
+<p><em>Incident Impact</em>: Cascading upstream outages and HTTP 502 Bad Gateway responses severed worker connections during connector sync runs, terminating jobs without durable checkpoints and resulting in 100% in-flight record loss.</p>
+</blockquote>
+<hr />
+<h2>1. Quickstart (1-Command Reproduction)</h2>
+<p>Run the full dual-layer prover (Native Sync Blackout Reproduction + DISTRIB State-Space Verification):</p>
+<pre><code class="lang-bash"># Requires Node.js &gt;= 22.6.0 (Zero external dependencies)
+npm test</code></pre>
+<hr />
+<h2>2. What This Prover Proves</h2>
+<h3>Layer 1: Native Code Component Test (<code>src/sync-checkpoint.ts</code>)</h3>
+<ul>
+<li>Recreates an Airbyte connector sync job streaming 50,000 vector records toward a destination store.</li>
+<li>Upstream gateway returns HTTP 502 Bad Gateway mid-sync.</li>
+<li><strong>Observed Native Failure</strong>:</li>
+<li>The unpatched sync job defers commits until job completion and maintains an uncommitted in-memory buffer.</li>
+<li>Upon receiving HTTP 502, the entire uncommitted buffer is dropped.</li>
+<li><strong>100% data loss</strong>: All 50,000 records are lost (0 persisted), forcing full source re-syncs and starving downstream Agentic RAG pipelines.</li>
+<li><strong>Patched Native Resolution (<code>src/sync-checkpoint.patched.ts</code>)</strong>:</li>
+<li>Implements Zero-Hold Incremental Checkpoints committing micro-batches every 5,000 records.</li>
+<li>Measures commit latency guaranteeing non-blocking commit overhead strictly under 3.0ms.</li>
+<li>When HTTP 502 occurs, all 50,000 processed records are durably preserved (<strong>0% data loss</strong>).</li>
+</ul>
+<h3>Layer 2: DISTRIB Formal State-Space Proof (<code>baseline.config.json</code>)</h3>
+<ul>
+<li><strong>Baseline Audit</strong>: Formally <strong><code>BLOCKED</code></strong> at Depth 1 due to post-commit channel severance without idempotent recovery.</li>
+<li><strong>Hardened Verification</strong>: Formally <strong><code>APPROVED</code></strong> across <strong>1,123 exhaustive state permutations</strong> (<code>NO_FAILURE_WITHIN_BOUND</code>).</li>
+</ul>
+    </article>
+  </div>
+</body>
+</html>

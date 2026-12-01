@@ -9,6 +9,7 @@
   },
   "scripts": {
     "test": "node run-all.ts",
+    "build:pages": "node scripts/build-pages.ts",
     "test:faa": "cd provers/01-faa-atc-ground-stop && node src/test-harness.ts",
     "test:jpmc": "cd provers/02-jpmc-zelle-clearing && node src/test-harness.ts",
     "test:openai": "cd provers/03-california-ag-openai-escape && node src/test-harness.ts",

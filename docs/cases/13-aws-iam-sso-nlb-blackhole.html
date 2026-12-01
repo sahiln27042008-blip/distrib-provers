@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prover 13: AWS us-east-1 IAM Identity Center Control-Plane Lockout &amp; Single-AZ NLB Blackhole | DISTRIB Case Studies</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav-top">
+      <a href="../index.html">&larr; All 40 Case Studies</a>
+      <a href="https://github.com/sahiln27042008-blip/distrib-provers/tree/master/provers/13-aws-iam-sso-nlb-blackhole" target="_blank" rel="noopener">View Prover Source on GitHub &rarr;</a>
+    </div>
+    <article class="case">
+      <div class="meta-bar">
+        <span class="badge outages">Production Outage</span>
+        <span>Prover #13</span>
+        <span class="tag">DISTRIB</span>
+        <span>Cmd: <code>npm run test:aws</code></span>
+      </div>
+      <h1>Prover 13: AWS us-east-1 IAM Identity Center Control-Plane Lockout &amp; Single-AZ NLB Blackhole</h1>
+<blockquote>
+<p><strong>Deterministic Reproduction &amp; Formal Invariant Proof</strong></p>
+<p><em>Target Architecture</em>: AWS IAM Identity Center (SSO), AWS Step Functions, OpenSearch, VPC Lattice, Single-AZ Network Load Balancers (use1-az1)</p>
+<p><em>Incident Impact</em>: 3 hours and 16 minutes of service degradation (3:05 AM–6:21 AM PST on Nov 15–19, 2026). When IAM Identity Center SSO degraded, engineers were locked out of AWS Console/CLI diagnostic paths needed to recover data-plane workloads, while a subset of NLBs pinned to a single cell in <code>use1-az1</code> blackholed 100% of customer traffic.</p>
+</blockquote>
+<hr />
+<h2>1. Quickstart (1-Command Reproduction)</h2>
+<p>Run the full dual-layer prover (Native Control-Plane Lockout Reproduction + DISTRIB Formal Proof):</p>
+<pre><code class="lang-bash"># Requires Node.js &gt;= 22.6.0 (Zero external dependencies)
+npm test</code></pre>
+<hr />
+<h2>2. What This Prover Proves</h2>
+<h3>Layer 1: Native Code Component Test (<code>src/controlplane-loop.ts</code>)</h3>
+<ul>
+<li>Recreates 50 on-call engineering operators and autonomous agents attempting authentication and data-plane operations during the 3h 16m outage.</li>
+<li>Simulates the circular dependency where SSO authentication failure prevents operators from running CLI commands or accessing consoles to repair downstream services.</li>
+<li>Simulates the single-AZ cell blackhole in <code>use1-az1</code> where NLBs lack automated cross-zone failover.</li>
+<li><strong>Observed Native Failure</strong>:</li>
+<li><strong>100% operator lockout</strong>: All 50 on-call responders locked out of the console without out-of-band break-glass access.</li>
+<li><strong>1,000 blackholed packets</strong>: 100% of packets routed through single-AZ <code>use1-az1</code> dropped without recovery.</li>
+<li><strong>Zero automated zonal shifts</strong>: 0 failovers executed; systems paralyzed for 196 minutes.</li>
+<li><strong>Patched Native Resolution (<code>src/controlplane-loop.patched.ts</code>)</strong>:</li>
+<li>Implements an <strong>Out-of-Band Break-Glass Authentication Engine</strong> completely decoupled from SSO data paths.</li>
+<li>Implements <strong>Automated Multi-AZ Zonal Shifting</strong> via Route 53 ARC, evacuating degraded <code>use1-az1</code> within &lt;500ms.</li>
+<li>Preserves 100% operational availability: <strong>1,000 of 1,000 requests succeed, 0 locked-out operators, 0 blackholed packets</strong>.</li>
+</ul>
+<h3>Layer 2: DISTRIB Formal State-Space Proof (<code>baseline.config.json</code>)</h3>
+<ul>
+<li><strong>Baseline Audit</strong>: Formally <strong><code>BLOCKED</code></strong> at Depth 1 (<code>evaluationsCount: 3</code>, <code>SATURATE</code> on <code>aws-iam-identity-center-sso</code>).</li>
+<li><strong>Hardened Verification</strong>: Formally <strong><code>APPROVED</code></strong> across <strong>1,123 state permutations</strong> (<code>NO_FAILURE_WITHIN_BOUND</code>).</li>
+</ul>
+    </article>
+  </div>
+</body>
+</html>

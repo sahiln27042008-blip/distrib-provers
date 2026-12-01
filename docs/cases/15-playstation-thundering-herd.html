@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prover 15: PlayStation Network GTA VI Pre-Launch Mandatory Update Thundering Herd | DISTRIB Case Studies</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav-top">
+      <a href="../index.html">&larr; All 40 Case Studies</a>
+      <a href="https://github.com/sahiln27042008-blip/distrib-provers/tree/master/provers/15-playstation-thundering-herd" target="_blank" rel="noopener">View Prover Source on GitHub &rarr;</a>
+    </div>
+    <article class="case">
+      <div class="meta-bar">
+        <span class="badge outages">Production Outage</span>
+        <span>Prover #15</span>
+        <span class="tag">DISTRIB</span>
+        <span>Cmd: <code>npm run test:psn</code></span>
+      </div>
+      <h1>Prover 15: PlayStation Network GTA VI Pre-Launch Mandatory Update Thundering Herd</h1>
+<blockquote>
+<p><strong>Deterministic Reproduction &amp; Formal Invariant Proof</strong></p>
+<p><em>Target Architecture</em>: Global Gaming Edge Ingress Gateways, Binary Firmware CDN Distribution, Digital Entitlement Verification, Multi-Generation Platform Routing</p>
+<p><em>Incident Impact</em>: Nearly 3-hour global outage (12:58 p.m.–3:45 p.m. ET on Nov 18, 2026). Hours ahead of the GTA VI midnight unlock, a mandatory PS5 system software update caused a global synchronized thundering herd. Shared ingress connection queues saturated, starving critical account authentication and license verification across all console generations (PS5, PS4, PS3, PS Vita, and Cloud Game Streaming).</p>
+</blockquote>
+<hr />
+<h2>1. Quickstart (1-Command Reproduction)</h2>
+<p>Run the full dual-layer prover (Native Thundering Herd Reproduction + DISTRIB Formal Proof):</p>
+<pre><code class="lang-bash"># Requires Node.js &gt;= 22.6.0 (Zero external dependencies)
+npm test</code></pre>
+<hr />
+<h2>2. What This Prover Proves</h2>
+<h3>Layer 1: Native Code Component Test (<code>src/thundering-herd.ts</code>)</h3>
+<ul>
+<li>Recreates 1,000 gaming and authentication requests: 500 heavy PS5 mandatory firmware chunk downloads and 500 lightweight core auth / license checks from legacy platforms (PS4, PS3, Vita, Streaming).</li>
+<li>Simulates the synchronized midnight pre-launch deadline driving millions of consoles to download firmware simultaneously.</li>
+<li><strong>Observed Native Failure</strong>:</li>
+<li>The unpatched gateway routes heavy binary downloads and lightweight authentication through a monolithic shared ingress queue.</li>
+<li><strong>100% queue exhaustion</strong>: Binary chunk downloads monopolize all gateway connection slots.</li>
+<li><strong>Collateral cascade</strong>: 500 of 500 legacy platform requests are starved and dropped, taking down unrelated platforms (PS3, PS4, Vita, and game streaming).</li>
+<li><strong>Patched Native Resolution (<code>src/thundering-herd.patched.ts</code>)</strong>:</li>
+<li>Implements <strong>Ingress Bulkheading</strong>: Enforces dedicated, isolated capacity pools for critical core authentication.</li>
+<li>Implements <strong>Adaptive Jitter &amp; Rate Limiting</strong> for binary firmware chunks.</li>
+<li>Implements <strong>Priority Load Shedding</strong>: Sheds low-priority background downloads during surges while guaranteeing 100% entitlement throughput.</li>
+<li>Preserves 100% availability: <strong>1,000 of 1,000 requests complete, 0 legacy platform failures, bounded queue saturation at 42.5%</strong>.</li>
+</ul>
+<h3>Layer 2: DISTRIB Formal State-Space Proof (<code>baseline.config.json</code>)</h3>
+<ul>
+<li><strong>Baseline Audit</strong>: Formally <strong><code>BLOCKED</code></strong> at Depth 1 (<code>evaluationsCount: 3</code>, <code>SATURATE</code> on <code>psn-shared-ingress-gateway</code>).</li>
+<li><strong>Hardened Verification</strong>: Formally <strong><code>APPROVED</code></strong> across <strong>1,123 state permutations</strong> (<code>NO_FAILURE_WITHIN_BOUND</code>).</li>
+</ul>
+    </article>
+  </div>
+</body>
+</html>

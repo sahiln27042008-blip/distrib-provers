@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prover 16: Fluidkey $1.6M Drain via Unpatched SigNoz &amp; Log-Token Leakage | DISTRIB Case Studies</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav-top">
+      <a href="../index.html">&larr; All 40 Case Studies</a>
+      <a href="https://github.com/sahiln27042008-blip/distrib-provers/tree/master/provers/16-fluidkey-signoz-token-drain" target="_blank" rel="noopener">View Prover Source on GitHub &rarr;</a>
+    </div>
+    <article class="case">
+      <div class="meta-bar">
+        <span class="badge outages">Production Outage</span>
+        <span>Prover #16</span>
+        <span class="tag">DISTRIB</span>
+        <span>Cmd: <code>npm run test:fluidkey</code></span>
+      </div>
+      <h1>Prover 16: Fluidkey $1.6M Drain via Unpatched SigNoz &amp; Log-Token Leakage</h1>
+<blockquote>
+<p><strong>Deterministic Reproduction &amp; Formal Invariant Proof</strong></p>
+<p><em>Target Architecture</em>: Smart Contract Wallets, OpenTelemetry Collector Ingestion, ClickHouse Trace Analytics, Ambient Transaction Signing</p>
+<p><em>Incident Impact</em>: ~$1.6 million (~887 ETH) drained from 52 Fluidkey wallet accounts on Nov 19, 2026. Attackers probed unauthenticated SigNoz observability endpoints (<code>CVE-2026-92729</code>) and ClickHouse SQL injection (<code>CVE-2026-93292</code>), harvesting raw bearer session tokens inadvertently logged in distributed trace spans. Attackers raised spending limits, staged unauthorized outbound drain transactions, and triggered ambient victim signing via 0.0001 ETH deposits.</p>
+</blockquote>
+<hr />
+<h2>1. Quickstart (1-Command Reproduction)</h2>
+<p>Run the full dual-layer prover (Native Telemetry Leak Reproduction + DISTRIB Formal Proof):</p>
+<pre><code class="lang-bash"># Requires Node.js &gt;= 22.6.0 (Zero external dependencies)
+npm test</code></pre>
+<p>Or from the monorepo root:</p>
+<pre><code class="lang-bash">npm run test:fluidkey</code></pre>
+<hr />
+<h2>2. What This Prover Proves</h2>
+<h3>Layer 1: Native Code Component Test (<code>src/telemetry-drain.ts</code>)</h3>
+<ul>
+<li>Recreates 52 victim accounts holding 887 ETH (~$1.6M USD).</li>
+<li>Simulates normal API operations where backend services emit OpenTelemetry trace spans containing unredacted <code>Authorization: Bearer &lt;token&gt;</code> headers.</li>
+<li><strong>Observed Native Failure</strong>:</li>
+<li>Attacker exploits unauthenticated SigNoz trace funnel endpoints and SQL injection to dump ClickHouse spans.</li>
+<li>Attacker harvests <strong>52 of 52 active bearer session tokens</strong>.</li>
+<li>Attacker exploits the <strong>absence of authority separation</strong>: using the session token alone, the attacker elevates daily spending limits from 1 ETH to 1,000 ETH and stages outbound drain transactions.</li>
+<li>Attacker broadcasts micro-deposits (0.0001 ETH), prompting victim mobile apps to unlock and blindly auto-execute server-staged drain transactions.</li>
+<li><strong>100% Capital Drain</strong>: <strong>887.00 ETH ($1,596,600 USD) stolen across all 52 accounts</strong>.</li>
+<li><strong>Patched Native Resolution (<code>src/telemetry-drain.patched.ts</code>)</strong>:</li>
+<li>Implements <strong>Secret-Free Trace Filter (<code>SecretFreeTraceFilter</code>)</strong>: Cryptographically strips sensitive headers and replaces session tokens with salted one-way HMAC-SHA256 digests (<code>[REDACTED_HMAC_...]</code>). Zero plaintext tokens exist in ClickHouse.</li>
+<li>Implements <strong>Authority-Separation Gate (<code>AuthoritySeparationGate</code>)</strong>: Restricts session tokens to read-only ambient authority. Limit elevation and transfer staging strictly require an independent, fresh EIP-712 typed signature from hardware/biometric keys.</li>
+<li>Ambient app unlocks reject uninitiated server queues.</li>
+<li><strong>Zero Loss Guarantee</strong>: <strong>0 raw tokens in telemetry, 0 usable harvested tokens, 0 unauthorized limit increases, 0 ETH drained ($0.00 loss)</strong>.</li>
+</ul>
+<h3>Layer 2: DISTRIB Formal State-Space Proof (<code>baseline.config.json</code>)</h3>
+<ul>
+<li><strong>Baseline Audit</strong>: Formally <strong><code>BLOCKED</code></strong> at Depth 1 (<code>evaluationsCount: 4</code>, Duration: ~26.79ms).</li>
+<li><strong>Hardened Verification</strong>: Formally <strong><code>APPROVED</code></strong> across <strong>2,863 state permutations</strong> (<code>NO_FAILURE_WITHIN_BOUND</code>, Duration: ~1,514.46ms).</li>
+</ul>
+    </article>
+  </div>
+</body>
+</html>

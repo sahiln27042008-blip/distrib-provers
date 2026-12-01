@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Watch Sync Loop, Compaction, and Victim Backlog in etcd MVCC | DISTRIB Case Studies</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav-top">
+      <a href="../index.html">&larr; All 40 Case Studies</a>
+      <a href="https://github.com/sahiln27042008-blip/distrib-provers/tree/master/provers/34-etcd-mvcc-watch-compaction-oom" target="_blank" rel="noopener">View Prover Source on GitHub &rarr;</a>
+    </div>
+    <article class="case">
+      <div class="meta-bar">
+        <span class="badge etcd">etcd / Raft</span>
+        <span>Prover #34</span>
+        <span class="tag tla">TLA+ / TLC2 + DISTRIB</span>
+        <span>Cmd: <code>npm run test:etcd-watch</code></span>
+      </div>
+      <h1>Watch Sync Loop, Compaction, and Victim Backlog in etcd MVCC</h1>
+<p>In etcd-io/etcd (server/storage/mvcc/watchable_store.go), syncWatchers() (lines 347-416) replays missed revisions to unsynced watchers. When a watcher's channel is full (line 390-394) or its minRev falls behind compactionRev (lines 371-375), retrying across sync ticks without shedding slow consumers can grow victim backlog and trigger memory pressure.</p>
+<h2>TLA+ and TLC Verification</h2>
+<p>We modeled the compacted slow-watcher loop in tla/WatchCompaction.tla with invariant BoundedVictimBacklog == victimBacklog &lt;= 1 /\ silentGap = FALSE and checked it with TLC2 (2026.11.28.004411, Eclipse Temurin JDK 21).</p>
+<pre><code class="lang-text">Error: Invariant BoundedVictimBacklog is violated.
+4 states generated, 4 distinct states found, depth 4, finished in 00s</code></pre>
+<p>In tla/WatchCompactionFixed.tla, emitting ErrCompacted and advancing watcherMinRev to compactMainRev avoids unbounded victim accumulation:</p>
+<pre><code class="lang-text">Model checking completed. No error has been found.
+4 states generated, 3 distinct states found, 0 states left on queue, depth 3, finished in 00s</code></pre>
+<h2>DISTRIB Architectural Check</h2>
+<p>Running distrib-core on baseline.config.json (DUPLICATE count 4 into volatile buffer) returned BLOCKED. Applying enforce_idempotency, fencing_token_enabled, and shed_at_threshold returned APPROVED.</p>
+<h2>Verification Boundary</h2>
+<p>WatchCompaction.tla abstracts a single slow watcher across revisions 1 and 3. DISTRIB verifies the abstract log and channel backpressure model rather than BoltDB page reads in rangeEvents().</p>
+<h2>Reproducibility</h2>
+<pre><code class="lang-powershell">npm run test:etcd-watch
+java -cp tla2tools.jar tlc2.TLC tla/WatchCompaction.tla -config tla/WatchCompaction.cfg -workers 1
+java -cp tla2tools.jar tlc2.TLC tla/WatchCompactionFixed.tla -config tla/WatchCompactionFixed.cfg -workers 1</code></pre>
+<p>Repository: https://github.com/sahiln27042008-blip/distrib-provers</p>
+    </article>
+  </div>
+</body>
+</html>

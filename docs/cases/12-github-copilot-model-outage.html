@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prover 12: GitHub Copilot GPT-6 Luna Upstream Model Outage &amp; Autonomous Agent Inference Failover | DISTRIB Case Studies</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav-top">
+      <a href="../index.html">&larr; All 40 Case Studies</a>
+      <a href="https://github.com/sahiln27042008-blip/distrib-provers/tree/master/provers/12-github-copilot-model-outage" target="_blank" rel="noopener">View Prover Source on GitHub &rarr;</a>
+    </div>
+    <article class="case">
+      <div class="meta-bar">
+        <span class="badge outages">Production Outage</span>
+        <span>Prover #12</span>
+        <span class="tag">DISTRIB</span>
+        <span>Cmd: <code>npm run test:copilot</code></span>
+      </div>
+      <h1>Prover 12: GitHub Copilot GPT-6 Luna Upstream Model Outage &amp; Autonomous Agent Inference Failover</h1>
+<blockquote>
+<p><strong>Deterministic Reproduction &amp; Formal Invariant Proof</strong></p>
+<p><em>Target Architecture</em>: AI Model Ingress Gateways, Multi-Model Router, Upstream LLM Inference Providers, Autonomous Background Coding Agents</p>
+<p><em>Incident Impact</em>: Upstream model degradation on GPT-6 Luna caused 41 minutes of hanging prompts (15:56–16:37 UTC on Nov 19, 2026). GitHub advised users to manually switch models in IDE UI settings, leaving autonomous background agents (CI bots, refactoring loops) completely halted without automated failover.</p>
+</blockquote>
+<hr />
+<h2>1. Quickstart (1-Command Reproduction)</h2>
+<p>Run the full dual-layer prover (Native Inference Failure Reproduction + DISTRIB Formal Proof):</p>
+<pre><code class="lang-bash"># Requires Node.js &gt;= 22.6.0 (Zero external dependencies)
+npm test</code></pre>
+<hr />
+<h2>2. What This Prover Proves</h2>
+<h3>Layer 1: Native Code Component Test (<code>src/model-failover.ts</code>)</h3>
+<ul>
+<li>Recreates 100 autonomous background coding agents dispatching 1,000 multi-turn prompt generations.</li>
+<li>Simulates the 41-minute upstream latency explosion and hanging sockets on <code>gpt-6-luna</code>.</li>
+<li><strong>Observed Native Failure</strong>:</li>
+<li>The unpatched Copilot gateway has no automated circuit breaker and no dynamic fallback.</li>
+<li>Gateway waits on hanging sockets until client timeout (45,000ms).</li>
+<li>Status page advises manual model selection in GUI menus.</li>
+<li><strong>100% background agent freeze</strong>: All 100 background agents possess no human in the loop to click GUI menus and are completely halted.</li>
+<li><strong>Zero automated failovers</strong>: 0 failovers executed; 1,000 requests timed out.</li>
+<li><strong>Patched Native Resolution (<code>src/model-failover.patched.ts</code>)</strong>:</li>
+<li>Implements an <strong>Automated Model Circuit Breaker</strong> with sliding error window and latency tripwires (&gt;2,500ms).</li>
+<li>Implements <strong>Dynamic Fallback Routing Matrix</strong>, seamlessly rerouting prompts to <code>copilot-fusion-fallback</code>.</li>
+<li>Preserves 100% throughput: <strong>1,000 of 1,000 prompts completed, 0 agent stalls, 0 human intervention</strong>.</li>
+</ul>
+<h3>Layer 2: DISTRIB Formal State-Space Proof (<code>baseline.config.json</code>)</h3>
+<ul>
+<li><strong>Baseline Audit</strong>: Formally <strong><code>BLOCKED</code></strong> at Depth 1 (<code>evaluationsCount: 3</code>, <code>SATURATE</code> on gateway).</li>
+<li><strong>Hardened Verification</strong>: Formally <strong><code>APPROVED</code></strong> across <strong>1,123 state permutations</strong> (<code>NO_FAILURE_WITHIN_BOUND</code>).</li>
+</ul>
+    </article>
+  </div>
+</body>
+</html>

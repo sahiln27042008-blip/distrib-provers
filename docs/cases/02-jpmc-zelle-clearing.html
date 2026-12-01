@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prover 02: JPMorgan Chase Cross-Bank Zelle Clearing Disruption (Nov 16, 2026) | DISTRIB Case Studies</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav-top">
+      <a href="../index.html">&larr; All 40 Case Studies</a>
+      <a href="https://github.com/sahiln27042008-blip/distrib-provers/tree/master/provers/02-jpmc-zelle-clearing" target="_blank" rel="noopener">View Prover Source on GitHub &rarr;</a>
+    </div>
+    <article class="case">
+      <div class="meta-bar">
+        <span class="badge outages">Production Outage</span>
+        <span>Prover #02</span>
+        <span class="tag">DISTRIB</span>
+        <span>Cmd: <code>npm run test:jpmc</code></span>
+      </div>
+      <h1>Prover 02: JPMorgan Chase Cross-Bank Zelle Clearing Disruption (Nov 16, 2026)</h1>
+<blockquote>
+<p><strong>Deterministic Reproduction &amp; Formal Invariant Proof</strong></p>
+<p><em>Target Architecture</em>: Interbank Zelle Clearing &amp; Settlement Bridge</p>
+<p><em>Incident Impact</em>: Thousands of customer Downdetector reports; cross-bank transfers between healthy counterparties (e.g. U.S. Bank) and Chase stuck in ambiguous in-doubt states, causing duplicate settlements on retries.</p>
+</blockquote>
+<hr />
+<h2>1. Quickstart (1-Command Reproduction)</h2>
+<p>Run the full dual-layer prover (Native Component Double-Spend + DISTRIB State-Space Verification):</p>
+<pre><code class="lang-bash"># Requires Node.js &gt;= 22.6.0 (Zero external dependencies)
+npm test</code></pre>
+<hr />
+<h2>2. What This Prover Proves</h2>
+<h3>Layer 1: Native Code Component Test (<code>src/clearing-bridge.ts</code>)</h3>
+<ul>
+<li>Recreates a cross-bank settlement bridge where Chase experiences a hanging response (<code>TIMEOUT_AFTER_COMMIT</code>).</li>
+<li>The user initiates an intended \$500 transfer and retries 2 times when receiving unconfirmed pending warnings.</li>
+<li><strong>Observed Native Failure</strong>:</li>
+<li>The unpatched clearing bridge commits 3 duplicate debits (\$1,500 total).</li>
+<li>The sender's balance is drained from \$2,000 to \$500, formally proving in-doubt ledger corruption.</li>
+<li><strong>Patched Native Resolution (<code>src/clearing-bridge.patched.ts</code>)</strong>:</li>
+<li>Enforces deterministic cross-bank <code>idempotencyKey</code> tracking and an in-doubt reconciliation state machine.</li>
+<li>Submitting identical retries returns <code>deduplicated: true</code> and preserves the account balance at \$1,500 with exactly one \$500 debit committed.</li>
+</ul>
+<h3>Layer 2: DISTRIB Formal State-Space Proof (<code>baseline.config.json</code>)</h3>
+<ul>
+<li><strong>Baseline Audit</strong>: Formally <strong><code>BLOCKED</code></strong> at Depth 1 due to non-idempotent retries violating <code>r04-network-idempotency</code>.</li>
+<li><strong>Hardened Verification</strong>: Formally <strong><code>APPROVED</code></strong> across <strong>1,191 exhaustive state permutations</strong> (<code>NO_FAILURE_WITHIN_BOUND</code>).</li>
+</ul>
+<hr />
+<h2>3. Verified Output Log</h2>
+<pre><code class="lang-text">==============================================================================
+ DISTRIB REPRODUCIBLE PROVER: JPMC ZELLE CROSS-BANK DISRUPTION (Nov 16, 2026)
+==============================================================================
+
+[PHASE 1] Executing Native Double-Spending Simulation...
+  - Attempt 1 (Initial): Success=false, InDoubt=true
+  - Attempt 2 (Retry 1): Success=false, InDoubt=true
+  - Attempt 3 (Retry 2): Success=false, InDoubt=true
+  - Expected Single Intended Debit: $500
+  - Actual Total Debited from Sender: $1500
+  - Remaining Sender Account Balance: $500
+  -&gt; [VERIFIED FAILURE] Unpatched bridge committed multiple in-doubt duplicate debits.
+
+[PHASE 2] Executing Patched Clearing Bridge Verification...
+  - Attempt 1: Success=false, InDoubt=true, Deduplicated=false
+  - Attempt 2: Success=false, InDoubt=true, Deduplicated=true
+  - Attempt 3: Success=false, InDoubt=true, Deduplicated=true
+  - Total Debited from Sender with Idempotency Key: $500
+  - Final Sender Balance: $1500
+  -&gt; [VERIFIED RESOLUTION] Idempotent clearing bridge guarantees exactly-once debiting.
+
+[PHASE 3] Running Formal Exhaustive State-Space Verification...
+  - Baseline Audit Verdict: [ GATE: BLOCKED ] (Evaluations: 4, Duration: 80.31ms)
+  - Hardened Verify Verdict: [ GATE: APPROVED ] (Evaluations: 1191, Duration: 2502.73ms)
+  - Invariant Status: NO_FAILURE_WITHIN_BOUND
+
+==============================================================================
+ PROVER COMPLETE: NATIVE CODE &amp; DISTRIB STATE-SPACE PROOF 100% VERIFIED
+==============================================================================</code></pre>
+    </article>
+  </div>
+</body>
+</html>

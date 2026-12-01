@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prover 17: OpenRouter Canary Prompt Breach &amp; AI Agent Public Git Secret Leakage | DISTRIB Case Studies</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav-top">
+      <a href="../index.html">&larr; All 40 Case Studies</a>
+      <a href="https://github.com/sahiln27042008-blip/distrib-provers/tree/master/provers/17-openrouter-agent-canary-leak" target="_blank" rel="noopener">View Prover Source on GitHub &rarr;</a>
+    </div>
+    <article class="case">
+      <div class="meta-bar">
+        <span class="badge outages">Production Outage</span>
+        <span>Prover #17</span>
+        <span class="tag">DISTRIB</span>
+        <span>Cmd: <code>npm run test:openrouter</code></span>
+      </div>
+      <h1>Prover 17: OpenRouter Canary Prompt Breach &amp; AI Agent Public Git Secret Leakage</h1>
+<blockquote>
+<p><strong>Deterministic Reproduction &amp; Formal Invariant Proof</strong></p>
+<p><em>Target Architecture</em>: Multi-Hop AI Inference Aggregators, Zero Data Retention (ZDR) Egress Routing, Autonomous Coding Agent Git Pipelines</p>
+<p><em>Incident Impact</em>: Dragos seeded ~2M LLM prompts with canary AWS credentials and detected attackers stealing prompts across 3 upstream AI inference providers (including requests flagged Zero Data Retention). On Nov 22, 2026, OpenRouter off-boarded 3 reseller providers and stripped 125 endpoints of ZDR eligibility. Concurrently on Nov 21, Together AI disclosed an autonomous coding agent committed a private Hugging Face repository token to its public GitHub repo, exposing stored prompt archives.</p>
+</blockquote>
+<hr />
+<h2>1. Quickstart (1-Command Reproduction)</h2>
+<p>Run the full dual-layer prover (Native Reseller &amp; Agent Leak Reproduction + DISTRIB Formal Proof):</p>
+<pre><code class="lang-bash"># Requires Node.js &gt;= 22.6.0 (Zero external dependencies)
+npm test</code></pre>
+<p>Or from the monorepo root:</p>
+<pre><code class="lang-bash">npm run test:openrouter</code></pre>
+<hr />
+<h2>2. What This Prover Proves</h2>
+<h3>Layer 1: Native Code Component Test (<code>src/router-leak.ts</code>)</h3>
+<ul>
+<li>Recreates 200 LLM inference requests, including 20 prompts containing Dragos canary AWS credentials.</li>
+<li>Simulates multi-hop routing across direct providers and downstream inference resellers.</li>
+<li>Simulates an autonomous coding agent executing automated repository updates.</li>
+<li><strong>Observed Native Failure</strong>:</li>
+<li>Unpatched router forwards prompts to downstream resellers who ignore the <code>X-Zero-Data-Retention: true</code> flag and persist prompts to disk logs.</li>
+<li>Attackers probe reseller logs, harvest canary AWS credentials, and execute unauthorized AWS STS <code>GetCallerIdentity</code> calls.</li>
+<li>The autonomous coding agent commits <code>dataset_config.json</code> containing a private Hugging Face token directly to a public GitHub repository.</li>
+<li><strong>Supply Chain Compromise</strong>: <strong>Canary AWS keys harvested across resellers, 1 private Hugging Face credential exposed in public git history</strong>.</li>
+<li><strong>Patched Native Resolution (<code>src/router-leak.patched.ts</code>)</strong>:</li>
+<li>Implements <strong>Egress Trust Boundary Gate (<code>EgressTrustBoundaryFilter</code>)</strong>: Strips uncertified resellers from ZDR pools and scrubs accidental credentials from outgoing prompts.</li>
+<li>Implements <strong>Pre-Commit Secret Quarantine Gate (<code>PreCommitSecretGate</code>)</strong>: Intercepts autonomous agent git payloads and blocks leaking commits fail-closed (<code>BLOCKED: SECRET_LEAK_PREVENTED</code>).</li>
+<li><strong>Zero Leak Guarantee</strong>: <strong>0 canary tokens harvested, 1 leaking commit blocked, 0 secrets exposed in public repositories</strong>.</li>
+</ul>
+<h3>Layer 2: DISTRIB Formal State-Space Proof (<code>baseline.config.json</code>)</h3>
+<ul>
+<li><strong>Baseline Audit</strong>: Formally <strong><code>BLOCKED</code></strong> at Depth 1 (<code>evaluationsCount: 4</code>, Duration: ~30.97ms).</li>
+<li><strong>Hardened Verification</strong>: Formally <strong><code>APPROVED</code></strong> across <strong>3,907 state permutations</strong> (<code>NO_FAILURE_WITHIN_BOUND</code>, Duration: ~2,181.97ms).</li>
+</ul>
+    </article>
+  </div>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prover 04: Apple iCloud Sign-In &amp; Global Ecosystem Outage (Nov 17, 2026) | DISTRIB Case Studies</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav-top">
+      <a href="../index.html">&larr; All 40 Case Studies</a>
+      <a href="https://github.com/sahiln27042008-blip/distrib-provers/tree/master/provers/04-apple-icloud-auth-cascade" target="_blank" rel="noopener">View Prover Source on GitHub &rarr;</a>
+    </div>
+    <article class="case">
+      <div class="meta-bar">
+        <span class="badge outages">Production Outage</span>
+        <span>Prover #04</span>
+        <span class="tag">DISTRIB</span>
+        <span>Cmd: <code>npm run test:apple</code></span>
+      </div>
+      <h1>Prover 04: Apple iCloud Sign-In &amp; Global Ecosystem Outage (Nov 17, 2026)</h1>
+<blockquote>
+<p><strong>Deterministic Reproduction &amp; Formal Invariant Proof</strong></p>
+<p><em>Target Architecture</em>: Global Shared Identity Provider (IdP) &amp; Ingress Entitlement Gateways</p>
+<p><em>Incident Impact</em>: Apple System Status confirmed widespread outages across AppleCare on Device (&quot;all users&quot;), App Store, Apple Music, and iCloud Account &amp; Sign In, alongside failures on Sign in with Apple and Apple Pay across 1 Billion+ active devices.</p>
+</blockquote>
+<hr />
+<h2>1. Quickstart (1-Command Reproduction)</h2>
+<p>Run the full dual-layer prover (Native Synchronous Blackout + DISTRIB State-Space Verification):</p>
+<pre><code class="lang-bash"># Requires Node.js &gt;= 22.6.0 (Zero external dependencies)
+npm test</code></pre>
+<hr />
+<h2>2. What This Prover Proves</h2>
+<h3>Layer 1: Native Code Component Test (<code>src/auth-gateway.ts</code>)</h3>
+<ul>
+<li>Recreates an edge API gateway requiring synchronous, live IdP verification on every incoming request.</li>
+<li>Simulates an IdP latency spike from 45ms to 6,000ms (exceeding the gateway's 5,000ms deadline).</li>
+<li><strong>Observed Native Failure</strong>:</li>
+<li>The gateway drops <strong>100% of incoming App Store and Apple Music requests</strong> with HTTP 504 timeouts.</li>
+<li>Downstream services that are completely healthy are starved and rendered unreachable.</li>
+<li><strong>Patched Native Resolution (<code>src/auth-gateway.patched.ts</code>)</strong>:</li>
+<li>Implements Stale-While-Revalidate Local Token Leases.</li>
+<li>Serves valid cached token claims during IdP latency spikes, achieving <strong>100.0% availability</strong> with <strong>0 gateway timeouts</strong>.</li>
+</ul>
+<h3>Layer 2: DISTRIB Formal State-Space Proof (<code>baseline.config.json</code>)</h3>
+<ul>
+<li><strong>Baseline Audit</strong>: Formally <strong><code>BLOCKED</code></strong> at Depth 1 due to connection saturation and cascading channel drops.</li>
+<li><strong>Hardened Verification</strong>: Formally <strong><code>APPROVED</code></strong> across <strong>1,483 exhaustive state permutations</strong> (<code>NO_FAILURE_WITHIN_BOUND</code>).</li>
+</ul>
+<hr />
+<h2>3. Verified Output Log</h2>
+<pre><code class="lang-text">==============================================================================
+ DISTRIB REPRODUCIBLE PROVER: APPLE iCLOUD AUTH CASCADE (Nov 17, 2026)
+==============================================================================
+
+[PHASE 1] Executing Synchronous IdP Coupling Outage Simulation...
+  - Dispatched App Store / Music Requests: 100
+  - Successful Requests: 0
+  - Gateway 504 Timeouts: 100 (100.0% failure)
+  -&gt; [VERIFIED FAILURE] Upstream IdP latency caused total downstream service blackout.
+
+[PHASE 2] Executing Stale-While-Revalidate Token Lease Verification...
+  - Dispatched App Store / Music Requests: 100
+  - Successful Requests: 100 (100.0% availability)
+  - Gateway 504 Timeouts: 0
+  -&gt; [VERIFIED RESOLUTION] Stale-while-revalidate leases preserve 100% downstream availability.
+
+[PHASE 3] Running Formal Exhaustive State-Space Verification...
+  - Baseline Audit Verdict: [ GATE: BLOCKED ] (Evaluations: 3, Duration: 92.93ms)
+  - Hardened Verify Verdict: [ GATE: APPROVED ] (Evaluations: 1483, Duration: 3400.66ms)
+  - Invariant Status: NO_FAILURE_WITHIN_BOUND
+
+==============================================================================
+ PROVER COMPLETE: NATIVE CODE &amp; DISTRIB STATE-SPACE PROOF 100% VERIFIED
+==============================================================================</code></pre>
+    </article>
+  </div>
+</body>
+</html>

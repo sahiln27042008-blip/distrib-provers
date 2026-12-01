@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prover 23: Cloudflare Magic Transit &amp; Workers Event-Drop Degradation | DISTRIB Case Studies</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav-top">
+      <a href="../index.html">&larr; All 40 Case Studies</a>
+      <a href="https://github.com/sahiln27042008-blip/distrib-provers/tree/master/provers/23-cloudflare-workers-event-drop-omission" target="_blank" rel="noopener">View Prover Source on GitHub &rarr;</a>
+    </div>
+    <article class="case">
+      <div class="meta-bar">
+        <span class="badge outages">Production Outage</span>
+        <span>Prover #23</span>
+        <span class="tag">DISTRIB</span>
+        <span>Cmd: <code>npm run test:workers</code></span>
+      </div>
+      <h1>Prover 23: Cloudflare Magic Transit &amp; Workers Event-Drop Degradation</h1>
+<blockquote>
+<p><strong>Deterministic Reproduction &amp; Formal Invariant Proof</strong></p>
+<p><em>Target Architecture</em>: Serverless Control-Plane APIs, Event Subscription Webhooks, Downstream CI/CD Reconcilers</p>
+<p><em>Incident Impact</em>: On Nov 24, 2026, three simultaneous incidents hit Cloudflare: Magic Transit degraded performance (<code>TIMING</code>), Workers API delayed/inconsistent responses (<code>BYZANTINE</code>), and Workers state changes failing to emit Event Subscription notifications (<code>OMISSION</code>).</p>
+</blockquote>
+<h2>Quickstart</h2>
+<pre><code class="lang-bash">npm test
+# Or from root: npm run test:workers</code></pre>
+<h2>Verification Receipts (Seed: 42817)</h2>
+<ul>
+<li><strong>Phase 1 (Unpatched):</strong> 300 Worker mutations produced 120 inconsistent API reads, 300 silently dropped webhooks, and 300 stale downstream orchestrators. Status: <code>DESYNCHRONIZED</code>.</li>
+<li><strong>Phase 2 (Patched):</strong> 120 stale reads rejected by monotonic epoch gate; 300 dropped events recovered via polling reconciler; 0 stale deployments. Status: <code>RECONCILED</code>.</li>
+<li><strong>Phase 3 (DISTRIB Formal Proof):</strong> Baseline <code>BLOCKED</code> (4 evaluations, ~27.31ms) $\rightarrow$ Hardened <code>APPROVED</code> (1,807 evaluations, ~869.95ms, <code>NO_FAILURE_WITHIN_BOUND</code>).</li>
+</ul>
+    </article>
+  </div>
+</body>
+</html>

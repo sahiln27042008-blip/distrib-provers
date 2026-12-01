@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Postmortem: Temporal Transfer Queue Watermark Advancing Past Undispatched Tasks | DISTRIB Case Studies</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav-top">
+      <a href="../index.html">&larr; All 40 Case Studies</a>
+      <a href="https://github.com/sahiln27042008-blip/distrib-provers/tree/master/provers/37-temporal-transfer-queue-watermark-skip" target="_blank" rel="noopener">View Prover Source on GitHub &rarr;</a>
+    </div>
+    <article class="case">
+      <div class="meta-bar">
+        <span class="badge temporal">Temporal</span>
+        <span>Prover #37</span>
+        <span class="tag tla">TLA+ / TLC2 + DISTRIB</span>
+        <span>Cmd: <code>npm run test:temporal-watermark</code></span>
+      </div>
+      <h1>Postmortem: Temporal Transfer Queue Watermark Advancing Past Undispatched Tasks</h1>
+<h2>Target Slice</h2>
+<p>Source file inspected in temporalio/temporal: service/history/queues/convert.go (ToPersistenceQueueState at line 59 and FromPersistenceQueueState at line 131 for exclusiveReaderHighWatermark). Upstream reference: issue #12300.</p>
+<h2>Failure Mechanism</h2>
+<p>When a history shard reloads or is re-acquired, exclusiveReaderHighWatermark.taskId can advance past persisted transfer tasks that were never dispatched to matching. Because subsequent queue scans only read at or above exclusiveReaderHighWatermark, any task ID below the watermark is never retried, stranding workflows in RUNNING state with PENDING_WORKFLOW_TASK_STATE_SCHEDULED.</p>
+<h2>TLA+ and TLC2 Verification</h2>
+<p>The baseline spec TransferWatermark models DispatchTask and ShardReloadAdvanceBlind against NoSkippedUndispatchedTask. TLC2 violated NoSkippedUndispatchedTask in 4 states generated (4 distinct states).</p>
+<p>The fixed spec TransferWatermarkFixed clamps exclusiveReaderHighWatermark to at most the lowest undispatched task ID on reload. TLC2 reported Model checking completed. No error has been found across 17 states generated (7 distinct states).</p>
+<h2>DISTRIB Verification</h2>
+<p>Running baseline.config.json through runAuditOnConfig returned BLOCKED. Applying enforce_idempotency, fencing_token_enabled, zero_hold_lease, and shed_at_threshold through runVerifyOnConfig returned APPROVED.</p>
+    </article>
+  </div>
+</body>
+</html>

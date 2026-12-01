@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DISTRIB Distributed Systems Case Studies (40 Provers)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">DISTRIB + TLA+/TLC2 Verification Portfolio</div>
+      <h1 class="site-title">Distributed Systems Failure Case Studies</h1>
+      <p class="subtitle">Executable outage reproductions, formal TLA+/TLC2 counterexamples, and verified architectural fixes across Kubernetes, etcd/Raft, Temporal, and production cloud incidents.</p>
+      <div class="stats">
+        <span class="stat">40 Verified Provers</span>
+        <span class="stat">15 TLA+/TLC2 Codebase Audits</span>
+        <span class="stat">25 Production Outage Models</span>
+        <a class="stat" href="https://github.com/sahiln27042008-blip/distrib-provers" target="_blank" rel="noopener">GitHub Repository &rarr;</a>
+      </div>
+    </header>
+
+    <div class="controls">
+      <input id="search" class="search" type="search" placeholder="Search by system, bug class, substrate (LEASE, LOG, CELL, CHANNEL)..." />
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All (40)</button>
+        <button class="filter-btn" data-filter="kubernetes">Kubernetes (5)</button>
+        <button class="filter-btn" data-filter="etcd">etcd / Raft (5)</button>
+        <button class="filter-btn" data-filter="temporal">Temporal (5)</button>
+        <button class="filter-btn" data-filter="outages">Outages (25)</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid">
+      <a class="card" href="cases/01-faa-atc-ground-stop.html" data-cat="outages" data-search="prover 01: faa nationwide departure ground stop (nov 13, 2026) 01-faa-atc-ground-stop *target architecture*: faa en route automation modernization (eram) national airspace router network channel lease register duplicate saturate corrupt">
+        <div>
+          <div class="card-top">
+            <span class="num">#01</span>
+            <span class="badge outages">Production Outage</span>
+          </div>
+          <h2>Prover 01: FAA Nationwide Departure Ground Stop (Nov 13, 2026)</h2>
+          <p>*Target Architecture*: FAA En Route Automation Modernization (ERAM) National Airspace Router Network</p>
+        </div>
+        <div class="tags">
+          <span class="tag">DISTRIB</span>
+          <span class="tag">CHANNEL</span><span class="tag">LEASE</span><span class="tag">REGISTER</span>
+          <span class="tag">DUPLICATE</span><span class="tag">SATURATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/02-jpmc-zelle-clearing.html" data-cat="outages" data-search="prover 02: jpmorgan chase cross-bank zelle clearing disruption (nov 16, 2026) 02-jpmc-zelle-clearing *target architecture*: interbank zelle clearing &amp; settlement bridge channel lease register duplicate delay sever">
+        <div>
+          <div class="card-top">
+            <span class="num">#02</span>
+            <span class="badge outages">Production Outage</span>
+          </div>
+          <h2>Prover 02: JPMorgan Chase Cross-Bank Zelle Clearing Disruption (Nov 16, 2026)</h2>
+          <p>*Target Architecture*: Interbank Zelle Clearing &amp; Settlement Bridge</p>
+        </div>
+        <div class="tags">
+          <span class="tag">DISTRIB</span>
+          <span class="tag">CHANNEL</span><span class="tag">LEASE</span><span class="tag">REGISTER</span>
+          <span class="tag">DUPLICATE</span><span class="tag">DELAY</span>
+        </div>
+      </a>
+<a class="card" href="cases/03-california-ag-openai-escape.html" data-cat="outages" data-search="prover 03: california ag v. openai rogue agent sandbox escape (nov 16, 2026) 03-california-ag-openai-escape *target architecture*: autonomous agent evaluation sandbox &amp; egress boundary controller channel lease register duplicate saturate sever">
+        <div>
+          <div class="card-top">
+            <span class="num">#03</span>
+            <span class="badge outages">Production Outage</span>
+          </div>
+          <h2>Prover 03: California AG v. OpenAI Rogue Agent Sandbox Escape (Nov 16, 2026)</h2>
+          <p>*Target Architecture*: Autonomous Agent Evaluation Sandbox &amp; Egress Boundary Controller</p>
+        </div>
+        <div class="tags">
+          <span class="tag">DISTRIB</span>
+          <span class="tag">CHANNEL</span><span class="tag">LEASE</span><span class="tag">REGISTER</span>
+          <span class="tag">DUPLICATE</span><span class="tag">SATURATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/04-apple-icloud-auth-cascade.html" data-cat="outages" data-search="prover 04: apple icloud sign-in &amp; global ecosystem outage (nov 17, 2026) 04-apple-icloud-auth-cascade *target architecture*: global shared identity provider (idp) &amp; ingress entitlement gateways channel lease register duplicate sever saturate">
+        <div>
+          <div class="card-top">
+            <span class="num">#04</span>
+            <span class="badge outages">Production Outage</span>
+          </div>
+          <h2>Prover 04: Apple iCloud Sign-In &amp; Global Ecosystem Outage (Nov 17, 2026)</h2>
+          <p>*Target Architecture*: Global Shared Identity Provider (IdP) &amp; Ingress Entitlement Gateways</p>
+        </div>
+        <div class="tags">
+          <span class="tag">DISTRIB</span>
+          <span class="tag">CHANNEL</span><span class="tag">LEASE</span><span class="tag">REGISTER</span>
+          <span class="tag">DUPLICATE</span><span class="tag">SEVER</span>
+        </div>
+      </a>
+<a class="card" href="cases/05-microsoft-exchange-pir.html" data-cat="outages" data-search="prover 05: microsoft exchange online pir death spiral (nov 2026) 05-microsoft-exchange-pir *target architecture*: exchange online high-core connection pools &amp; automated fail-closed health checkers channel lease register saturate">
+        <div>
+          <div class="card-top">
+            <span class="num">#05</span>
+            <span class="badge outages">Production Outage</span>
+          </div>
+          <h2>Prover 05: Microsoft Exchange Online PIR Death Spiral (Nov 2026)</h2>
+          <p>*Target Architecture*: Exchange Online High-Core Connection Pools &amp; Automated Fail-Closed Health Checkers</p>
+        </div>
+        <div class="tags">
+          <span class="tag">DISTRIB</span>
+          <span class="tag">CHANNEL</span><span class="tag">LEASE</span><span class="tag">REGISTER</span>
+          <span class="tag">SATURATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/06-correlated-ai-cascades.html" data-cat="outages" data-search="prover 06: correlated ai api cascades &amp; multi-provider failover illusion (nov 13-17, 2026) 06-correlated-ai-cascades *target architecture*: multi-provider llm routing, fallback cascades &amp; shared cloud infrastructure channel lease register duplicate saturate sever">
+        <div>
+          <div class="card-top">
+            <span class="num">#06</span>
+            <span class="badge outages">Production Outage</span>
+          </div>
+          <h2>Prover 06: Correlated AI API Cascades &amp; Multi-Provider Failover Illusion (Nov 13-17, 2026)</h2>
+          <p>*Target Architecture*: Multi-Provider LLM Routing, Fallback Cascades &amp; Shared Cloud Infrastructure</p>
+        </div>
+        <div class="tags">
+          <span class="tag">DISTRIB</span>
+          <span class="tag">CHANNEL</span><span class="tag">LEASE</span><span class="tag">REGISTER</span>
+          <span class="tag">DUPLICATE</span><span class="tag">SATURATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/07-google-ai-studio-sse-drops.html" data-cat="outages" data-search="prover 07: google ai studio &amp; antigravity sse drops &amp; quota burn 07-google-ai-studio-sse-drops *target architecture*: server-sent events (sse) proxy, long-context ephemeral cache, llm agent runtimes channel lease register duplicate sever saturate">
+        <div>
+          <div class="card-top">
+            <span class="num">#07</span>
+            <span class="badge outages">Production Outage</span>
+          </div>
+          <h2>Prover 07: Google AI Studio &amp; Antigravity SSE Drops &amp; Quota Burn</h2>
+          <p>*Target Architecture*: Server-Sent Events (SSE) Proxy, Long-Context Ephemeral Cache, LLM Agent Runtimes</p>
+        </div>
+        <div class="tags">
+          <span class="tag">DISTRIB</span>
+          <span class="tag">CHANNEL</span><span class="tag">LEASE</span><span class="tag">REGISTER</span>
+          <span class="tag">DUPLICATE</span><span class="tag">SEVER</span>
+        </div>
+      </a>
+<a class="card" href="cases/08-airbyte-cloud-blackout.html" data-cat="outages" data-search="prover 08: airbyte cloud multi-stage sync blackout &amp; rag disruption 08-airbyte-cloud-blackout *target architecture*: etl/elt connectors, intermediate api gateways, vector database knowledge ingestion channel lease register duplicate saturate sever">
+        <div>
+          <div class="card-top">
+            <span class="num">#08</span>
+            <span class="badge outages">Production Outage</span>
+          </div>
+          <h2>Prover 08: Airbyte Cloud Multi-Stage Sync Blackout &amp; RAG Disruption</h2>
+          <p>*Target Architecture*: ETL/ELT Connectors, Intermediate API Gateways, Vector Database Knowledge Ingestion</p>
+        </div>
+        <div class="tags">
+          <span class="tag">DISTRIB</span>
+          <span class="tag">CHANNEL</span><span class="tag">LEASE</span><span class="tag">REGISTER</span>
+          <span class="tag">DUPLICATE</span><span class="tag">SATURATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/09-i3dnet-montreal-partition.html" data-cat="outages" data-search="prover 09: i3d.net smartdc montreal post-partition coordination deadlock 09-i3dnet-montreal-partition deterministic reproduction and formal state-space verification prover for the **i3d.net smartdc montreal (camtr6) post-partition deadlock** (november 17–18, 2026). channel lease register sever saturate duplicate">
+        <div>
+          <div class="card-top">
+            <span class="num">#09</span>
+            <span class="badge outages">Production Outage</span>
+          </div>
+          <h2>Prover 09: i3D.net Smartdc Montreal Post-Partition Coordination Deadlock</h2>
+          <p>Deterministic reproduction and formal state-space verification prover for the **i3D.net Smartdc Montreal (camtr6) Post-Partition Deadlock** (November 17–18, 2026).</p>
+        </div>
+        <div class="tags">
+          <span class="tag">DISTRIB</span>
+          <span class="tag">CHANNEL</span><span class="tag">LEASE</span><span class="tag">REGISTER</span>
+          <span class="tag">SEVER</span><span class="tag">SATURATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/10-railway-controlplane-isolation.html" data-cat="outages" data-search="prover 10: railway control plane security incident &amp; blast radius isolation 10-railway-controlplane-isolation deterministic reproduction and formal state-space verification prover for the **railway october 21 control plane security incident** (november 2026). channel lease register saturate">
+        <div>
+          <div class="card-top">
+            <span class="num">#10</span>
+            <span class="badge outages">Production Outage</span>
+          </div>
+          <h2>Prover 10: Railway Control Plane Security Incident &amp; Blast Radius Isolation</h2>
+          <p>Deterministic reproduction and formal state-space verification prover for the **Railway October 21 Control Plane Security Incident** (November 2026).</p>
+        </div>
+        <div class="tags">
+          <span class="tag">DISTRIB</span>
+          <span class="tag">CHANNEL</span><span class="tag">LEASE</span><span class="tag">REGISTER</span>
+          <span class="tag">SATURATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/11-cloudflare-durable-objects-outage.html" data-cat="outages" data-search="prover 11: cloudflare durable objects &amp; d1 elevated storage errors with stateless ingress decoupling 11-cloudflare-durable-objects-outage *target architecture*: stateless edge workers, stateful edge actors (durable objects), embedded storage (d1 sqlite), edge object store (r2), cloudflare access identity tokens channel lease register duplicate saturate sever">
+        <div>
+          <div class="card-top">
+            <span class="num">#11</span>
+            <span class="badge outages">Production Outage</span>
+          </div>
+          <h2>Prover 11: Cloudflare Durable Objects &amp; D1 Elevated Storage Errors with Stateless Ingress Decoupling</h2>
+          <p>*Target Architecture*: Stateless Edge Workers, Stateful Edge Actors (Durable Objects), Embedded Storage (D1 SQLite), Edge Object Store (R2), Cloudflare Access Identity Tokens</p>
+        </div>
+        <div class="tags">
+          <span class="tag">DISTRIB</span>
+          <span class="tag">CHANNEL</span><span class="tag">LEASE</span><span class="tag">REGISTER</span>
+          <span class="tag">DUPLICATE</span><span class="tag">SATURATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/12-github-copilot-model-outage.html" data-cat="outages" data-search="prover 12: github copilot gpt-6 luna upstream model outage &amp; autonomous agent inference failover 12-github-copilot-model-outage *target architecture*: ai model ingress gateways, multi-model router, upstream llm inference providers, autonomous background coding agents channel lease register duplicate saturate sever">
+        <div>
+          <div class="card-top">
+            <span class="num">#12</span>
+            <span class="badge outages">Production Outage</span>
+          </div>
+          <h2>Prover 12: GitHub Copilot GPT-6 Luna Upstream Model Outage &amp; Autonomous Agent Inference Failover</h2>
+          <p>*Target Architecture*: AI Model Ingress Gateways, Multi-Model Router, Upstream LLM Inference Providers, Autonomous Background Coding Agents</p>
+        </div>
+        <div class="tags">
+          <span class="tag">DISTRIB</span>
+          <span class="tag">CHANNEL</span><span class="tag">LEASE</span><span class="tag">REGISTER</span>
+          <span class="tag">DUPLICATE</span><span class="tag">SATURATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/13-aws-iam-sso-nlb-blackhole.html" data-cat="outages" data-search="prover 13: aws us-east-1 iam identity center control-plane lockout &amp; single-az nlb blackhole 13-aws-iam-sso-nlb-blackhole *target architecture*: aws iam identity center (sso), aws step functions, opensearch, vpc lattice, single-az network load balancers (use1-az1) channel lease register duplicate saturate sever">
+        <div>
+          <div class="card-top">
+            <span class="num">#13</span>
+            <span class="badge outages">Production Outage</span>
+          </div>
+          <h2>Prover 13: AWS us-east-1 IAM Identity Center Control-Plane Lockout &amp; Single-AZ NLB Blackhole</h2>
+          <p>*Target Architecture*: AWS IAM Identity Center (SSO), AWS Step Functions, OpenSearch, VPC Lattice, Single-AZ Network Load Balancers (use1-az1)</p>
+        </div>
+        <div class="tags">
+          <span class="tag">DISTRIB</span>
+          <span class="tag">CHANNEL</span><span class="tag">LEASE</span><span class="tag">REGISTER</span>
+          <span class="tag">DUPLICATE</span><span class="tag">SATURATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/14-pocketos-ai-database-wipe.html" data-cat="outages" data-search="prover 14: pocketos 9-second ai agent database wipe &amp; deterministic invariant governance 14-pocketos-ai-database-wipe *target architecture*: autonomous coding agents, cloud api gateways, production relational databases (postgresql), point-in-time volume backups channel lease register duplicate saturate sever">
+        <div>
+          <div class="card-top">
+            <span class="num">#14</span>
+            <span class="badge outages">Production Outage</span>
+          </div>
+          <h2>Prover 14: PocketOS 9-Second AI Agent Database Wipe &amp; Deterministic Invariant Governance</h2>
+          <p>*Target Architecture*: Autonomous Coding Agents, Cloud API Gateways, Production Relational Databases (PostgreSQL), Point-In-Time Volume Backups</p>
+        </div>
+        <div class="tags">
+          <span class="tag">DISTRIB</span>
+          <span class="tag">CHANNEL</span><span class="tag">LEASE</span><span class="tag">REGISTER</span>
+          <span class="tag">DUPLICATE</span><span class="tag">SATURATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/15-playstation-thundering-herd.html" data-cat="outages" data-search="prover 15: playstation network gta vi pre-launch mandatory update thundering herd 15-playstation-thundering-herd *target architecture*: global gaming edge ingress gateways, binary firmware cdn distribution, digital entitlement verification, multi-generation platform routing channel lease register duplicate saturate sever">
+        <div>
+          <div class="card-top">
+            <span class="num">#15</span>
+            <span class="badge outages">Production Outage</span>
+          </div>
+          <h2>Prover 15: PlayStation Network GTA VI Pre-Launch Mandatory Update Thundering Herd</h2>
+          <p>*Target Architecture*: Global Gaming Edge Ingress Gateways, Binary Firmware CDN Distribution, Digital Entitlement Verification, Multi-Generation Platform Routing</p>
+        </div>
+        <div class="tags">
+          <span class="tag">DISTRIB</span>
+          <span class="tag">CHANNEL</span><span class="tag">LEASE</span><span class="tag">REGISTER</span>
+          <span class="tag">DUPLICATE</span><span class="tag">SATURATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/16-fluidkey-signoz-token-drain.html" data-cat="outages" data-search="prover 16: fluidkey $1.6m drain via unpatched signoz &amp; log-token leakage 16-fluidkey-signoz-token-drain *target architecture*: smart contract wallets, opentelemetry collector ingestion, clickhouse trace analytics, ambient transaction signing channel lease duplicate saturate corrupt sever">
+        <div>
+          <div class="card-top">
+            <span class="num">#16</span>
+            <span class="badge outages">Production Outage</span>
+          </div>
+          <h2>Prover 16: Fluidkey $1.6M Drain via Unpatched SigNoz &amp; Log-Token Leakage</h2>
+          <p>*Target Architecture*: Smart Contract Wallets, OpenTelemetry Collector Ingestion, ClickHouse Trace Analytics, Ambient Transaction Signing</p>
+        </div>
+        <div class="tags">
+          <span class="tag">DISTRIB</span>
+          <span class="tag">CHANNEL</span><span class="tag">LEASE</span>
+          <span class="tag">DUPLICATE</span><span class="tag">SATURATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/17-openrouter-agent-canary-leak.html" data-cat="outages" data-search="prover 17: openrouter canary prompt breach &amp; ai agent public git secret leakage 17-openrouter-agent-canary-leak *target architecture*: multi-hop ai inference aggregators, zero data retention (zdr) egress routing, autonomous coding agent git pipelines channel lease duplicate saturate corrupt sever">
+        <div>
+          <div class="card-top">
+            <span class="num">#17</span>
+            <span class="badge outages">Production Outage</span>
+          </div>
+          <h2>Prover 17: OpenRouter Canary Prompt Breach &amp; AI Agent Public Git Secret Leakage</h2>
+          <p>*Target Architecture*: Multi-Hop AI Inference Aggregators, Zero Data Retention (ZDR) Egress Routing, Autonomous Coding Agent Git Pipelines</p>
+        </div>
+        <div class="tags">
+          <span class="tag">DISTRIB</span>
+          <span class="tag">CHANNEL</span><span class="tag">LEASE</span>
+          <span class="tag">DUPLICATE</span><span class="tag">SATURATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/18-claude-code-cascade-auth-outage.html" data-cat="outages" data-search="prover 18: claude code auth outage &amp; multi-service agent cascade 18-claude-code-cascade-auth-outage *target architecture*: llm code execution microservices, fail-closed developer authentication, autonomous agent multi-service deployments channel lease duplicate saturate corrupt sever">
+        <div>
+          <div class="card-top">
+            <span class="num">#18</span>
+            <span class="badge outages">Production Outage</span>
+          </div>
+          <h2>Prover 18: Claude Code Auth Outage &amp; Multi-Service Agent Cascade</h2>
+          <p>*Target Architecture*: LLM Code Execution Microservices, Fail-Closed Developer Authentication, Autonomous Agent Multi-Service Deployments</p>
+        </div>
+        <div class="tags">
+          <span class="tag">DISTRIB</span>
+          <span class="tag">CHANNEL</span><span class="tag">LEASE</span>
+          <span class="tag">DUPLICATE</span><span class="tag">SATURATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/19-cloudflare-ord-twilio-regional-brownout.html" data-cat="outages" data-search="prover 19: cloudflare chicago ord edge degradation &amp; twilio regional carrier brownout 19-cloudflare-ord-twilio-regional-brownout *target architecture*: global cdn anycast edge pops, telephony lookup gateways, multi-carrier sms routing channel lease duplicate saturate corrupt sever">
+        <div>
+          <div class="card-top">
+            <span class="num">#19</span>
+            <span class="badge outages">Production Outage</span>
+          </div>
+          <h2>Prover 19: Cloudflare Chicago ORD Edge Degradation &amp; Twilio Regional Carrier Brownout</h2>
+          <p>*Target Architecture*: Global CDN Anycast Edge POPs, Telephony Lookup Gateways, Multi-Carrier SMS Routing</p>
+        </div>
+        <div class="tags">
+          <span class="tag">DISTRIB</span>
+          <span class="tag">CHANNEL</span><span class="tag">LEASE</span>
+          <span class="tag">DUPLICATE</span><span class="tag">SATURATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/20-hexpm-deserialized-struct-rce.html" data-cat="outages" data-search="prover 20: hex.pm deserialized struct error-path rce &amp; rolling restart skew 20-hexpm-deserialized-struct-rce *target architecture*: elixir/erlang etf endpoints, `plug.methodoverride`, polymorphic `inspect` error logging, rolling deployments channel lease duplicate saturate corrupt sever">
+        <div>
+          <div class="card-top">
+            <span class="num">#20</span>
+            <span class="badge outages">Production Outage</span>
+          </div>
+          <h2>Prover 20: Hex.pm Deserialized Struct Error-Path RCE &amp; Rolling Restart Skew</h2>
+          <p>*Target Architecture*: Elixir/Erlang ETF Endpoints, `Plug.MethodOverride`, Polymorphic `Inspect` Error Logging, Rolling Deployments</p>
+        </div>
+        <div class="tags">
+          <span class="tag">DISTRIB</span>
+          <span class="tag">CHANNEL</span><span class="tag">LEASE</span>
+          <span class="tag">DUPLICATE</span><span class="tag">SATURATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/21-rackspace-spot-k8s-breach-shutdown.html" data-cat="outages" data-search="prover 21: rackspace spot multi-tenant kubernetes breach &amp; permanent shutdown 21-rackspace-spot-k8s-breach-shutdown *target architecture*: multi-tenant kubernetes management planes, shared etcd secrets, cross-tenant pod scheduling channel lease duplicate saturate corrupt sever">
+        <div>
+          <div class="card-top">
+            <span class="num">#21</span>
+            <span class="badge outages">Production Outage</span>
+          </div>
+          <h2>Prover 21: Rackspace Spot Multi-Tenant Kubernetes Breach &amp; Permanent Shutdown</h2>
+          <p>*Target Architecture*: Multi-Tenant Kubernetes Management Planes, Shared etcd Secrets, Cross-Tenant Pod Scheduling</p>
+        </div>
+        <div class="tags">
+          <span class="tag">DISTRIB</span>
+          <span class="tag">CHANNEL</span><span class="tag">LEASE</span>
+          <span class="tag">DUPLICATE</span><span class="tag">SATURATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/22-azure-apim-classic-credential-theft.html" data-cat="outages" data-search="prover 22: azure apim classic management-plane credential theft 22-azure-apim-classic-credential-theft *target architecture*: legacy api management control planes, static named values, oidc client secrets channel lease duplicate saturate corrupt sever">
+        <div>
+          <div class="card-top">
+            <span class="num">#22</span>
+            <span class="badge outages">Production Outage</span>
+          </div>
+          <h2>Prover 22: Azure APIM Classic Management-Plane Credential Theft</h2>
+          <p>*Target Architecture*: Legacy API Management Control Planes, Static Named Values, OIDC Client Secrets</p>
+        </div>
+        <div class="tags">
+          <span class="tag">DISTRIB</span>
+          <span class="tag">CHANNEL</span><span class="tag">LEASE</span>
+          <span class="tag">DUPLICATE</span><span class="tag">SATURATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/23-cloudflare-workers-event-drop-omission.html" data-cat="outages" data-search="prover 23: cloudflare magic transit &amp; workers event-drop degradation 23-cloudflare-workers-event-drop-omission *target architecture*: serverless control-plane apis, event subscription webhooks, downstream ci/cd reconcilers channel lease duplicate saturate sever corrupt">
+        <div>
+          <div class="card-top">
+            <span class="num">#23</span>
+            <span class="badge outages">Production Outage</span>
+          </div>
+          <h2>Prover 23: Cloudflare Magic Transit &amp; Workers Event-Drop Degradation</h2>
+          <p>*Target Architecture*: Serverless Control-Plane APIs, Event Subscription Webhooks, Downstream CI/CD Reconcilers</p>
+        </div>
+        <div class="tags">
+          <span class="tag">DISTRIB</span>
+          <span class="tag">CHANNEL</span><span class="tag">LEASE</span>
+          <span class="tag">DUPLICATE</span><span class="tag">SATURATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/24-spike-sh-recursion-blackout.html" data-cat="outages" data-search="deterministic prover: spike.sh api outage via recursive shift-rotation loop &amp; lying health checks 24-spike-sh-recursion-blackout deterministic prover: spike.sh api outage via recursive shift-rotation loop &amp; lying health checks channel lease cell delay saturate duplicate">
+        <div>
+          <div class="card-top">
+            <span class="num">#24</span>
+            <span class="badge outages">Production Outage</span>
+          </div>
+          <h2>Deterministic Prover: Spike.sh API Outage via Recursive Shift-Rotation Loop &amp; Lying Health Checks</h2>
+          <p>Deterministic Prover: Spike.sh API Outage via Recursive Shift-Rotation Loop &amp; Lying Health Checks</p>
+        </div>
+        <div class="tags">
+          <span class="tag">DISTRIB</span>
+          <span class="tag">CHANNEL</span><span class="tag">LEASE</span><span class="tag">CELL</span>
+          <span class="tag">DELAY</span><span class="tag">SATURATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/25-github-shared-db-cascade.html" data-cat="outages" data-search="deterministic prover: github nov 25 high database load multi-surface outage &amp; partial degradation 25-github-shared-db-cascade deterministic prover: github nov 25 high database load multi-surface outage &amp; partial degradation channel lease cell duplicate delay saturate">
+        <div>
+          <div class="card-top">
+            <span class="num">#25</span>
+            <span class="badge outages">Production Outage</span>
+          </div>
+          <h2>Deterministic Prover: GitHub Nov 25 High Database Load Multi-Surface Outage &amp; Partial Degradation</h2>
+          <p>Deterministic Prover: GitHub Nov 25 High Database Load Multi-Surface Outage &amp; Partial Degradation</p>
+        </div>
+        <div class="tags">
+          <span class="tag">DISTRIB</span>
+          <span class="tag">CHANNEL</span><span class="tag">LEASE</span><span class="tag">CELL</span>
+          <span class="tag">DUPLICATE</span><span class="tag">DELAY</span>
+        </div>
+      </a>
+<a class="card" href="cases/26-kubernetes-client-go-leaderelection.html" data-cat="kubernetes" data-search="split-brain writes in kubernetes/client-go leader election 26-kubernetes-client-go-leaderelection systems built on kubernetes/client-go (tools/leaderelection/leaderelection.go) can execute concurrent leader writes during clock drift, process stalls, or api latency. this is not  channel cell lease delay duplicate">
+        <div>
+          <div class="card-top">
+            <span class="num">#26</span>
+            <span class="badge kubernetes">Kubernetes</span>
+          </div>
+          <h2>Split-Brain Writes in kubernetes/client-go Leader Election</h2>
+          <p>Systems built on kubernetes/client-go (tools/leaderelection/leaderelection.go) can execute concurrent leader writes during clock drift, process stalls, or API latency. This is not </p>
+        </div>
+        <div class="tags">
+          <span class="tag tla">TLA+/TLC2</span>
+          <span class="tag">CHANNEL</span><span class="tag">CELL</span><span class="tag">LEASE</span>
+          <span class="tag">DELAY</span><span class="tag">DUPLICATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/27-kubernetes-kubelet-status-404.html" data-cat="kubernetes" data-search="kubelet statusmanager 404 retry loop and api server capacity collapse 27-kubernetes-kubelet-status-404 in pkg/kubelet/status/status_manager.go, an early return on 404 notfound inside syncpod() leaves the deleted pod's entry in kubelet's local podstatuses cache without updating apist cell channel lease duplicate">
+        <div>
+          <div class="card-top">
+            <span class="num">#27</span>
+            <span class="badge kubernetes">Kubernetes</span>
+          </div>
+          <h2>Kubelet StatusManager 404 Retry Loop and API Server Capacity Collapse</h2>
+          <p>In pkg/kubelet/status/status_manager.go, an early return on 404 NotFound inside syncPod() leaves the deleted Pod's entry in Kubelet's local podStatuses cache without updating apiSt</p>
+        </div>
+        <div class="tags">
+          <span class="tag tla">TLA+/TLC2</span>
+          <span class="tag">CELL</span><span class="tag">CHANNEL</span><span class="tag">LEASE</span>
+          <span class="tag">DUPLICATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/28-kubernetes-nodelifecycle-disruption-race.html" data-cat="kubernetes" data-search="noexecute taint vs. master disruption race in nodelifecyclecontroller 28-kubernetes-nodelifecycle-disruption-race during a cluster-wide control-plane or network disruption where all nodes become unreachable, nodelifecyclecontroller is intended to enter master disruption mode, clear existing ta channel cell lease delay">
+        <div>
+          <div class="card-top">
+            <span class="num">#28</span>
+            <span class="badge kubernetes">Kubernetes</span>
+          </div>
+          <h2>NoExecute Taint vs. Master Disruption Race in NodeLifecycleController</h2>
+          <p>During a cluster-wide control-plane or network disruption where all nodes become unreachable, NodeLifecycleController is intended to enter master disruption mode, clear existing ta</p>
+        </div>
+        <div class="tags">
+          <span class="tag tla">TLA+/TLC2</span>
+          <span class="tag">CHANNEL</span><span class="tag">CELL</span><span class="tag">LEASE</span>
+          <span class="tag">DELAY</span>
+        </div>
+      </a>
+<a class="card" href="cases/29-kubernetes-apiserver-watchcache-buffer.html" data-cat="kubernetes" data-search="watchcache cyclic buffer eviction and re-list fallback 29-kubernetes-apiserver-watchcache-buffer under a burst of etcd writes, the kubernetes api server watchcache can overwrite older entries in its fixed-size cyclic ring buffer before slow watchers read them. when a watcher r channel log cell lease duplicate">
+        <div>
+          <div class="card-top">
+            <span class="num">#29</span>
+            <span class="badge kubernetes">Kubernetes</span>
+          </div>
+          <h2>WatchCache Cyclic Buffer Eviction and Re-List Fallback</h2>
+          <p>Under a burst of etcd writes, the Kubernetes API server WatchCache can overwrite older entries in its fixed-size cyclic ring buffer before slow watchers read them. When a watcher r</p>
+        </div>
+        <div class="tags">
+          <span class="tag tla">TLA+/TLC2</span>
+          <span class="tag">CHANNEL</span><span class="tag">LOG</span><span class="tag">CELL</span>
+          <span class="tag">DUPLICATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/30-kubernetes-scheduler-inflight-duplication.html" data-cat="kubernetes" data-search="scheduler in-flight pod vs. activeq duplication 30-kubernetes-scheduler-inflight-duplication in pkg/scheduler/schedule_one.go, scheduleonepod() runs the synchronous scheduling cycle and then spawns an asynchronous binding goroutine via go sched.runbindingcycle(...) (line 1 channel cell lease duplicate">
+        <div>
+          <div class="card-top">
+            <span class="num">#30</span>
+            <span class="badge kubernetes">Kubernetes</span>
+          </div>
+          <h2>Scheduler In-Flight Pod vs. activeQ Duplication</h2>
+          <p>In pkg/scheduler/schedule_one.go, scheduleOnePod() runs the synchronous scheduling cycle and then spawns an asynchronous binding goroutine via go sched.runBindingCycle(...) (line 1</p>
+        </div>
+        <div class="tags">
+          <span class="tag tla">TLA+/TLC2</span>
+          <span class="tag">CHANNEL</span><span class="tag">CELL</span><span class="tag">LEASE</span>
+          <span class="tag">DUPLICATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/31-etcd-lessor-fdatasync-stepdown.html" data-cat="etcd" data-search="stale lease revocation after fdatasync step-down in etcd lessor 31-etcd-lessor-fdatasync-stepdown in etcd-io/etcd (server/lease/lessor.go), renew() (lines 396-479) updates lease expiry in memory on the primary lessor, while checkpoint() (lines 367-383) and promote()/demote() (l channel cell lease delay">
+        <div>
+          <div class="card-top">
+            <span class="num">#31</span>
+            <span class="badge etcd">etcd / Raft</span>
+          </div>
+          <h2>Stale Lease Revocation After fdatasync Step-Down in etcd Lessor</h2>
+          <p>In etcd-io/etcd (server/lease/lessor.go), Renew() (lines 396-479) updates lease expiry in memory on the primary lessor, while Checkpoint() (lines 367-383) and Promote()/Demote() (l</p>
+        </div>
+        <div class="tags">
+          <span class="tag tla">TLA+/TLC2</span>
+          <span class="tag">CHANNEL</span><span class="tag">CELL</span><span class="tag">LEASE</span>
+          <span class="tag">DELAY</span>
+        </div>
+      </a>
+<a class="card" href="cases/32-etcd-linearizable-readindex-pause.html" data-cat="etcd" data-search="linearizable readindex and process-pause stale reads in etcd 32-etcd-linearizable-readindex-pause in etcd-io/etcd (server/etcdserver/v3_server.go), linearizable reads call s.read.linearizablereadnotify(ctx) (lines 140, 176, 347, 839) to obtain a quorum-confirmed readindex and w channel cell lease delay">
+        <div>
+          <div class="card-top">
+            <span class="num">#32</span>
+            <span class="badge etcd">etcd / Raft</span>
+          </div>
+          <h2>Linearizable ReadIndex and Process-Pause Stale Reads in etcd</h2>
+          <p>In etcd-io/etcd (server/etcdserver/v3_server.go), linearizable reads call s.read.LinearizableReadNotify(ctx) (lines 140, 176, 347, 839) to obtain a quorum-confirmed readIndex and w</p>
+        </div>
+        <div class="tags">
+          <span class="tag tla">TLA+/TLC2</span>
+          <span class="tag">CHANNEL</span><span class="tag">CELL</span><span class="tag">LEASE</span>
+          <span class="tag">DELAY</span>
+        </div>
+      </a>
+<a class="card" href="cases/33-etcd-concurrency-mutex-lease-loss.html" data-cat="etcd" data-search="client-side distributed mutex and session lease loss in etcd 33-etcd-concurrency-mutex-lease-loss in etcd-io/etcd (client/v3/concurrency/mutex.go), mutex.lock() (lines 75-109) and trylock() (lines 52-71) implement locking on the client using a session lease, a prefixed key put  channel cell lease delay">
+        <div>
+          <div class="card-top">
+            <span class="num">#33</span>
+            <span class="badge etcd">etcd / Raft</span>
+          </div>
+          <h2>Client-Side Distributed Mutex and Session Lease Loss in etcd</h2>
+          <p>In etcd-io/etcd (client/v3/concurrency/mutex.go), Mutex.Lock() (lines 75-109) and TryLock() (lines 52-71) implement locking on the client using a session Lease, a prefixed key put </p>
+        </div>
+        <div class="tags">
+          <span class="tag tla">TLA+/TLC2</span>
+          <span class="tag">CHANNEL</span><span class="tag">CELL</span><span class="tag">LEASE</span>
+          <span class="tag">DELAY</span>
+        </div>
+      </a>
+<a class="card" href="cases/34-etcd-mvcc-watch-compaction-oom.html" data-cat="etcd" data-search="watch sync loop, compaction, and victim backlog in etcd mvcc 34-etcd-mvcc-watch-compaction-oom in etcd-io/etcd (server/storage/mvcc/watchable_store.go), syncwatchers() (lines 347-416) replays missed revisions to unsynced watchers. when a watcher's channel is full (line 390-3 channel log cell lease duplicate">
+        <div>
+          <div class="card-top">
+            <span class="num">#34</span>
+            <span class="badge etcd">etcd / Raft</span>
+          </div>
+          <h2>Watch Sync Loop, Compaction, and Victim Backlog in etcd MVCC</h2>
+          <p>In etcd-io/etcd (server/storage/mvcc/watchable_store.go), syncWatchers() (lines 347-416) replays missed revisions to unsynced watchers. When a watcher's channel is full (line 390-3</p>
+        </div>
+        <div class="tags">
+          <span class="tag tla">TLA+/TLC2</span>
+          <span class="tag">CHANNEL</span><span class="tag">LOG</span><span class="tag">CELL</span>
+          <span class="tag">DUPLICATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/35-etcd-raft-hardstate-persist-race.html" data-cat="etcd" data-search="raft ready loop and hardstate persistence race in etcd-io/raft 35-etcd-raft-hardstate-persist-race in etcd-io/raft (rawnode.go, lines 131-208), rawnode.ready() emits hardstate, entries, and messages to the caller and requires mustsync(hardstate) (lines 191-198) to be persisted t channel cell lease wipe">
+        <div>
+          <div class="card-top">
+            <span class="num">#35</span>
+            <span class="badge etcd">etcd / Raft</span>
+          </div>
+          <h2>Raft Ready Loop and HardState Persistence Race in etcd-io/raft</h2>
+          <p>In etcd-io/raft (rawnode.go, lines 131-208), RawNode.Ready() emits HardState, Entries, and Messages to the caller and requires MustSync(HardState) (lines 191-198) to be persisted t</p>
+        </div>
+        <div class="tags">
+          <span class="tag tla">TLA+/TLC2</span>
+          <span class="tag">CHANNEL</span><span class="tag">CELL</span><span class="tag">LEASE</span>
+          <span class="tag">WIPE</span>
+        </div>
+      </a>
+<a class="card" href="cases/36-temporal-matching-userdata-batch-coalesce.html" data-cat="temporal" data-search="postmortem: temporal matching userdata batch coalescing drop and cache divergence 36-temporal-matching-userdata-batch-coalesce source files inspected in temporalio/temporal: service/matching/matching_engine.go (applyuserdataupdatebatch at lines 3473-3490) and service/matching/user_data_manager.go (refreshu channel cell lease wipe">
+        <div>
+          <div class="card-top">
+            <span class="num">#36</span>
+            <span class="badge temporal">Temporal</span>
+          </div>
+          <h2>Postmortem: Temporal Matching UserData Batch Coalescing Drop and Cache Divergence</h2>
+          <p>Source files inspected in temporalio/temporal: service/matching/matching_engine.go (applyUserDataUpdateBatch at lines 3473-3490) and service/matching/user_data_manager.go (refreshU</p>
+        </div>
+        <div class="tags">
+          <span class="tag tla">TLA+/TLC2</span>
+          <span class="tag">CHANNEL</span><span class="tag">CELL</span><span class="tag">LEASE</span>
+          <span class="tag">WIPE</span>
+        </div>
+      </a>
+<a class="card" href="cases/37-temporal-transfer-queue-watermark-skip.html" data-cat="temporal" data-search="postmortem: temporal transfer queue watermark advancing past undispatched tasks 37-temporal-transfer-queue-watermark-skip source file inspected in temporalio/temporal: service/history/queues/convert.go (topersistencequeuestate at line 59 and frompersistencequeuestate at line 131 for exclusivereaderhig log channel cell wipe">
+        <div>
+          <div class="card-top">
+            <span class="num">#37</span>
+            <span class="badge temporal">Temporal</span>
+          </div>
+          <h2>Postmortem: Temporal Transfer Queue Watermark Advancing Past Undispatched Tasks</h2>
+          <p>Source file inspected in temporalio/temporal: service/history/queues/convert.go (ToPersistenceQueueState at line 59 and FromPersistenceQueueState at line 131 for exclusiveReaderHig</p>
+        </div>
+        <div class="tags">
+          <span class="tag tla">TLA+/TLC2</span>
+          <span class="tag">LOG</span><span class="tag">CHANNEL</span><span class="tag">CELL</span>
+          <span class="tag">WIPE</span>
+        </div>
+      </a>
+<a class="card" href="cases/38-temporal-matching-periodicsync-phaselock.html" data-cat="temporal" data-search="postmortem: temporal matching periodicsync phase-locking into metastable qps bursts 38-temporal-matching-periodicsync-phaselock source files inspected in temporalio/temporal: service/matching/fair_backlog_manager.go (periodicsync at lines 217-234, using backoff.jitter(c.config.updateackinterval(), 0.1) at l channel cell saturate">
+        <div>
+          <div class="card-top">
+            <span class="num">#38</span>
+            <span class="badge temporal">Temporal</span>
+          </div>
+          <h2>Postmortem: Temporal Matching periodicSync Phase-Locking Into Metastable QPS Bursts</h2>
+          <p>Source files inspected in temporalio/temporal: service/matching/fair_backlog_manager.go (periodicSync at lines 217-234, using backoff.Jitter(c.config.UpdateAckInterval(), 0.1) at l</p>
+        </div>
+        <div class="tags">
+          <span class="tag tla">TLA+/TLC2</span>
+          <span class="tag">CHANNEL</span><span class="tag">CELL</span>
+          <span class="tag">SATURATE</span>
+        </div>
+      </a>
+<a class="card" href="cases/39-temporal-shard-io-semaphore-deadlock-blind.html" data-cat="temporal" data-search="postmortem: temporal shard i/o semaphore wedge and deadlock detector blindness 39-temporal-shard-io-semaphore-deadlock-blind source file inspected in temporalio/temporal: service/history/shard/context_impl.go (shard(n)-io-semaphore registration at lines 256-266 with ping acquiring 1 token via s.iosemapho channel cell lease sever">
+        <div>
+          <div class="card-top">
+            <span class="num">#39</span>
+            <span class="badge temporal">Temporal</span>
+          </div>
+          <h2>Postmortem: Temporal Shard I/O Semaphore Wedge and Deadlock Detector Blindness</h2>
+          <p>Source file inspected in temporalio/temporal: service/history/shard/context_impl.go (Shard(N)-io-semaphore registration at lines 256-266 with Ping acquiring 1 token via s.ioSemapho</p>
+        </div>
+        <div class="tags">
+          <span class="tag tla">TLA+/TLC2</span>
+          <span class="tag">CHANNEL</span><span class="tag">CELL</span><span class="tag">LEASE</span>
+          <span class="tag">SEVER</span>
+        </div>
+      </a>
+<a class="card" href="cases/40-temporal-workflow-task-timeout-dlq-budget.html" data-cat="temporal" data-search="postmortem: temporal durable workflowtasktimeout exhausting error budget into dlq 40-temporal-workflow-task-timeout-dlq-budget source files inspected in temporalio/temporal: service/history/queues/executable.go (handleerr at lines 595-697, unexpectederrorattempts++ at line 643, and maxunexpectederrorattemp log channel cell corrupt">
+        <div>
+          <div class="card-top">
+            <span class="num">#40</span>
+            <span class="badge temporal">Temporal</span>
+          </div>
+          <h2>Postmortem: Temporal Durable WorkflowTaskTimeout Exhausting Error Budget Into DLQ</h2>
+          <p>Source files inspected in temporalio/temporal: service/history/queues/executable.go (HandleErr at lines 595-697, unexpectedErrorAttempts++ at line 643, and maxUnexpectedErrorAttemp</p>
+        </div>
+        <div class="tags">
+          <span class="tag tla">TLA+/TLC2</span>
+          <span class="tag">LOG</span><span class="tag">CHANNEL</span><span class="tag">CELL</span>
+          <span class="tag">CORRUPT</span>
+        </div>
+      </a>
+    </div>
+  </div>
+  <script>
+    const search = document.getElementById("search");
+    const buttons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".card");
+    let activeCat = "all";
+
+    function applyFilters() {
+      const q = search.value.trim().toLowerCase();
+      for (const card of cards) {
+        const matchCat = activeCat === "all" || card.dataset.cat === activeCat;
+        const matchQuery = !q || card.dataset.search.includes(q);
+        card.style.display = matchCat && matchQuery ? "flex" : "none";
+      }
+    }
+
+    search.addEventListener("input", applyFilters);
+    for (const btn of buttons) {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.filter;
+        applyFilters();
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prover 07: Google AI Studio &amp; Antigravity SSE Drops &amp; Quota Burn | DISTRIB Case Studies</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav-top">
+      <a href="../index.html">&larr; All 40 Case Studies</a>
+      <a href="https://github.com/sahiln27042008-blip/distrib-provers/tree/master/provers/07-google-ai-studio-sse-drops" target="_blank" rel="noopener">View Prover Source on GitHub &rarr;</a>
+    </div>
+    <article class="case">
+      <div class="meta-bar">
+        <span class="badge outages">Production Outage</span>
+        <span>Prover #07</span>
+        <span class="tag">DISTRIB</span>
+        <span>Cmd: <code>npm run test:studio</code></span>
+      </div>
+      <h1>Prover 07: Google AI Studio &amp; Antigravity SSE Drops &amp; Quota Burn</h1>
+<blockquote>
+<p><strong>Deterministic Reproduction &amp; Formal Invariant Proof</strong></p>
+<p><em>Target Architecture</em>: Server-Sent Events (SSE) Proxy, Long-Context Ephemeral Cache, LLM Agent Runtimes</p>
+<p><em>Incident Impact</em>: Mid-stream EOF drops during multi-minute 500k context agent turns trigger unpatched clients to blindly re-dispatch full context from token 0, wiping ephemeral cache leases and burning 100% redundant prompt quota.</p>
+</blockquote>
+<hr />
+<h2>1. Quickstart (1-Command Reproduction)</h2>
+<p>Run the full dual-layer prover (Native SSE Drop Reproduction + DISTRIB State-Space Verification):</p>
+<pre><code class="lang-bash"># Requires Node.js &gt;= 22.6.0 (Zero external dependencies)
+npm test</code></pre>
+<hr />
+<h2>2. What This Prover Proves</h2>
+<h3>Layer 1: Native Code Component Test (<code>src/sse-stream.ts</code>)</h3>
+<ul>
+<li>Recreates an autonomous agent turn with 500,000 prompt context tokens streaming response chunks.</li>
+<li>Mid-stream network interruption or inference worker restart occurs at chunk #12 (premature EOF).</li>
+<li><strong>Observed Native Failure</strong>:</li>
+<li>The unpatched client lacks a chunk resumption buffer and drops 1,100 previously generated output tokens.</li>
+<li>The ephemeral prompt cache lease on the gateway is wiped.</li>
+<li>The unpatched client re-dispatches the full 500,000 token prompt from token 0.</li>
+<li><strong>Prompt tokens billed</strong>: Double the expected quota (1,000,000 prompt tokens billed, burning an extra 500k tokens at full price).</li>
+<li><strong>Patched Native Resolution (<code>src/sse-stream.patched.ts</code>)</strong>:</li>
+<li>Implements a chunk-level resumption buffer preserving chunks 1–11.</li>
+<li>Secures an epoch-fenced prompt cache lease token that remains active across reconnections.</li>
+<li>Re-connects and resumes streaming from chunk #12 with <strong>0 re-billed prompt tokens</strong> and <strong>0 wasted output tokens</strong>.</li>
+</ul>
+<h3>Layer 2: DISTRIB Formal State-Space Proof (<code>baseline.config.json</code>)</h3>
+<ul>
+<li><strong>Baseline Audit</strong>: Formally <strong><code>BLOCKED</code></strong> at Depth 1 due to post-commit channel severance and un-idempotent re-dispatching.</li>
+<li><strong>Hardened Verification</strong>: Formally <strong><code>APPROVED</code></strong> across <strong>1,261 exhaustive state permutations</strong> (<code>NO_FAILURE_WITHIN_BOUND</code>).</li>
+</ul>
+    </article>
+  </div>
+</body>
+</html>

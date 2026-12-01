@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prover 20: Hex.pm Deserialized Struct Error-Path RCE &amp; Rolling Restart Skew | DISTRIB Case Studies</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav-top">
+      <a href="../index.html">&larr; All 40 Case Studies</a>
+      <a href="https://github.com/sahiln27042008-blip/distrib-provers/tree/master/provers/20-hexpm-deserialized-struct-rce" target="_blank" rel="noopener">View Prover Source on GitHub &rarr;</a>
+    </div>
+    <article class="case">
+      <div class="meta-bar">
+        <span class="badge outages">Production Outage</span>
+        <span>Prover #20</span>
+        <span class="tag">DISTRIB</span>
+        <span>Cmd: <code>npm run test:hexpm</code></span>
+      </div>
+      <h1>Prover 20: Hex.pm Deserialized Struct Error-Path RCE &amp; Rolling Restart Skew</h1>
+<blockquote>
+<p><strong>Deterministic Reproduction &amp; Formal Invariant Proof</strong></p>
+<p><em>Target Architecture</em>: Elixir/Erlang ETF Endpoints, <code>Plug.MethodOverride</code>, Polymorphic <code>Inspect</code> Error Logging, Rolling Deployments</p>
+<p><em>Incident Impact</em>: On Nov 23, 2026 (18:16–18:29 UTC), 69 malicious <code>application/vnd.hex+erlang</code> requests hit 6 Hex.pm web servers (including 3 newly restarted nodes on the unpatched build). <code>Plug.Crypto.non_executable_binary_to_term/2</code> with <code>[:safe]</code> allowed <code>__struct__</code> maps, triggering <code>UndefinedFunctionError</code> in <code>Plug.MethodOverride</code>. Sentry/JSON error logging invoked <code>Inspect</code> on <code>Ecto.Query.DynamicExpr</code>, dispatching <code>DBConnection.Stream</code>'s <code>:log</code> <code>{m, f, a}</code> MFA tuple for RCE as the BEAM user. Also uncovered sibling flaws in <code>ash</code> (<code>CVE-2026-124283</code>) and <code>db_connection</code> (<code>CVE-2026-133555</code>).</p>
+</blockquote>
+<h2>Quickstart</h2>
+<pre><code class="lang-bash">npm test
+# Or from root: npm run test:hexpm</code></pre>
+<h2>Verification Receipts (Seed: 42817)</h2>
+<ul>
+<li><strong>Phase 1 (Unpatched):</strong> 69 of 69 requests triggered error-path RCE across 6 servers (3 restarted stale nodes). Status: <code>COMPROMISED</code>.</li>
+<li><strong>Phase 2 (Patched):</strong> 69 of 69 <code>__struct__</code> payloads blocked pre-auth; 0 stale restarted nodes; 0 RCEs. Status: <code>SECURED</code>.</li>
+<li><strong>Phase 3 (DISTRIB Formal Proof):</strong> Baseline <code>BLOCKED</code> (4 evaluations, ~33.05ms) $\rightarrow$ Hardened <code>APPROVED</code> (1,807 evaluations, ~932.80ms, <code>NO_FAILURE_WITHIN_BOUND</code>).</li>
+</ul>
+    </article>
+  </div>
+</body>
+</html>

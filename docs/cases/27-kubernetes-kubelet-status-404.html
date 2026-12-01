@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kubelet StatusManager 404 Retry Loop and API Server Capacity Collapse | DISTRIB Case Studies</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav-top">
+      <a href="../index.html">&larr; All 40 Case Studies</a>
+      <a href="https://github.com/sahiln27042008-blip/distrib-provers/tree/master/provers/27-kubernetes-kubelet-status-404" target="_blank" rel="noopener">View Prover Source on GitHub &rarr;</a>
+    </div>
+    <article class="case">
+      <div class="meta-bar">
+        <span class="badge kubernetes">Kubernetes</span>
+        <span>Prover #27</span>
+        <span class="tag tla">TLA+ / TLC2 + DISTRIB</span>
+        <span>Cmd: <code>npm run test:k8s-status</code></span>
+      </div>
+      <h1>Kubelet StatusManager 404 Retry Loop and API Server Capacity Collapse</h1>
+<p>In pkg/kubelet/status/status_manager.go, an early return on 404 NotFound inside syncPod() leaves the deleted Pod's entry in Kubelet's local podStatuses cache without updating apiStatusVersions. On every subsequent syncBatch() tick, needsUpdate() evaluates the entry as unsynced and sends another Get() request to the API server for a Pod that no longer exists.</p>
+<h2>Mechanism and Code Trace</h2>
+<p>During periodic reconciliation, syncBatch() iterates over podStatuses and calls needsUpdate() (lines 1470-1480). At lines 1471-1474, needsUpdate() reads latest, ok := m.apiStatusVersions[kubetypes.MirrorPodUID(uid)] and returns true whenever !ok || latest &lt; status.version.</p>
+<p>Inside syncPod() (lines 1391-1466), Kubelet calls m.kubeClient.CoreV1().Pods(status.podNamespace).Get() at line 1394. When the API server returns 404 NotFound (line 1395), syncPod() logs &quot;Pod does not exist on the server&quot; and returns at line 1401, deferring cleanup to RemoveOrphanedStatuses.</p>
+<p>Because syncPod() returns at line 1401, execution never reaches line 1448 (m.apiStatusVersions[...] = status.version) and never calls m.deletePodStatus(uid). Until RemoveOrphanedStatuses removes the entry, every syncBatch() tick passes needsUpdate() and triggers another 404 Get() call. A similar early return exists at lines 1458-1461 if Delete() returns an error before line 1464 (m.deletePodStatus(uid)).</p>
+<h2>TLA+ and TLC Verification</h2>
+<p>We modeled syncPod() and needsUpdate() in tla/StatusManager404.tla with invariant Bounded404Retries == getCalls404 &lt;= 1 and checked it with TLC2 (2026.11.28.004411, Eclipse Temurin JDK 21).</p>
+<pre><code class="lang-text">Error: Invariant Bounded404Retries is violated.
+6 states generated, 6 distinct states found, depth 4, finished in 00s</code></pre>
+<p>In the 4-state counterexample, ServerDeletePod sets serverPodExists = FALSE while hasLocalStatus remains TRUE and apiStatusVersion remains 0. Two consecutive SyncTick404 transitions drive getCalls404 from 0 to 1 to 2.</p>
+<p>In tla/StatusManager404Fixed.tla, clearing hasLocalStatus = FALSE immediately on 404 NotFound prevents subsequent ticks from calling Get():</p>
+<pre><code class="lang-text">Model checking completed. No error has been found.
+8 states generated, 5 distinct states found, 0 states left on queue, depth 3, finished in 00s</code></pre>
+<h2>DISTRIB Blast-Radius and Hidden Capacity Check</h2>
+<p>Using DISTRIB's 10x10 matrix (SERVICE and CACHE roles, continueOnViolation: true, maxDepth: 2), the unpatched topology returned BLOCKED on r04-network-idempotency and native-channel-cascade. With idempotent retries and admission-control load shedding (shedAtThresholdEnabled: true), Two-Tier verification returned APPROVED across 207 schedules.</p>
+<p>To measure the downstream impact of a 404 error-path loop, we ran sweepHiddenCapacity with capacityUnitsPerSec: 1000, fastPathCost: 1, errorOrMissPathCost: 5, and cacheHitRate: 0.9:</p>
+<pre><code class="lang-text">advertisedCapacityQps: 714
+hiddenCapacityQps: 66
+metastableCollapseFound: true
+amplificationAtCollapse: 2.743</code></pre>
+<p>Error-path work amplification reduces effective API server capacity from 714 QPS to 66 QPS.</p>
+<h2>Verification Boundary</h2>
+<p>The early return at line 1401 is a code-level control-flow bug identified by inspecting status_manager.go and proven in StatusManager404.tla. DISTRIB does not parse Go control flow; it verifies the architectural retry and saturation physics and quantifies the resulting Hidden Capacity cliff.</p>
+<h2>Reproducibility</h2>
+<pre><code class="lang-powershell">npm run test:k8s-status
+java -cp tla2tools.jar tlc2.TLC tla/StatusManager404.tla -config tla/StatusManager404.cfg -workers 1
+java -cp tla2tools.jar tlc2.TLC tla/StatusManager404Fixed.tla -config tla/StatusManager404Fixed.cfg -workers 1</code></pre>
+<p>Repository: https://github.com/sahiln27042008-blip/distrib-provers</p>
+    </article>
+  </div>
+</body>
+</html>

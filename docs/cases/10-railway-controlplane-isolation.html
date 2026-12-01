@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prover 10: Railway Control Plane Security Incident &amp; Blast Radius Isolation | DISTRIB Case Studies</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav-top">
+      <a href="../index.html">&larr; All 40 Case Studies</a>
+      <a href="https://github.com/sahiln27042008-blip/distrib-provers/tree/master/provers/10-railway-controlplane-isolation" target="_blank" rel="noopener">View Prover Source on GitHub &rarr;</a>
+    </div>
+    <article class="case">
+      <div class="meta-bar">
+        <span class="badge outages">Production Outage</span>
+        <span>Prover #10</span>
+        <span class="tag">DISTRIB</span>
+        <span>Cmd: <code>npm run test:railway</code></span>
+      </div>
+      <h1>Prover 10: Railway Control Plane Security Incident &amp; Blast Radius Isolation</h1>
+<p>Deterministic reproduction and formal state-space verification prover for the <strong>Railway October 21 Control Plane Security Incident</strong> (November 2026).</p>
+<hr />
+<h2>Incident Summary</h2>
+<ul>
+<li><strong>Incident:</strong> An adversary compromised an internal service principal / bearer token and chained control-plane RPC calls into backend secret decryption systems.</li>
+<li><strong>The Blast Radius:</strong> The attacker accessed and decrypted customer environment variables (targeting OpenAI, Anthropic, and database credentials for model distillation) across ~100,000 workspaces (1.85% of platform).</li>
+<li><strong>The Architectural Flaw:</strong> Internal control-plane channels treated <em>network authentication</em> as <em>authorization</em>. Any identity that reached internal RPCs could query the vault across arbitrary tenant boundaries without tenant-scoped cryptographic fencing (<code>tenant_id</code>, <code>epoch_id</code>, <code>caller_role</code>). Because authority tokens were long-lived and platform-wide without per-tenant epoch revocation, Railway was forced into an emergency global halt of the entire build and container deployment fleet to quarantine the intrusion.</li>
+<li><strong>Resolution:</strong> Implementing cryptographic tenant fencing tokens and monotonic workspace epoch invalidation guarantees 100% boundary isolation and instant per-workspace quarantine without halting the global fleet.</li>
+</ul>
+<hr />
+<h2>Architecture &amp; Verification Phases</h2>
+<p>1. <strong>Phase 1: Native Failure Reproduction (<code>src/tenant-router.ts</code>)</strong></p>
+<ul>
+<li>Simulates 100 customer workspaces with AI API keys and database credentials.</li>
+<li>Adversary holding a valid internal token for <code>workspace-001</code> queries foreign workspaces (<code>002</code> through <code>100</code>).</li>
+<li>Unpatched router validates bearer token without tenant fencing, decrypting and exfiltrating secrets across 99 of 99 foreign workspaces (297 plaintext credentials leaked).</li>
+</ul>
+<p>2. <strong>Phase 2: Native Resolution Verification (<code>src/tenant-router.patched.ts</code>)</strong></p>
+<ul>
+<li>Enforces cryptographic tenant boundary isolation: tokens must match the target workspace ID.</li>
+<li>Rejects 99 of 99 cross-tenant attacks with <code>TENANT_BOUNDARY_VIOLATION</code> (0 foreign secrets leaked).</li>
+<li>Verifies monotonic workspace epoch invalidation: incrementing a workspace epoch immediately revokes compromised tokens (<code>STALE_EPOCH_REVOKED</code>) while fresh epoch tokens succeed, achieving instant surgical quarantine without platform fleet shutdowns.</li>
+</ul>
+<p>3. <strong>Phase 3: Formal DISTRIB Bounded Model Proof (<code>packages/distrib-core</code>)</strong></p>
+<ul>
+<li>Baseline Audit (<code>runAuditOnConfig</code>): Formally <strong><code>BLOCKED</code></strong> in under 200ms.</li>
+<li>Verified Patch (<code>runVerifyOnConfig</code>): Formally <strong><code>APPROVED</code></strong> across 1,123 state perturbations (<code>NO_FAILURE_WITHIN_BOUND</code>) under ablations <code>enforce_idempotency</code>, <code>zero_hold_lease</code>, <code>fencing_token_enabled</code>, <code>shed_at_threshold</code>.</li>
+</ul>
+<hr />
+<h2>How to Run</h2>
+<pre><code class="lang-bash"># Run standalone test harness
+node src/test-harness.ts
+
+# Or via npm script
+npm test</code></pre>
+    </article>
+  </div>
+</body>
+</html>

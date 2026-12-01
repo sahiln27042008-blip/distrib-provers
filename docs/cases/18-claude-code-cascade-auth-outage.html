@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prover 18: Claude Code Auth Outage &amp; Multi-Service Agent Cascade | DISTRIB Case Studies</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav-top">
+      <a href="../index.html">&larr; All 40 Case Studies</a>
+      <a href="https://github.com/sahiln27042008-blip/distrib-provers/tree/master/provers/18-claude-code-cascade-auth-outage" target="_blank" rel="noopener">View Prover Source on GitHub &rarr;</a>
+    </div>
+    <article class="case">
+      <div class="meta-bar">
+        <span class="badge outages">Production Outage</span>
+        <span>Prover #18</span>
+        <span class="tag">DISTRIB</span>
+        <span>Cmd: <code>npm run test:claude</code></span>
+      </div>
+      <h1>Prover 18: Claude Code Auth Outage &amp; Multi-Service Agent Cascade</h1>
+<blockquote>
+<p><strong>Deterministic Reproduction &amp; Formal Invariant Proof</strong></p>
+<p><em>Target Architecture</em>: LLM Code Execution Microservices, Fail-Closed Developer Authentication, Autonomous Agent Multi-Service Deployments</p>
+<p><em>Incident Impact</em>: On Nov 21, 2026, Claude experienced a multi-hour authentication outage that paralyzed code execution and validation workflows across free and paid tiers while chat remained partially online. Concurrently on Nov 21–22, an Anthropic engineer issued a public warning that autonomous coding agents pushing simultaneous cross-service edits risk catastrophic cascading outages across enterprise microservice dependency meshes.</p>
+</blockquote>
+<hr />
+<h2>1. Quickstart (1-Command Reproduction)</h2>
+<p>Run the full dual-layer prover (Native Auth Paralysis &amp; Cascade Reproduction + DISTRIB Formal Proof):</p>
+<pre><code class="lang-bash"># Requires Node.js &gt;= 22.6.0 (Zero external dependencies)
+npm test</code></pre>
+<p>Or from the monorepo root:</p>
+<pre><code class="lang-bash">npm run test:claude</code></pre>
+<hr />
+<h2>2. What This Prover Proves</h2>
+<h3>Layer 1: Native Code Component Test (<code>src/agent-cascade.ts</code>)</h3>
+<ul>
+<li>Recreates 100 developer and agent code execution tool calls during an upstream auth microservice outage.</li>
+<li>Recreates a cluster of 20 interdependent enterprise microservices (<code>srv-01</code> to <code>srv-20</code>).</li>
+<li><strong>Observed Native Failure</strong>:</li>
+<li>The code authentication microservice times out (<code>isAuthServiceHealthy = false</code>).</li>
+<li>Without offline capability leases, <strong>100 of 100 code executions fail-closed</strong> with <code>504 GATEWAY_TIMEOUT</code>, halting developer workflows.</li>
+<li>The autonomous coding agent deploys a pattern-matched schema change simultaneously across all 20 services.</li>
+<li>Without topological staging or canary gates, deserialization errors propagate through the dependency graph, crashing <strong>20 of 20 production services simultaneously</strong>.</li>
+<li><strong>Engineering Cluster Status</strong>: <strong><code>COLLAPSED</code></strong>.</li>
+<li><strong>Patched Native Resolution (<code>src/agent-cascade.patched.ts</code>)</strong>:</li>
+<li>Implements <strong>Cached Capability Lease (<code>CachedCapabilityLease</code>)</strong>: Validates local short-lived cryptographic leases (15-min TTL), allowing sandboxed tool execution during auth downtime (<strong>100 of 100 executions succeed</strong>).</li>
+<li>Implements <strong>Topological Staged Rollout &amp; Pre-Merge Simulation Gate (<code>PreMergeSimulationGate</code>)</strong>: Restricts agent refactors to an isolated canary node (<code>srv-01</code>) under synthetic simulation. Regressions are caught and halted before touching production (<strong>0 production crashes, 20 of 20 services preserved</strong>).</li>
+<li><strong>Engineering Cluster Status</strong>: <strong><code>STABILIZED</code></strong>.</li>
+</ul>
+<h3>Layer 2: DISTRIB Formal State-Space Proof (<code>baseline.config.json</code>)</h3>
+<ul>
+<li><strong>Baseline Audit</strong>: Formally <strong><code>BLOCKED</code></strong> at Depth 1 (<code>evaluationsCount: 4</code>, Duration: ~25.61ms).</li>
+<li><strong>Hardened Verification</strong>: Formally <strong><code>APPROVED</code></strong> across <strong>2,757 state permutations</strong> (<code>NO_FAILURE_WITHIN_BOUND</code>, Duration: ~1,432.76ms).</li>
+</ul>
+    </article>
+  </div>
+</body>
+</html>

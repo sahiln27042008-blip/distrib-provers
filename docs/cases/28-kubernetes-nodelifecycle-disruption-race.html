@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoExecute Taint vs. Master Disruption Race in NodeLifecycleController | DISTRIB Case Studies</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav-top">
+      <a href="../index.html">&larr; All 40 Case Studies</a>
+      <a href="https://github.com/sahiln27042008-blip/distrib-provers/tree/master/provers/28-kubernetes-nodelifecycle-disruption-race" target="_blank" rel="noopener">View Prover Source on GitHub &rarr;</a>
+    </div>
+    <article class="case">
+      <div class="meta-bar">
+        <span class="badge kubernetes">Kubernetes</span>
+        <span>Prover #28</span>
+        <span class="tag tla">TLA+ / TLC2 + DISTRIB</span>
+        <span>Cmd: <code>npm run test:k8s-nodelifecycle</code></span>
+      </div>
+      <h1>NoExecute Taint vs. Master Disruption Race in NodeLifecycleController</h1>
+<p>During a cluster-wide control-plane or network disruption where all nodes become unreachable, NodeLifecycleController is intended to enter master disruption mode, clear existing taints, and stop Pod evictions. In pkg/controller/nodelifecycle/node_lifecycle_controller.go, an unsynchronized handoff between monitorNodeHealth(), doNoExecuteTaintingPass(), and handleDisruption() allows an in-flight NoExecute taint to land after master disruption mode is already active.</p>
+<h2>Mechanism and Code Trace</h2>
+<p>In monitorNodeHealth() (lines 685-801), workqueue.ParallelizeUntil() (line 796) invokes updateNodeFunc across all nodes, calling processTaintBaseEviction() (line 772) to enqueue unhealthy nodes into nc.zoneNoExecuteTainter.</p>
+<p>A separate background worker, doNoExecuteTaintingPass() (lines 601-669), pops nodes from nc.zoneNoExecuteTainter (line 628) and calls controllerutil.SwapNodeControllerTaint() (line 659) to apply NoExecute taints.</p>
+<p>Only after ParallelizeUntil() finishes does monitorNodeHealth() call handleDisruption() (line 798). When all zones are in stateFullDisruption (allAreFullyDisrupted == true, lines 1098-1115), handleDisruption() calls markNodeAsReachable() (line 1101) to remove taints and calls SwapLimiter(0) (line 1108) to halt future evictions. If doNoExecuteTaintingPass() popped a node before SwapLimiter(0) ran, its in-flight SwapNodeControllerTaint() call has no check against disruptionMode and writes the NoExecute taint after markNodeAsReachable() cleared it.</p>
+<h2>TLA+ and TLC Verification</h2>
+<p>We modeled this interleaving in tla/NodeLifecycle.tla with safety invariant NoTaintDuringFullDisruption == (disruptionMode = &quot;full_disruption&quot;) =&gt; (nodeTainted = FALSE) and checked it with TLC2 (2026.11.28.004411, Eclipse Temurin JDK 21).</p>
+<pre><code class="lang-text">Error: Invariant NoTaintDuringFullDisruption is violated.
+15 states generated, 11 distinct states found, depth 5, finished in 00s</code></pre>
+<p>The 5-state trace runs EnqueueTaint (taintQueued = TRUE), TainterPop (tainterInFlight = &quot;has_popped&quot; while limiterRate = 1), HandleFullDisruption (disruptionMode = &quot;full_disruption&quot;, nodeTainted = FALSE, limiterRate = 0), and TainterCommit (nodeTainted = TRUE during full_disruption).</p>
+<p>In tla/NodeLifecycleFixed.tla, clearing taintQueued on full disruption and gating TainterCommitFenced on disruptionMode = &quot;normal&quot; /\ limiterRate &gt; 0 eliminates the violation:</p>
+<pre><code class="lang-text">Model checking completed. No error has been found.
+21 states generated, 10 distinct states found, 0 states left on queue, depth 7, finished in 00s</code></pre>
+<h2>DISTRIB Architectural Check</h2>
+<p>Using DISTRIB's 10x10 matrix (DISTRIBUTED_LOCK and LEDGER roles, continueOnViolation: true, maxDepth: 2), the unfenced model returned BLOCKED on native-lease-epoch-expiry, native-lease-clock-skew-split-brain, r04-network-idempotency, and native-network-idempotency. With fencingTokenEnforced: true, idempotencyEnabled: true, and heldDuringExternalChannel: false, Two-Tier verification returned APPROVED across 183 schedules.</p>
+<h2>Verification Boundary</h2>
+<p>DISTRIB checked 183 Two-Tier schedules (maxDepth: 2 IDDFS plus Guided Swarm) over the abstract LEASE/CHANNEL/CELL model. TLC exhaustively checked all 10 distinct reachable states of the single-node protocol model in NodeLifecycle.tla and NodeLifecycleFixed.tla.</p>
+<h2>Reproducibility</h2>
+<pre><code class="lang-powershell">npm run test:k8s-nodelifecycle
+java -cp tla2tools.jar tlc2.TLC tla/NodeLifecycle.tla -config tla/NodeLifecycle.cfg -workers 1
+java -cp tla2tools.jar tlc2.TLC tla/NodeLifecycleFixed.tla -config tla/NodeLifecycleFixed.cfg -workers 1</code></pre>
+<p>Repository: https://github.com/sahiln27042008-blip/distrib-provers</p>
+    </article>
+  </div>
+</body>
+</html>

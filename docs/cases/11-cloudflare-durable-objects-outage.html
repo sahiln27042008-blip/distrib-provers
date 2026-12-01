@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prover 11: Cloudflare Durable Objects &amp; D1 Elevated Storage Errors with Stateless Ingress Decoupling | DISTRIB Case Studies</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav-top">
+      <a href="../index.html">&larr; All 40 Case Studies</a>
+      <a href="https://github.com/sahiln27042008-blip/distrib-provers/tree/master/provers/11-cloudflare-durable-objects-outage" target="_blank" rel="noopener">View Prover Source on GitHub &rarr;</a>
+    </div>
+    <article class="case">
+      <div class="meta-bar">
+        <span class="badge outages">Production Outage</span>
+        <span>Prover #11</span>
+        <span class="tag">DISTRIB</span>
+        <span>Cmd: <code>npm run test:cloudflare</code></span>
+      </div>
+      <h1>Prover 11: Cloudflare Durable Objects &amp; D1 Elevated Storage Errors with Stateless Ingress Decoupling</h1>
+<blockquote>
+<p><strong>Deterministic Reproduction &amp; Formal Invariant Proof</strong></p>
+<p><em>Target Architecture</em>: Stateless Edge Workers, Stateful Edge Actors (Durable Objects), Embedded Storage (D1 SQLite), Edge Object Store (R2), Cloudflare Access Identity Tokens</p>
+<p><em>Incident Impact</em>: Storage operations on Durable Objects and D1 failed or experienced elevated latencies for 32–35 minutes while stateless Workers remained green with HTTP 200 OK. Autonomous agents experienced frozen session locks, state desynchronization, and authentication claim omissions.</p>
+</blockquote>
+<hr />
+<h2>1. Quickstart (1-Command Reproduction)</h2>
+<p>Run the full dual-layer prover (Native Storage Stall &amp; Lock Freeze Reproduction + DISTRIB Formal Proof):</p>
+<pre><code class="lang-bash"># Requires Node.js &gt;= 22.6.0 (Zero external dependencies)
+npm test</code></pre>
+<hr />
+<h2>2. What This Prover Proves</h2>
+<h3>Layer 1: Native Code Component Test (<code>src/storage-stall.ts</code>)</h3>
+<ul>
+<li>Recreates a cluster of 100 stateful Durable Object actors handling 1,000 state mutations from autonomous AI agents.</li>
+<li>Simulates the 35-minute storage stall where D1/DO storage write calls hang or fail.</li>
+<li>Simulates Cloudflare Access release bug dropping <code>sub</code> claims on service token JWTs.</li>
+<li><strong>Observed Native Failure</strong>:</li>
+<li>Stateless edge Workers return HTTP 200 OK or dispatch to Durable Objects while storage is stalled.</li>
+<li>Durable Object actors acquire locks without lease timers; uncaught storage timeouts leave actor locks permanently orphaned.</li>
+<li><strong>100% actor freeze</strong>: All 100 actors are locked indefinitely, blocking subsequent turns.</li>
+<li><strong>Unauthorized token execution</strong>: Requests missing <code>sub</code> claims are accepted and processed.</li>
+<li><strong>Patched Native Resolution (<code>src/storage-stall.patched.ts</code>)</strong>:</li>
+<li>Implements <strong>Monotonic Lease Epoch Fencing</strong> with bounded lock timers (zero-hold lease safety).</li>
+<li>Implements <strong>Ingress Idempotency Registry</strong> preventing duplicate mutations across client retries.</li>
+<li>Enforces <strong>Strict JWT Claim Invariants</strong> at ingress, immediately rejecting tokens missing <code>sub</code> claim.</li>
+<li>Adds <strong>Fail-Fast Adaptive Load Shedding</strong> (HTTP 503 + Retry-After) when storage latency exceeds threshold.</li>
+<li>Preserves 100% boundary safety: <strong>0 orphaned locks, 0 duplicate mutations, 0 unauthorized executions</strong>.</li>
+</ul>
+<h3>Layer 2: DISTRIB Formal State-Space Proof (<code>baseline.config.json</code>)</h3>
+<ul>
+<li><strong>Baseline Audit</strong>: Formally <strong><code>BLOCKED</code></strong> at Depth 1 (<code>evaluationsCount: 3</code>).</li>
+<li><strong>Hardened Verification</strong>: Formally <strong><code>APPROVED</code></strong> across <strong>1,123 state permutations</strong> (<code>NO_FAILURE_WITHIN_BOUND</code>).</li>
+</ul>
+    </article>
+  </div>
+</body>
+</html>

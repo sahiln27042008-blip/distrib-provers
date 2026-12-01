@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Client-Side Distributed Mutex and Session Lease Loss in etcd | DISTRIB Case Studies</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav-top">
+      <a href="../index.html">&larr; All 40 Case Studies</a>
+      <a href="https://github.com/sahiln27042008-blip/distrib-provers/tree/master/provers/33-etcd-concurrency-mutex-lease-loss" target="_blank" rel="noopener">View Prover Source on GitHub &rarr;</a>
+    </div>
+    <article class="case">
+      <div class="meta-bar">
+        <span class="badge etcd">etcd / Raft</span>
+        <span>Prover #33</span>
+        <span class="tag tla">TLA+ / TLC2 + DISTRIB</span>
+        <span>Cmd: <code>npm run test:etcd-mutex</code></span>
+      </div>
+      <h1>Client-Side Distributed Mutex and Session Lease Loss in etcd</h1>
+<p>In etcd-io/etcd (client/v3/concurrency/mutex.go), Mutex.Lock() (lines 75-109) and TryLock() (lines 52-71) implement locking on the client using a session Lease, a prefixed key put via tryAcquire() (lines 111-132), and revision ordering. If Client A pauses past its session lease TTL, the server deletes A's key and allows Client B to acquire the mutex while Client A is still executing its critical section.</p>
+<h2>TLA+ and TLC Verification</h2>
+<p>We modeled two competing clients in tla/EtcdMutex.tla with invariant MutualExclusion == Cardinality({c \in Clients : inCriticalSection[c] = TRUE}) &lt;= 1 and checked it with TLC2 (2026.11.28.004411, Eclipse Temurin JDK 21).</p>
+<pre><code class="lang-text">Error: Invariant MutualExclusion is violated.
+10 states generated, 8 distinct states found, depth 4, finished in 00s</code></pre>
+<p>In tla/EtcdMutexFixed.tla, gating downstream writes on the monotonic CreateRevision token (mirroring m.IsOwner() at line 152 inside an etcd Txn) prevents stale writes after lease expiry:</p>
+<pre><code class="lang-text">Model checking completed. No error has been found.
+3957 states generated, 1351 distinct states found, depth 11, finished in 00s</code></pre>
+<h2>DISTRIB Architectural Check</h2>
+<p>Running distrib-core on baseline.config.json (heldDuringExternalChannel: true, fencingTokenEnforced: false) returned BLOCKED. Applying enforce_idempotency, fencing_token_enabled, zero_hold_lease, and shed_at_threshold returned APPROVED.</p>
+<h2>Verification Boundary</h2>
+<p>EtcdMutex.tla models two clients and up to three lock acquisitions. DISTRIB verifies the abstract lease-hold and fencing topology rather than gRPC KeepAlive stream timing.</p>
+<h2>Reproducibility</h2>
+<pre><code class="lang-powershell">npm run test:etcd-mutex
+java -cp tla2tools.jar tlc2.TLC tla/EtcdMutex.tla -config tla/EtcdMutex.cfg -workers 1
+java -cp tla2tools.jar tlc2.TLC tla/EtcdMutexFixed.tla -config tla/EtcdMutexFixed.cfg -workers 1</code></pre>
+<p>Repository: https://github.com/sahiln27042008-blip/distrib-provers</p>
+    </article>
+  </div>
+</body>
+</html>

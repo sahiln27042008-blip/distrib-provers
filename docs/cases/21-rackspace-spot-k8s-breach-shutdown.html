@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prover 21: Rackspace Spot Multi-Tenant Kubernetes Breach &amp; Permanent Shutdown | DISTRIB Case Studies</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav-top">
+      <a href="../index.html">&larr; All 40 Case Studies</a>
+      <a href="https://github.com/sahiln27042008-blip/distrib-provers/tree/master/provers/21-rackspace-spot-k8s-breach-shutdown" target="_blank" rel="noopener">View Prover Source on GitHub &rarr;</a>
+    </div>
+    <article class="case">
+      <div class="meta-bar">
+        <span class="badge outages">Production Outage</span>
+        <span>Prover #21</span>
+        <span class="tag">DISTRIB</span>
+        <span>Cmd: <code>npm run test:rackspace</code></span>
+      </div>
+      <h1>Prover 21: Rackspace Spot Multi-Tenant Kubernetes Breach &amp; Permanent Shutdown</h1>
+<blockquote>
+<p><strong>Deterministic Reproduction &amp; Formal Invariant Proof</strong></p>
+<p><em>Target Architecture</em>: Multi-Tenant Kubernetes Management Planes, Shared etcd Secrets, Cross-Tenant Pod Scheduling</p>
+<p><em>Incident Impact</em>: On Nov 17, 2026, attackers authenticated to the Rackspace Spot Kubernetes management plane using compromised credentials (<code>T1078</code>), deployed rogue pods, and read multi-tenant Secrets (kubeconfigs, TLS certs, DB credentials, OAuth tokens) across customer clusters. Discovered Nov 18 via customer report; Rackspace elected to permanently shut down the Spot platform on Dec 8, 2026, giving customers 2 weeks to evacuate.</p>
+</blockquote>
+<h2>Quickstart</h2>
+<pre><code class="lang-bash">npm test
+# Or from root: npm run test:rackspace</code></pre>
+<h2>Verification Receipts (Seed: 42817)</h2>
+<ul>
+<li><strong>Phase 1 (Unpatched):</strong> 40 of 40 tenants compromised, 160 cross-tenant secrets exposed, 40 rogue pods deployed, 24h detection gap. Status: <code>COMPROMISED_SHUTDOWN</code>.</li>
+<li><strong>Phase 2 (Patched):</strong> 160 cross-tenant secret reads blocked by tenant-isolated KMS + RBAC; 40 of 40 workloads evacuated cleanly within 14-day SLA. Status: <code>ISOLATED_SECURED</code>.</li>
+<li><strong>Phase 3 (DISTRIB Formal Proof):</strong> Baseline <code>BLOCKED</code> (4 evaluations, ~25.04ms) $\rightarrow$ Hardened <code>APPROVED</code> (1,807 evaluations, ~939.87ms, <code>NO_FAILURE_WITHIN_BOUND</code>).</li>
+</ul>
+    </article>
+  </div>
+</body>
+</html>

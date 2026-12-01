@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prover 19: Cloudflare Chicago ORD Edge Degradation &amp; Twilio Regional Carrier Brownout | DISTRIB Case Studies</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav-top">
+      <a href="../index.html">&larr; All 40 Case Studies</a>
+      <a href="https://github.com/sahiln27042008-blip/distrib-provers/tree/master/provers/19-cloudflare-ord-twilio-regional-brownout" target="_blank" rel="noopener">View Prover Source on GitHub &rarr;</a>
+    </div>
+    <article class="case">
+      <div class="meta-bar">
+        <span class="badge outages">Production Outage</span>
+        <span>Prover #19</span>
+        <span class="tag">DISTRIB</span>
+        <span>Cmd: <code>npm run test:regional</code></span>
+      </div>
+      <h1>Prover 19: Cloudflare Chicago ORD Edge Degradation &amp; Twilio Regional Carrier Brownout</h1>
+<blockquote>
+<p><strong>Deterministic Reproduction &amp; Formal Invariant Proof</strong></p>
+<p><em>Target Architecture</em>: Global CDN Anycast Edge POPs, Telephony Lookup Gateways, Multi-Carrier SMS Routing</p>
+<p><em>Incident Impact</em>: Regional edge and telecom API disruptions on Nov 22, 2026. Cloudflare reported network performance degradation in its Chicago (<code>ORD</code>) datacenter, while Twilio reported Lookup Gateway API failures in Canada and SMS delivery failures/delays to Telekom Germany. Central synthetic health checks remained falsely green (HTTP 200 OK), causing client applications and autonomous agents to route regional traffic into failing paths without triggering global failovers.</p>
+</blockquote>
+<hr />
+<h2>1. Quickstart (1-Command Reproduction)</h2>
+<p>Run the full dual-layer prover (Native Brownout Reproduction + DISTRIB Formal Proof):</p>
+<pre><code class="lang-bash"># Requires Node.js &gt;= 22.6.0 (Zero external dependencies)
+npm test</code></pre>
+<p>Or from the monorepo root:</p>
+<pre><code class="lang-bash">npm run test:regional</code></pre>
+<hr />
+<h2>2. What This Prover Proves</h2>
+<h3>Layer 1: Native Code Component Test (<code>src/regional-brownout.ts</code>)</h3>
+<ul>
+<li>Recreates 500 regional API requests:</li>
+<li>200 Midwest client requests hitting Cloudflare Chicago (<code>ORD</code>) edge POP.</li>
+<li>150 Canadian requests invoking Twilio Phone Lookup Gateway API.</li>
+<li>150 German requests sending 2FA verification SMS to Telekom Germany.</li>
+<li><strong>Observed Native Failure</strong>:</li>
+<li>The central global health checker (<code>checkGlobalHealth()</code>) probes central backbone nodes and reports <code>OPERATIONAL_GREEN</code> (HTTP 200 OK).</li>
+<li>Clients relying on global health checks continue routing to localized degraded paths without local circuit breaking.</li>
+<li><strong>100% Regional Failure</strong>: 200 ORD requests time out, 150 Canada lookups fail with HTTP 500, and 150 German SMS fail with HTTP 502 (<strong>500 of 500 regional requests dropped</strong>).</li>
+<li><strong>Regional Posture</strong>: <strong><code>BROWNOUT_FAILURE</code></strong>.</li>
+<li><strong>Patched Native Resolution (<code>src/regional-brownout.patched.ts</code>)</strong>:</li>
+<li>Implements <strong>Localized POP Circuit Breaking (<code>RegionalPopCircuitBreaker</code>)</strong>: Tracks client-side sliding-window error rates per POP; trips to <code>OPEN</code> on ORD failure and reroutes traffic to adjacent healthy Detroit (<code>DTW</code>) edge POP.</li>
+<li>Implements <strong>Multi-Carrier Fallback Gate (<code>MultiCarrierFallbackGate</code>)</strong>: Automatically fails over Canadian lookups and German SMS to secondary carrier aggregators using idempotent request tokens.</li>
+<li><strong>100% Success Guarantee</strong>: <strong>500 of 500 requests complete successfully, 0 unhandled drops</strong>.</li>
+<li><strong>Regional Posture</strong>: <strong><code>STABILIZED</code></strong>.</li>
+</ul>
+<h3>Layer 2: DISTRIB Formal State-Space Proof (<code>baseline.config.json</code>)</h3>
+<ul>
+<li><strong>Baseline Audit</strong>: Formally <strong><code>BLOCKED</code></strong> at Depth 1 (<code>evaluationsCount: 4</code>, Duration: ~31.87ms).</li>
+<li><strong>Hardened Verification</strong>: Formally <strong><code>APPROVED</code></strong> across <strong>2,757 state permutations</strong> (<code>NO_FAILURE_WITHIN_BOUND</code>, Duration: ~1,407.75ms).</li>
+</ul>
+    </article>
+  </div>
+</body>
+</html>
