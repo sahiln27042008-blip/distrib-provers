@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/method-courier-roe-lease",
+  "version": "1.0.0",
+  "description": "Method Security: Violet Bus -> Jackal C2 / Courier RoE Lease & No-Strike-List Split",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

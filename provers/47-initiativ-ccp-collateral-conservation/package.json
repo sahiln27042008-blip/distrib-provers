@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/initiativ-ccp-collateral-conservation",
+  "version": "1.0.0",
+  "description": "Initiativ (InEx): Pre-Trade Risk Register vs CCP Settlement Collateral Conservation",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import { settleBuggy, settleFixed } from "./model.ts";
+const b = { balance: 100, settled: new Set<string>() };
+settleBuggy(b, 100); settleBuggy(b, 100);
+assert.equal(b.balance, -100);
+const f = { balance: 100, settled: new Set<string>() };
+assert.equal(settleFixed(f, "tx-1", 100), true);
+assert.equal(settleFixed(f, "tx-1", 100), false);
+assert.equal(f.balance, 0);
+console.log("PASS: InEx double-settlement reproduced and CAS idempotency verified.");

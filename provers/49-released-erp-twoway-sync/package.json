@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/released-erp-twoway-sync",
+  "version": "1.0.0",
+  "description": "Re-Leased: Two-Way ERP & Stripe Payment Retry Double-Posting",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

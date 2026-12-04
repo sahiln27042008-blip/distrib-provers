@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/gaidly-offline-itinerary-sync",
+  "version": "1.0.0",
+  "description": "Gaidly: Offline Mobile Itinerary Reconnect Overwriting Shared Group Edits",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

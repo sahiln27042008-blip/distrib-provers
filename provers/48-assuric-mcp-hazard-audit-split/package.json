@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/assuric-mcp-hazard-audit-split",
+  "version": "1.0.0",
+  "description": "Assuric: Clinical Hazard-Log Write vs Audit-Trail Append Split",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

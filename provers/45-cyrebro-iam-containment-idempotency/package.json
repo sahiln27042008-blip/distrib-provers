@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/cyrebro-iam-containment-idempotency",
+  "version": "1.0.0",
+  "description": "Cyrebro AI: Autonomous IAM Key Rotation Double-Execution on Retry",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

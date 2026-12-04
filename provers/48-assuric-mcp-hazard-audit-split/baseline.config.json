@@ -1,0 +1,55 @@
+{
+  "workflowId": "48-assuric-mcp-hazard-audit-split",
+  "workflowName": "Assuric: Clinical Hazard-Log Write vs Audit-Trail Append Split",
+  "declaredInvariants": [
+    "CONSERVATION",
+    "PRECEDENCE"
+  ],
+  "seed": 42817,
+  "maxDepth": 3,
+  "nodes": [
+    {
+      "name": "ingress-channel",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "state-register",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "DUPLICATE",
+          "params": {
+            "count": 2
+          }
+        },
+        {
+          "kind": "SEVER",
+          "params": {
+            "phase": "POST_COMMIT",
+            "probability": 0.5
+          }
+        }
+      ],
+      "outboundEdges": [
+        "state-register"
+      ]
+    },
+    {
+      "name": "state-register",
+      "substrates": [
+        {
+          "vowel": "CELL",
+          "params": {
+            "persistence": "DURABLE",
+            "idempotencyEnforced": false
+          }
+        }
+      ]
+    }
+  ]
+}

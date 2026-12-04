@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/konasense-hook-ack-split",
+  "version": "1.0.0",
+  "description": "KonaSense: Pre-Execution DENY Hook & HITL Approval Race",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}
