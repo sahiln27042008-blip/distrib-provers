@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/aerovelocity-uav-c2-lease",
+  "version": "1.0.0",
+  "description": "Aero Velocity: UAV Ground-Control Lease vs. Onboard Failsafe Split-Brain",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

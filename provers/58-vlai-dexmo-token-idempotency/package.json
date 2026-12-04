@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/vlai-dexmo-token-idempotency",
+  "version": "1.0.0",
+  "description": "VLAI Robotics: Dexmo API Retries Double-Charging Tokens & Replaying Arm Trajectories",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

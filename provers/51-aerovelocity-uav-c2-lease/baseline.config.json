@@ -1,0 +1,55 @@
+{
+  "workflowId": "51-aerovelocity-uav-c2-lease",
+  "workflowName": "Aero Velocity: UAV Ground-Control Lease vs. Onboard Failsafe Split-Brain",
+  "declaredInvariants": [
+    "EXCLUSION",
+    "RECOVERY"
+  ],
+  "seed": 42817,
+  "maxDepth": 3,
+  "nodes": [
+    {
+      "name": "ingress-channel",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "state-register",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "DUPLICATE",
+          "params": {
+            "count": 2
+          }
+        },
+        {
+          "kind": "SEVER",
+          "params": {
+            "phase": "POST_COMMIT",
+            "probability": 0.5
+          }
+        }
+      ],
+      "outboundEdges": [
+        "state-register"
+      ]
+    },
+    {
+      "name": "state-register",
+      "substrates": [
+        {
+          "vowel": "CELL",
+          "params": {
+            "persistence": "DURABLE",
+            "idempotencyEnforced": false
+          }
+        }
+      ]
+    }
+  ]
+}

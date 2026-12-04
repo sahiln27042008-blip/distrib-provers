@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/terrafirma-teleop-estop-saturate",
+  "version": "1.0.0",
+  "description": "TerraFirma: LiDAR Telemetry Saturation Starving E-Stop Override Frames",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

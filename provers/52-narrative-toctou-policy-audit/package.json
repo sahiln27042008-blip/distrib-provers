@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/narrative-toctou-policy-audit",
+  "version": "1.0.0",
+  "description": "Narrative: TOCTOU Policy Drift Between Threshold Update and In-Flight Review",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

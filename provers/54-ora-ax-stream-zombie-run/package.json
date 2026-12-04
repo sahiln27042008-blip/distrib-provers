@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/ora-ax-stream-zombie-run",
+  "version": "1.0.0",
+  "description": "Ora (ora/ax): Dropped SSE Stream Leaving Journey Runs Stuck 'running' Forever",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

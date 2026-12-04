@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import { appendBuggy, appendFenced } from "./model.ts";
+const b = { epoch: 2, entries: [] as string[] };
+appendBuggy(b, "tool-1-A"); appendBuggy(b, "tool-1-B");
+assert.equal(b.entries.length, 2);
+const f = { epoch: 2, entries: [] as string[] };
+assert.equal(appendFenced(f, 1, "stale-A"), false);
+assert.equal(appendFenced(f, 2, "fresh-B"), true);
+assert.equal(f.entries.length, 1);
+console.log("PASS: soketlabs/loop unfenced dual-append reproduced and Fence epoch check verified.");

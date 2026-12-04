@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/augment-loadnumber-lease",
+  "version": "1.0.0",
+  "description": "Augment: Concurrent Voice + Email Retries Double-Booking a loadNumber",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/vuon-proxy-retry-saturate",
+  "version": "1.0.0",
+  "description": "Vuon: Unbounded SENT BACK -> CHECKING Retry Loop Saturating Warehouse Quotas",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

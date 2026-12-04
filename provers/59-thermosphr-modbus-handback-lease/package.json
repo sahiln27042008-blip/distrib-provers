@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/thermosphr-modbus-handback-lease",
+  "version": "1.0.0",
+  "description": "Thermosphr: One-Click Hand-Back Racing Queued 10-Minute MPC Modbus Writes",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

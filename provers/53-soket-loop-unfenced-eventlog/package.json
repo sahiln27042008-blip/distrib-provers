@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/soket-loop-unfenced-eventlog",
+  "version": "1.0.0",
+  "description": "Soket AI (soketlabs/loop): Unfenced EventLog Appends Allowing Dual-Writer Replay",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

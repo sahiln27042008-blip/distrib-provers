@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/sones-vault-webhook-duplication",
+  "version": "1.0.0",
+  "description": "Sones: Bridge Webhook Redelivery Triggering Duplicate Vault Checkouts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}
