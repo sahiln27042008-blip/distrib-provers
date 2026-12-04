@@ -1,0 +1,14 @@
+{
+  "name": "@distrib-provers/pangram-media-upload-idempotency",
+  "version": "1.0.0",
+  "description": "Deterministic Prover & TLA+/TLC Specs: Pangram SDK Media Upload Idempotency & Bulk Pagination",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "workflowId": "cognition-devin-outpost-lease-skew",
+  "workflowName": "CognitionAI devin-outpost-k8s LeaderElector Clock-Skew Split-Brain",
+  "declaredInvariants": [
+    "EXCLUSION",
+    "MONOTONIC"
+  ],
+  "seed": 42817,
+  "maxDepth": 3,
+  "nodes": [
+    {
+      "name": "leader-pod-a",
+      "nodeDescription": "Current leader using monotonic Instant::now() in Leadership::hold (elector.rs:67-84) after writing wall-clock Timestamp::now() (elector.rs:92)",
+      "substrates": [
+        {
+          "vowel": "LEASE",
+          "params": {
+            "maxCapacity": 1,
+            "ttlMs": 15000,
+            "overflowPolicy": "WAIT_TIMEOUT"
+          }
+        },
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "k8s-lease-object",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        { "kind": "DELAY", "params": { "durationMs": 15001, "clockSkewMs": 15001 } }
+      ],
+      "outboundEdges": ["k8s-lease-object"]
+    },
+    {
+      "name": "k8s-lease-object",
+      "nodeDescription": "coordination.k8s.io/v1 Lease devin-outposts-k8s-leader checked via wall-clock diff in try_acquire (elector.rs:117-120)",
+      "substrates": [
+        {
+          "vowel": "CELL",
+          "params": {
+            "persistence": "DURABLE",
+            "idempotencyEnforced": false
+          }
+        },
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "upstream-session-claims",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "outboundEdges": ["upstream-session-claims"]
+    },
+    {
+      "name": "upstream-session-claims",
+      "nodeDescription": "Devin upstream session claims renewed centrally by active leader (elector.rs:3-6)",
+      "substrates": [
+        {
+          "vowel": "REGISTER",
+          "params": {
+            "persistence": "DURABLE",
+            "idempotencyEnforced": false
+          }
+        }
+      ]
+    }
+  ]
+}

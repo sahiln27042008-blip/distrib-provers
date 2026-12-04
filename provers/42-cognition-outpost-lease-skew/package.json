@@ -1,0 +1,14 @@
+{
+  "name": "@distrib-provers/cognition-outpost-lease-skew",
+  "version": "1.0.0",
+  "description": "Deterministic Prover & TLA+/TLC Specs: CognitionAI devin-outpost-k8s LeaderElector Wall-Clock Skew Split-Brain",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

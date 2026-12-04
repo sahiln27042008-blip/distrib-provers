@@ -1,0 +1,45 @@
+{
+  "workflowId": "pangram-media-upload-idempotency",
+  "workflowName": "Pangram SDK Media Upload Idempotency & Bulk Pagination Recovery",
+  "declaredInvariants": [
+    "IDEMPOTENCY",
+    "CONSERVATION",
+    "RESPONSE"
+  ],
+  "seed": 42817,
+  "maxDepth": 3,
+  "nodes": [
+    {
+      "name": "sdk-media-client",
+      "nodeDescription": "Pangram MediaMethods._media_submit (media.py:107-129) sending POST without Idempotency-Key",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "pangram-media-api",
+            "timeoutMs": 60000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        { "kind": "SEVER", "params": { "phase": "POST_COMMIT", "probability": 0.5 } },
+        { "kind": "DUPLICATE", "params": { "count": 2 } }
+      ],
+      "outboundEdges": ["pangram-media-api"]
+    },
+    {
+      "name": "pangram-media-api",
+      "nodeDescription": "Pangram async media endpoint charging credits and returning task_id (media.py:130-140)",
+      "substrates": [
+        {
+          "vowel": "CELL",
+          "params": {
+            "persistence": "DURABLE",
+            "idempotencyEnforced": false
+          }
+        }
+      ]
+    }
+  ]
+}
