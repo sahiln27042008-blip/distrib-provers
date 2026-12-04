@@ -1,0 +1,14 @@
+{
+  "name": "@distrib-provers/aikido-falco-rules-sync",
+  "version": "1.0.0",
+  "description": "Deterministic Prover & TLA+/TLC Specs: AikidoSec kubernetes-agent Threat Detection Heartbeat -> Falco ConfigMap Silent Drift",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}
