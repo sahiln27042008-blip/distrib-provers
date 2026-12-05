@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/satsure-forest-stack-ndvi-omission",
+  "version": "1.0.0",
+  "description": "SatSure (datakaveri/Forest-Stack): Unretried 503 band omission, unbounded aiohttp stall, and 0-byte TIFF commit in ndvi.py",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

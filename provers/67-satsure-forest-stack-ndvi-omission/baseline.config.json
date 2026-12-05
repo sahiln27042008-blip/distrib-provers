@@ -1,0 +1,49 @@
+{
+  "workflowId": "67-satsure-forest-stack-ndvi-omission",
+  "workflowName": "SatSure: Forest-Stack NDVI Band Omission, Stall & 0-Byte Commit",
+  "declaredInvariants": [
+    "OMISSION",
+    "RESPONSE",
+    "BYZANTINE"
+  ],
+  "seed": 67007,
+  "maxDepth": 3,
+  "nodes": [
+    {
+      "name": "ndvi-downloader",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "raster-stac-cdn",
+            "timeoutMs": 300000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "DELAY",
+          "params": {
+            "durationMs": 21071
+          }
+        }
+      ],
+      "outboundEdges": [
+        "raster-stac-cdn"
+      ]
+    },
+    {
+      "name": "raster-stac-cdn",
+      "substrates": [
+        {
+          "vowel": "CELL",
+          "params": {
+            "persistence": "DURABLE",
+            "idempotencyEnforced": false
+          }
+        }
+      ]
+    }
+  ]
+}
