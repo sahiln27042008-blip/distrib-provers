@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/baseten-switch-door-replay",
+  "version": "1.0.0",
+  "description": "Baseten (basetenlabs/baseten-switch): Door post-commit TCP RST failover replays POST to fallback & unbounded d.client/oauth timeouts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

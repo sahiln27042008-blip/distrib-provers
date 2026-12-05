@@ -1,0 +1,54 @@
+{
+  "workflowId": "61-ooak-clickhouse-mcp-saturate",
+  "workflowName": "OOAK: ClickHouse MCP Event-Loop Freeze & Unhandled 503",
+  "declaredInvariants": [
+    "RESPONSE",
+    "SATURATE"
+  ],
+  "seed": 61001,
+  "maxDepth": 3,
+  "nodes": [
+    {
+      "name": "mcp-event-loop",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "clickhouse-http",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "DELAY",
+          "params": {
+            "durationMs": 21000
+          }
+        },
+        {
+          "kind": "SATURATE",
+          "params": {
+            "loadUnits": 100
+          }
+        }
+      ],
+      "outboundEdges": [
+        "clickhouse-http"
+      ]
+    },
+    {
+      "name": "clickhouse-http",
+      "substrates": [
+        {
+          "vowel": "CELL",
+          "params": {
+            "persistence": "DURABLE",
+            "idempotencyEnforced": false
+          }
+        }
+      ]
+    }
+  ]
+}

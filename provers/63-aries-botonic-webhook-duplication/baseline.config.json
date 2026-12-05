@@ -1,0 +1,55 @@
+{
+  "workflowId": "63-aries-botonic-webhook-duplication",
+  "workflowName": "Aries Global: Botonic Webhook Duplication & Unbounded Axios Hang",
+  "declaredInvariants": [
+    "IDEMPOTENCY",
+    "RESPONSE"
+  ],
+  "seed": 63003,
+  "maxDepth": 3,
+  "nodes": [
+    {
+      "name": "botonic-core-client",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "hubtype-webhook",
+            "timeoutMs": 0,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "SEVER",
+          "params": {
+            "phase": "POST_COMMIT",
+            "probability": 0.5
+          }
+        },
+        {
+          "kind": "DELAY",
+          "params": {
+            "durationMs": 21167
+          }
+        }
+      ],
+      "outboundEdges": [
+        "hubtype-webhook"
+      ]
+    },
+    {
+      "name": "hubtype-webhook",
+      "substrates": [
+        {
+          "vowel": "CELL",
+          "params": {
+            "persistence": "DURABLE",
+            "idempotencyEnforced": false
+          }
+        }
+      ]
+    }
+  ]
+}

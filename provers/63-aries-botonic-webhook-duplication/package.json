@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/aries-botonic-webhook-duplication",
+  "version": "1.0.0",
+  "description": "Aries Global (hubtype/botonic): Duplicate postMessage webhook delivery on post-commit TCP RST & unbounded Axios timeouts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

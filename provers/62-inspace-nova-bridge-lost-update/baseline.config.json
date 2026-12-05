@@ -1,0 +1,56 @@
+{
+  "workflowId": "62-inspace-nova-bridge-lost-update",
+  "workflowName": "InSpace: NOVA-Bridge-Suite Concurrent Lost Update & Duplicate Page Creation",
+  "declaredInvariants": [
+    "ISOLATION",
+    "IDEMPOTENCY"
+  ],
+  "seed": 62002,
+  "maxDepth": 3,
+  "nodes": [
+    {
+      "name": "seo-agent-client",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "wordpress-rest",
+            "timeoutMs": 5000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "DUPLICATE",
+          "params": {
+            "count": 2
+          }
+        },
+        {
+          "kind": "SEVER",
+          "params": {
+            "phase": "POST_COMMIT",
+            "probability": 0.5
+          }
+        }
+      ],
+      "outboundEdges": [
+        "wordpress-rest"
+      ]
+    },
+    {
+      "name": "wordpress-rest",
+      "substrates": [
+        {
+          "vowel": "CELL",
+          "params": {
+            "persistence": "DURABLE",
+            "fencingTokenEnforced": false,
+            "idempotencyEnforced": false
+          }
+        }
+      ]
+    }
+  ]
+}

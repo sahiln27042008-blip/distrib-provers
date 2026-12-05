@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/ooak-clickhouse-mcp-saturate",
+  "version": "1.0.0",
+  "description": "OOAK (ThomAub/clickhouse_mcp_server): Synchronous client.query() on asyncio event loop freezes MCP server + unhandled 503 in list_resources()",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

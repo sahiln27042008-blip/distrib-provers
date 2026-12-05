@@ -1,0 +1,68 @@
+{
+  "workflowId": "64-baseten-switch-door-replay",
+  "workflowName": "Baseten: Door Post-Commit Failover Replay & Unbounded Client Timeouts",
+  "declaredInvariants": [
+    "IDEMPOTENCY",
+    "RESPONSE"
+  ],
+  "seed": 64004,
+  "maxDepth": 3,
+  "nodes": [
+    {
+      "name": "baseten-switch-door",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "router-upstream",
+            "timeoutMs": 0,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "SEVER",
+          "params": {
+            "phase": "POST_COMMIT",
+            "probability": 0.5
+          }
+        },
+        {
+          "kind": "DELAY",
+          "params": {
+            "durationMs": 21106
+          }
+        }
+      ],
+      "outboundEdges": [
+        "router-upstream",
+        "fallback-upstream"
+      ]
+    },
+    {
+      "name": "router-upstream",
+      "substrates": [
+        {
+          "vowel": "CELL",
+          "params": {
+            "persistence": "DURABLE",
+            "idempotencyEnforced": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "fallback-upstream",
+      "substrates": [
+        {
+          "vowel": "CELL",
+          "params": {
+            "persistence": "DURABLE",
+            "idempotencyEnforced": false
+          }
+        }
+      ]
+    }
+  ]
+}

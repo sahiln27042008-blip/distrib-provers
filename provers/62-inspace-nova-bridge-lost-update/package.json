@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/inspace-nova-bridge-lost-update",
+  "version": "1.0.0",
+  "description": "InSpace (InSpace-GEO/NOVA-Bridge-Suite): Concurrent PATCH lost update & post-commit TCP RST duplicate page creation",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}
