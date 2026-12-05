@@ -1,0 +1,49 @@
+{
+  "workflowId": "66-aeon-pipeops-mcp-retry-body-loss",
+  "workflowName": "Aeon / PipeOps: MCP Retry Drained Body & Duplicate Deploy",
+  "declaredInvariants": [
+    "IDEMPOTENCY",
+    "RESPONSE"
+  ],
+  "seed": 66006,
+  "maxDepth": 3,
+  "nodes": [
+    {
+      "name": "pipeops-mcp-client",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "pipeops-api",
+            "timeoutMs": 15000,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "SEVER",
+          "params": {
+            "phase": "POST_COMMIT",
+            "probability": 0.5
+          }
+        }
+      ],
+      "outboundEdges": [
+        "pipeops-api"
+      ]
+    },
+    {
+      "name": "pipeops-api",
+      "substrates": [
+        {
+          "vowel": "CELL",
+          "params": {
+            "persistence": "DURABLE",
+            "idempotencyEnforced": false
+          }
+        }
+      ]
+    }
+  ]
+}

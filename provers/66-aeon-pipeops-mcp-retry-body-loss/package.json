@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/aeon-pipeops-mcp-retry-body-loss",
+  "version": "1.0.0",
+  "description": "Aeon / PipeOps (PipeOpsHQ/pipeops-mcp): Client.Do retries drained POST body (ContentLength=58 with Body length 0) & post-commit RST triggers duplicate agent deploy",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}
