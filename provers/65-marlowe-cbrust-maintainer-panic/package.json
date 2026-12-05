@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/marlowe-cbrust-maintainer-panic",
+  "version": "1.0.0",
+  "description": "Marlowe (kuttas/cbrust): Synchronous Mutex+MySQL .expect() panic kills reconciliation_loop & unbounded gRPC stall",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

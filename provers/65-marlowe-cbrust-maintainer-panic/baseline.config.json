@@ -1,0 +1,56 @@
+{
+  "workflowId": "65-marlowe-cbrust-maintainer-panic",
+  "workflowName": "Marlowe: cbrust Maintainer Panic, Unbounded Stall & Unfenced Recovery",
+  "declaredInvariants": [
+    "LEASE",
+    "RESPONSE"
+  ],
+  "seed": 65005,
+  "maxDepth": 3,
+  "nodes": [
+    {
+      "name": "cbserver-maintainer",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "mysql-pool",
+            "timeoutMs": 0,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "SEVER",
+          "params": {
+            "phase": "POST_COMMIT",
+            "probability": 0.5
+          }
+        },
+        {
+          "kind": "DELAY",
+          "params": {
+            "durationMs": 84058
+          }
+        }
+      ],
+      "outboundEdges": [
+        "mysql-pool"
+      ]
+    },
+    {
+      "name": "mysql-pool",
+      "substrates": [
+        {
+          "vowel": "CELL",
+          "params": {
+            "persistence": "DURABLE",
+            "fencingTokenEnforced": false,
+            "idempotencyEnforced": false
+          }
+        }
+      ]
+    }
+  ]
+}
