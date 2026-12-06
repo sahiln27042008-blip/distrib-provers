@@ -1,0 +1,49 @@
+{
+  "workflowId": "68-eon-sdk-go-restore-retry-duplication",
+  "workflowName": "Eon: eon-sdk-go Zero-Backoff POST Retry Duplication",
+  "declaredInvariants": [
+    "IDEMPOTENCY",
+    "RESPONSE"
+  ],
+  "seed": 68008,
+  "maxDepth": 3,
+  "nodes": [
+    {
+      "name": "eon-sdk-client",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "eon-restore-api",
+            "timeoutMs": 0,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "SEVER",
+          "params": {
+            "phase": "POST_COMMIT",
+            "probability": 0.5
+          }
+        }
+      ],
+      "outboundEdges": [
+        "eon-restore-api"
+      ]
+    },
+    {
+      "name": "eon-restore-api",
+      "substrates": [
+        {
+          "vowel": "CELL",
+          "params": {
+            "persistence": "DURABLE",
+            "idempotencyEnforced": false
+          }
+        }
+      ]
+    }
+  ]
+}

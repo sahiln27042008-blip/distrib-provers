@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/eon-sdk-go-restore-retry-duplication",
+  "version": "1.0.0",
+  "description": "Eon (eon-io/eon-sdk-go): callAPI 5x zero-backoff retry on POST/401/5xx without Idempotency-Key or resp.Body.Close() causes duplicate restore jobs",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}
