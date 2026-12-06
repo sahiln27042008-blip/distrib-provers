@@ -1,0 +1,48 @@
+{
+  "workflowId": "70-rival-sastbench-503-abort",
+  "workflowName": "Rival Security: SASTBench Unretried 503 Trajectory Abort",
+  "declaredInvariants": [
+    "RESPONSE"
+  ],
+  "seed": 70010,
+  "maxDepth": 3,
+  "nodes": [
+    {
+      "name": "sastbench-react-agent",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "llm-gateway",
+            "timeoutMs": 10000,
+            "idempotencyEnabled": true
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "SEVER",
+          "params": {
+            "phase": "REQUEST",
+            "probability": 0.5
+          }
+        }
+      ],
+      "outboundEdges": [
+        "llm-gateway"
+      ]
+    },
+    {
+      "name": "llm-gateway",
+      "substrates": [
+        {
+          "vowel": "CELL",
+          "params": {
+            "persistence": "EPHEMERAL",
+            "idempotencyEnforced": true
+          }
+        }
+      ]
+    }
+  ]
+}

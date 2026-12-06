@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/acutronic-acutrol-socket-crash",
+  "version": "1.0.0",
+  "description": "Acutronic Group (robotics/acutrol): Unbounded socket recv holding Lock & ValueError crash on TCP RST in status()",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

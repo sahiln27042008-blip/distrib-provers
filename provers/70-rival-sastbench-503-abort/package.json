@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/rival-sastbench-503-abort",
+  "version": "1.0.0",
+  "description": "Rival Security (RivalSecurity/sastbench): retrying_call only retries 429/rate-limit errors, letting transient 503 abort the entire ReAct trajectory",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

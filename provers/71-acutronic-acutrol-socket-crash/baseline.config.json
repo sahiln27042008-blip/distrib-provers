@@ -1,0 +1,49 @@
+{
+  "workflowId": "71-acutronic-acutrol-socket-crash",
+  "workflowName": "Acutronic Group: Acutrol HIL Unbounded Socket Lock & RST Crash",
+  "declaredInvariants": [
+    "RESPONSE",
+    "CHANNEL"
+  ],
+  "seed": 71011,
+  "maxDepth": 3,
+  "nodes": [
+    {
+      "name": "acutrol-hil-driver",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "rate-table-tcp",
+            "timeoutMs": 0,
+            "idempotencyEnabled": false
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "SEVER",
+          "params": {
+            "phase": "RESPONSE",
+            "probability": 0.5
+          }
+        }
+      ],
+      "outboundEdges": [
+        "rate-table-tcp"
+      ]
+    },
+    {
+      "name": "rate-table-tcp",
+      "substrates": [
+        {
+          "vowel": "CELL",
+          "params": {
+            "persistence": "EPHEMERAL",
+            "idempotencyEnforced": false
+          }
+        }
+      ]
+    }
+  ]
+}
