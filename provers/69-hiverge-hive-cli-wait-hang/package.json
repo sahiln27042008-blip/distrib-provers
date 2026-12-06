@@ -1,0 +1,13 @@
+{
+  "name": "@distrib-provers/hiverge-hive-cli-wait-hang",
+  "version": "1.0.0",
+  "description": "Hiverge (hiverge/hive-cli): wait_for_url calls requests.get(url) with no timeout, hanging past caller timeout budget",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

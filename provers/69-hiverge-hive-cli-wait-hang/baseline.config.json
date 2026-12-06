@@ -1,0 +1,48 @@
+{
+  "workflowId": "69-hiverge-hive-cli-wait-hang",
+  "workflowName": "Hiverge: hive-cli Unbounded wait_for_url Hang",
+  "declaredInvariants": [
+    "RESPONSE",
+    "TIMING"
+  ],
+  "seed": 69009,
+  "maxDepth": 3,
+  "nodes": [
+    {
+      "name": "hive-cli-waiter",
+      "substrates": [
+        {
+          "vowel": "CHANNEL",
+          "params": {
+            "targetNodeId": "sandbox-health",
+            "timeoutMs": 0,
+            "idempotencyEnabled": true
+          }
+        }
+      ],
+      "consonants": [
+        {
+          "kind": "DELAY",
+          "params": {
+            "durationMs": 21000
+          }
+        }
+      ],
+      "outboundEdges": [
+        "sandbox-health"
+      ]
+    },
+    {
+      "name": "sandbox-health",
+      "substrates": [
+        {
+          "vowel": "CELL",
+          "params": {
+            "persistence": "EPHEMERAL",
+            "idempotencyEnforced": true
+          }
+        }
+      ]
+    }
+  ]
+}
