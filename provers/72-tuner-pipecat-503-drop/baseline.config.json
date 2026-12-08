@@ -1,0 +1,5 @@
+{
+  "name": "tuner-pipecat-503-drop",
+  "target": "usetuner/tuner-pipecat-sdk-python",
+  "invariants": ["RESPONSE", "IDEMPOTENCY", "RECOVERY"]
+}

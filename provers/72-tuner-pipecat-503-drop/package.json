@@ -1,0 +1,8 @@
+{
+  "name": "72-tuner-pipecat-503-drop",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  }
+}
