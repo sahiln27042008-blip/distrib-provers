@@ -1,0 +1,6 @@
+{
+  "scenario": "formal-go-sdk-unbounded-hang",
+  "target": "https://github.com/formalco/go-sdk/blob/main/client.go#L76-L78",
+  "fault": "C2_OMISSION (Wiretrap drop on POST /core.v1.UserService/CreateBlockedUser)",
+  "invariant": "BoundedCompletion"
+}

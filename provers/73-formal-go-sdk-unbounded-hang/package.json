@@ -1,0 +1,8 @@
+{
+  "name": "73-formal-go-sdk-unbounded-hang",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  }
+}

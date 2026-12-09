@@ -1,0 +1,6 @@
+{
+  "scenario": "melso-letpay-toctou-double-spend",
+  "target": "https://github.com/albertsalgueda/letpay/blob/main/apps/api/src/routes/agent.ts#L18-L97",
+  "fault": "C3_DUPLICATION (duplicate_concurrent 2x on POST /v1/agent/pay)",
+  "invariant": "NonNegativeWalletBalance"
+}

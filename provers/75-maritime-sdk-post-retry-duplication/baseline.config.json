@@ -1,0 +1,6 @@
+{
+  "scenario": "maritime-sdk-post-retry-duplication",
+  "target": "https://github.com/maritime-sh/maritime-sdk/blob/main/python/maritime/_http.py#L82-L115",
+  "fault": "C5_CRASH_AMNESIA (post-commit TCP RST on POST /api/agents) + SDK retry",
+  "invariant": "AtMostOneCreatedAgent"
+}
