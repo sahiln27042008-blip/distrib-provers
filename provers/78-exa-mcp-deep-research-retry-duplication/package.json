@@ -1,0 +1,8 @@
+{
+  "name": "78-exa-mcp-deep-research-retry-duplication",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  }
+}

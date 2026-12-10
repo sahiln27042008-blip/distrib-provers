@@ -1,0 +1,6 @@
+{
+  "scenario": "exa-mcp-deep-research-retry-duplication",
+  "target": "https://github.com/exa-labs/exa-mcp-server/blob/main/src/tools/deepResearchStart.ts#L62-L70",
+  "fault": "Post-commit HTTP 503 on POST /research/v1 + retryWithBackoff without Idempotency-Key",
+  "invariant": "AtMostOneResearchJob"
+}
