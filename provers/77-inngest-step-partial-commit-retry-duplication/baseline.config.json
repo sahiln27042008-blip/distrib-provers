@@ -1,0 +1,6 @@
+{
+  "scenario": "inngest-step-partial-commit-retry-duplication",
+  "target": "inngest-js step.run multi-call non-atomic retry (comb-d2-1303)",
+  "fault": "POST /audit/events 503 after POST /charges 201 + delayed POST /api/inngest retry",
+  "invariant": "AtMostOneCharge"
+}
