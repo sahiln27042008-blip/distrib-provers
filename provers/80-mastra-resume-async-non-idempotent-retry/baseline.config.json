@@ -1,0 +1,6 @@
+{
+  "scenario": "mastra-resume-async-non-idempotent-retry",
+  "target": "https://github.com/mastra-ai/mastra/blob/main/packages/server/src/server/handlers/workflows.ts#L910-L961",
+  "fault": "Post-commit TCP RST on POST /api/workflows/:id/resume-async + caller retry returns 500 WORKFLOW_RUN_NOT_SUSPENDED",
+  "invariant": "IdempotentResumeSuccess"
+}

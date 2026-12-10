@@ -1,0 +1,6 @@
+{
+  "scenario": "mastra-step-retry-post-commit-duplication",
+  "target": "https://github.com/mastra-ai/mastra/blob/main/packages/core/src/workflows/default.ts#L562-L586",
+  "fault": "Post-commit TCP RST on downstream POST /refunds + DefaultExecutionEngine step retry",
+  "invariant": "AtMostOneRefund"
+}
