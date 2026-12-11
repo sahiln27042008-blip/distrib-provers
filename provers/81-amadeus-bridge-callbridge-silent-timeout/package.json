@@ -1,0 +1,9 @@
+{
+  "name": "81-amadeus-bridge-callbridge-silent-timeout",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --experimental-strip-types src/test-harness.ts"
+  }
+}

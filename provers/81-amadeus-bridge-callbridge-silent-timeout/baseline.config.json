@@ -1,0 +1,6 @@
+{
+  "proverId": "81-amadeus-bridge-callbridge-silent-timeout",
+  "target": "amadeusprotocol/node",
+  "component": "bridge/relayer/src/amadeus.js:callBridge + worker/index.js:work",
+  "invariant": "NoSilentOrderDrop"
+}
