@@ -1,0 +1,8 @@
+{
+  "name": "82-screenpipe-cloud-agent-unbounded-client-hang",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-strip-types src/test-harness.ts"
+  }
+}

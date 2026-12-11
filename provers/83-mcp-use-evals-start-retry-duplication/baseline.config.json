@@ -1,0 +1,9 @@
+{
+  "scenario": "mcp-use-evals-start-retry-duplication",
+  "target": "mcp-use/mcp-use",
+  "files": [
+    "libraries/typescript/packages/cli/src/cloud/evals/start.ts:152-248"
+  ],
+  "fault": "post-commit-tcp-rst-retry",
+  "invariant": "AtMostOneEvalRun"
+}

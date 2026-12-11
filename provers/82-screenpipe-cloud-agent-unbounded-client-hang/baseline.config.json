@@ -1,0 +1,10 @@
+{
+  "scenario": "screenpipe-cloud-agent-unbounded-client-hang",
+  "target": "screenpipe/screenpipe",
+  "files": [
+    "crates/screenpipe-core/src/agents/cloud.rs:160",
+    "crates/screenpipe-core/src/agents/cloud_context.rs:17-28,116-142"
+  ],
+  "fault": "unanswered-socket-stall",
+  "invariant": "BoundedContextFetch"
+}

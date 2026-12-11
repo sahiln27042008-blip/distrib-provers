@@ -1,0 +1,8 @@
+{
+  "name": "83-mcp-use-evals-start-retry-duplication",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-strip-types src/test-harness.ts"
+  }
+}
