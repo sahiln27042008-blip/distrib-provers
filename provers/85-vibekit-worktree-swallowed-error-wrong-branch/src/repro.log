@@ -1,0 +1,65 @@
+== A: worktree mode, same branch twice
+  $ mkdir -p <tmp>/a || true
+    exit=0
+  $ cd <tmp>/a && git rev-parse --git-dir
+    exit=0
+  $ mkdir -p <tmp>/a-wt || true
+    exit=0
+  $ cd <tmp>/a && git fetch --all --prune && (git worktree add -B feat <tmp>/a-wt/feat origin/main || git worktree add <tmp>/a-wt/feat feat)
+    exit=0
+  $ cd <tmp>/a-wt/feat && git rev-parse --abbrev-ref HEAD
+    exit=0
+A call 1: asked=feat ran_on=feat msg=[]
+  $ mkdir -p <tmp>/a || true
+    exit=0
+  $ cd <tmp>/a && git rev-parse --git-dir
+    exit=0
+  $ mkdir -p <tmp>/a-wt || true
+    exit=0
+  $ cd <tmp>/a && git fetch --all --prune && (git worktree add -B feat <tmp>/a-wt/feat origin/main || git worktree add <tmp>/a-wt/feat feat)
+    exit=128 fatal: 'feat' is already used by worktree at '<tmp>/a-wt/feat'
+Preparing worktree (checking out 'feat')
+fatal: '<tmp>/a-wt/feat' already exists
+  $ cd <tmp>/a && git rev-parse --abbrev-ref HEAD
+    exit=0
+A call 2: asked=feat ran_on=main msg=["{\"type\": \"git\", \"output\": \"Not in a git repository, skipping branch/worktree operations\"}"]
+== B: worktree mode, existing branch with one unpushed commit
+  $ mkdir -p <tmp>/b || true
+    exit=0
+  $ cd <tmp>/b && git rev-parse --git-dir
+    exit=0
+  $ mkdir -p <tmp>/b-wt || true
+    exit=0
+  $ cd <tmp>/b && git fetch --all --prune && (git worktree add -B feat2 <tmp>/b-wt/feat2 origin/main || git worktree add <tmp>/b-wt/feat2 feat2)
+    exit=0
+  $ cd <tmp>/b-wt/feat2 && git rev-parse --abbrev-ref HEAD
+    exit=0
+B unpushed commits on feat2: before=1 after=0
+== C: generateCode, control, clean tree
+  $ mkdir -p <tmp>/c-clean || true
+    exit=0
+  $ cd <tmp>/c-clean && git rev-parse --git-dir
+    exit=0
+  $ cd <tmp>/c-clean && git checkout other
+    exit=0
+  $ cd <tmp>/c-clean && git pull origin other
+    exit=0
+  $ cd <tmp>/c-clean && git rev-parse --abbrev-ref HEAD
+    exit=0
+C asked=other ran_on=other msg=[]
+== C: generateCode, uncommitted change blocks checkout
+  $ mkdir -p <tmp>/c-dirty || true
+    exit=0
+  $ cd <tmp>/c-dirty && git rev-parse --git-dir
+    exit=0
+  $ cd <tmp>/c-dirty && git checkout other
+    exit=1 error: Your local changes to the following files would be overwritten by checkout:
+	file.txt
+Please commit your changes or stash them before you switch branches.
+Aborting
+  $ cd <tmp>/c-dirty && git checkout -b other
+    exit=128 fatal: a branch named 'other' already exists
+  $ cd <tmp>/c-dirty && git rev-parse --abbrev-ref HEAD
+    exit=0
+C asked=other ran_on=main msg=["{\"type\": \"git\", \"output\": \"Not in a git repository, skipping branch operations\"}"]
+DONE

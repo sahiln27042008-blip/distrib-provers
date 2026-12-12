@@ -1,0 +1,8 @@
+{
+  "name": "prover-85-vibekit-worktree-swallowed-error-wrong-branch",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-strip-types src/test-harness.ts"
+  }
+}

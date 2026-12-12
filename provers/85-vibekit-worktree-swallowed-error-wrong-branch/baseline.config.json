@@ -1,0 +1,15 @@
+{
+  "scenario": "vibekit-worktree-swallowed-error-wrong-branch",
+  "note": "hand-written; no DISTRIB export, seam is git commands in a sandbox, not an HTTP hop",
+  "source": {
+    "repo": "superagent-ai/vibekit",
+    "commit": "c670afd2e332037cd591209b7df1ff48ab7162ee",
+    "file": "packages/sdk/src/agents/base.ts",
+    "function": "executeCommand, generateCode",
+    "lines": "327, 363, 494"
+  },
+  "invariants": [
+    "ISOLATION",
+    "CONSERVATION"
+  ]
+}
