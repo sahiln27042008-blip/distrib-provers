@@ -1,0 +1,67 @@
+TLC2 Version 2026.12.11.044615 (rev: 308bdb6)
+Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 78 and seed 727398872397457530 with 1 worker on 8 cores with 2018MB heap and 64MB offheap memory [pid: 19000] (Windows 11 10.0 amd64, Eclipse Adoptium 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file G:\META\distrib-provers\provers\82-hivemind-openclaw-stale-lock-double-acquire\tla\Hive82.tla
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-10721392445530609613\Naturals.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.12.110505/tools/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-10721392445530609613\FiniteSets.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.12.110505/tools/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-10721392445530609613\_TLCTrace.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.12.110505/tools/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-10721392445530609613\Sequences.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.12.110505/tools/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-10721392445530609613\TLC.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.12.110505/tools/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-10721392445530609613\TLCExt.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.12.110505/tools/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file C:\Users\dell\AppData\Local\Temp\tlc-10721392445530609613\Integers.tla (jar:file:/C:/Users/dell/.vscode/extensions/tlaplus.vscode-ide-2026.12.110505/tools/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Hive82
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Hive82
+Starting... (2026-12-12 23:14:57)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-12 23:14:57.
+Error: Invariant MutualExclusion is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ lock = 1
+/\ held = {}
+/\ pc = (2 :> 0 @@ 3 :> 0)
+
+State 2: <Read(2) line 9, col 12 to line 9, col 90 of module Hive82>
+/\ lock = 1
+/\ held = {}
+/\ pc = (2 :> 1 @@ 3 :> 0)
+
+State 3: <Read(3) line 9, col 12 to line 9, col 90 of module Hive82>
+/\ lock = 1
+/\ held = {}
+/\ pc = (2 :> 1 @@ 3 :> 1)
+
+State 4: <Unlink(2) line 10, col 14 to line 10, col 83 of module Hive82>
+/\ lock = 0
+/\ held = {}
+/\ pc = (2 :> 2 @@ 3 :> 1)
+
+State 5: <Acquire(2) line 11, col 15 to line 11, col 103 of module Hive82>
+/\ lock = 2
+/\ held = {2}
+/\ pc = (2 :> 3 @@ 3 :> 1)
+
+State 6: <Unlink(3) line 10, col 14 to line 10, col 83 of module Hive82>
+/\ lock = 0
+/\ held = {2}
+/\ pc = (2 :> 3 @@ 3 :> 2)
+
+State 7: <Acquire(3) line 11, col 15 to line 11, col 103 of module Hive82>
+/\ lock = 3
+/\ held = {2, 3}
+/\ pc = (2 :> 3 @@ 3 :> 3)
+
+28 states generated, 20 distinct states found, 1 states left on queue.
+The depth of the complete state graph search is 7.
+Finished in 01s at (2026-12-12 23:14:57)
+Trace exploration spec path: tla\Hive82_TTrace_1797097496.tla

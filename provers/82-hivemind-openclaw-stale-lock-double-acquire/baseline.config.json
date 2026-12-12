@@ -1,0 +1,13 @@
+{
+  "scenario": "hivemind-openclaw-stale-lock-double-acquire",
+  "note": "hand-written; no DISTRIB export, seam is a local lock file not an HTTP hop",
+  "source": {
+    "repo": "activeloopai/hivemind",
+    "file": "harnesses/openclaw/src/index.ts",
+    "function": "tryAcquireOpenclawSkillifyLock",
+    "lines": "503-545"
+  },
+  "invariants": [
+    "EXCLUSION"
+  ]
+}
