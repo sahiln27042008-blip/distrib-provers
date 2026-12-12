@@ -1,5 +1,5 @@
 {
-  "name": "prover-82-hivemind-openclaw-stale-lock-double-acquire",
+  "name": "prover-84-hivemind-openclaw-stale-lock-double-acquire",
   "private": true,
   "type": "module",
   "scripts": {

@@ -1,4 +1,4 @@
-# Prover 82: Hivemind OpenClaw stale-lock double acquire
+# Prover 84: Hivemind OpenClaw stale-lock double acquire
 
 Target: activeloopai/hivemind, harnesses/openclaw/src/index.ts, tryAcquireOpenclawSkillifyLock(), lines 503-545.
 
