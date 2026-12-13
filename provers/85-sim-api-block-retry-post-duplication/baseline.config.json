@@ -1,0 +1,10 @@
+{
+  "scenario": "sim-api-block-retry-post-duplication",
+  "target": "simstudioai/sim",
+  "files": [
+    "apps/sim/executor/execution/block-executor.ts:626-689",
+    "apps/sim/executor/handlers/api/handler.ts:63-79"
+  ],
+  "fault": "post-commit-tcp-rst-retry",
+  "invariant": "AtMostOneBlockWrite"
+}

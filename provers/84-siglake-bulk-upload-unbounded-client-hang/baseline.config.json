@@ -1,0 +1,9 @@
+{
+  "scenario": "siglake-bulk-upload-unbounded-client-hang",
+  "target": "siglake/siglake",
+  "files": [
+    "crates/siglake-cli/src/bulk.rs:191-211"
+  ],
+  "fault": "unanswered-socket-stall",
+  "invariant": "BoundedBulkUpload"
+}
