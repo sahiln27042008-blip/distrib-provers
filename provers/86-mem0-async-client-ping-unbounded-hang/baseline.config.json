@@ -1,0 +1,9 @@
+{
+  "scenario": "mem0-async-client-ping-unbounded-hang",
+  "target": "mem0ai/mem0",
+  "files": [
+    "mem0/client/main.py:1355-1365"
+  ],
+  "fault": "unanswered-socket-stall",
+  "invariant": "BoundedClientInit"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "86-mem0-async-client-ping-unbounded-hang",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-strip-types src/test-harness.ts"
+  }
+}
