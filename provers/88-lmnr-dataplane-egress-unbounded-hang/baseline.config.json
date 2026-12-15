@@ -1,0 +1,6 @@
+{
+  "proverId": "88-lmnr-dataplane-egress-unbounded-hang",
+  "target": "lmnr-ai/lmnr",
+  "component": "app-server/src/data_plane/egress.rs:24-33 + app-server/src/ch/data_plane.rs:78",
+  "invariant": "BoundedDataPlaneIngest"
+}
