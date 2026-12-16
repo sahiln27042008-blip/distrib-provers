@@ -1,0 +1,8 @@
+{
+  "name": "89-taskade-mcp-tool-fetch-unbounded-hang",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-strip-types src/test-harness.ts"
+  }
+}

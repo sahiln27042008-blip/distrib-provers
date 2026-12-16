@@ -1,0 +1,8 @@
+{
+  "name": "88-onyx-nodewatch-unbounded-http-client",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-strip-types src/test-harness.ts"
+  }
+}

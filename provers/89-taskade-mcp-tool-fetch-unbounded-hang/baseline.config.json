@@ -1,0 +1,7 @@
+{
+  "scenario": "taskade-mcp-tool-fetch-unbounded-hang",
+  "target": "taskade/mcp",
+  "files": ["packages/server/src/tools.generated.ts:162", "packages/server/src/tools.v2.generated.ts:162"],
+  "fault": "unanswered-socket-stall",
+  "invariant": "BoundedMcpToolCall"
+}

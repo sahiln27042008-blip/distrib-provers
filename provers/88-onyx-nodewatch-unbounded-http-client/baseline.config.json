@@ -1,0 +1,7 @@
+{
+  "scenario": "onyx-nodewatch-unbounded-http-client",
+  "target": "onyx-dot-app/onyx",
+  "files": ["microvm/internal/nodewatch/nodewatch.go:151"],
+  "fault": "unanswered-socket-stall",
+  "invariant": "BoundedNodewatchPoll"
+}

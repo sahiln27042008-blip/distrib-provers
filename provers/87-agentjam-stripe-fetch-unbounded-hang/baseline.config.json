@@ -1,0 +1,7 @@
+{
+  "scenario": "agentjam-stripe-fetch-unbounded-hang",
+  "target": "AgentJams/agentjam",
+  "files": ["sdk/packages/js/src/stripe.ts:62-68"],
+  "fault": "unanswered-socket-stall",
+  "invariant": "BoundedStripePost"
+}
