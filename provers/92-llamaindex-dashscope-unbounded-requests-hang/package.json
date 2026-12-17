@@ -1,0 +1,8 @@
+{
+  "name": "92-llamaindex-dashscope-unbounded-requests-hang",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-strip-types src/test-harness.ts"
+  }
+}

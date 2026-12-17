@@ -1,0 +1,10 @@
+{
+  "scenario": "llamaindex-dashscope-unbounded-requests-hang",
+  "target": "run-llama/llama_index",
+  "files": [
+    "llama-index-integrations/readers/llama-index-readers-dashscope/llama_index/readers/dashscope/domain/lease_domains.py:50-52",
+    "llama-index-integrations/readers/llama-index-readers-stripe-docs/llama_index/readers/stripe_docs/base.py:33"
+  ],
+  "fault": "unanswered-socket-stall",
+  "invariant": "BoundedReaderUpload"
+}

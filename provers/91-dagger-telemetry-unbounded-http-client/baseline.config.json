@@ -1,0 +1,10 @@
+{
+  "scenario": "dagger-telemetry-unbounded-http-client",
+  "target": "dagger/dagger",
+  "files": [
+    "engine/telemetry/cloud_export_sequence.go:62",
+    "engine/telemetry/cloud_exporters.go:170"
+  ],
+  "fault": "unanswered-socket-stall",
+  "invariant": "BoundedCloudExport"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "90-coder-agenthooks-webhook-retry-duplication",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-strip-types src/test-harness.ts"
+  }
+}

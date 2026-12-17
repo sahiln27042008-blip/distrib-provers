@@ -1,0 +1,10 @@
+{
+  "scenario": "coder-agenthooks-webhook-retry-duplication",
+  "target": "coder/coder",
+  "files": [
+    "coderd/x/agenthooks/dispatch/dispatcher.go:171,384",
+    "coderd/notifications/dispatch/webhook.go:57"
+  ],
+  "fault": "post-commit-tcp-rst-retry",
+  "invariant": "AtMostOneHookDelivery"
+}
