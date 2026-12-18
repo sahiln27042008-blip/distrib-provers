@@ -1,0 +1,9 @@
+{
+  "name": "95-composio-trigger-forward-unbounded-hang",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  }
+}

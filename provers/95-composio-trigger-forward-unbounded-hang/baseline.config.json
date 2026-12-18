@@ -1,0 +1,7 @@
+{
+  "scenario": "95-composio-trigger-forward-unbounded-hang",
+  "target": "https://github.com/ComposioHQ/composio",
+  "seam": "ts/packages/cli/src/commands/triggers/commands/triggers.listen.cmd.ts:333-343",
+  "fault": "stall_3000ms_plus",
+  "invariant": "BoundedTriggerForward"
+}

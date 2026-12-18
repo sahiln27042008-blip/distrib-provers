@@ -1,0 +1,7 @@
+{
+  "scenario": "94-klavis-coinbase-aiohttp-unbounded-timeout",
+  "target": "https://github.com/Klavis-AI/klavis",
+  "seam": "mcp_servers/coinbase/tools/base.py:176-180",
+  "fault": "stall_3000ms_plus",
+  "invariant": "BoundedCoinbaseRequest"
+}

@@ -1,0 +1,7 @@
+{
+  "scenario": "93-restate-agent-mcp-fetch-unbounded-hang",
+  "target": "https://github.com/restatedev/agent",
+  "seam": "packages/libs/core/src/session/mcp-tools.ts:479-484",
+  "fault": "stall_3000ms_plus",
+  "invariant": "BoundedMcpFetch"
+}

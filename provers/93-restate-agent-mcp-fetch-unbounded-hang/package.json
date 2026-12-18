@@ -1,0 +1,9 @@
+{
+  "name": "93-restate-agent-mcp-fetch-unbounded-hang",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node src/test-harness.ts"
+  }
+}
